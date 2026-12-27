@@ -1,9 +1,9 @@
 import * as T from 'three';
 import {place,decor,cadrer,groupe} from '../film/bourg.js';
-import secours from '../.contenu/boutique.png';
+import secours from '../film/boutique.png';
 import {$,ico,reduce} from './commun.js';
 export function montrerBourg(){
- return '<div class="modele3d"><div class="volume"><img class="secours" width="1380" height="1120" src="'+secours+'" alt="Maquette d’une boulangerie aux volets verts et à la toiture en tuiles"><canvas tabindex="0" role="img" aria-label="Maquette 3D d’une boulangerie. Glisse ou utilise les flèches pour la tourner."></canvas></div><div class="orienter"><button type="button" aria-label="Faire pivoter à gauche" data-yaw="-1">'+ico('prev',16)+'</button><button type="button" data-yaw="0" title="Recentrer la maquette">'+ico('rotate',17)+' <span>Tourner la maquette</span></button><button type="button" aria-label="Faire pivoter à droite" data-yaw="1">'+ico('next',16)+'</button></div></div>'
+ return '<div class="modele3d"><div class="volume"><img class="secours" width="1380" height="1120" src="'+secours+'" alt="Maquette d’une boulangerie aux volets verts et à la toiture en tuiles"><canvas tabindex="0" role="img" aria-label="Maquette 3D d’une boulangerie. Glisse ou utilise les flèches pour la tourner."></canvas></div><div class="orienter"><button type="button" aria-label="Faire pivoter à gauche" data-yaw="-1">'+ico('prev',16)+'</button><button type="button" data-yaw="0" title="Activer ou interrompre la rotation">'+ico('rotate',17)+' <span>Rotation 3D</span></button><button type="button" aria-label="Faire pivoter à droite" data-yaw="1">'+ico('next',16)+'</button></div></div>'
 }
 export function activerBourg(el){
  const can=$('.volume canvas',el),host=can.parentElement;
@@ -39,14 +39,16 @@ export function activerBourg(el){
      let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
      render.setPixelRatio(Math.min(window.devicePixelRatio||1,2));render.setSize(w,h,false);trace();lancer()
    }
-   function tourner(d){auto=false;z=d?z+d*.49:.49;e=.411;lancer()}
+   function majAuto(){const b=$('[data-yaw="0"]',el);$('span',b).textContent=auto?'Pause 3D':'Rotation 3D';b.setAttribute('aria-pressed',String(auto))}
+   function tourner(d){auto=false;majAuto();z=d?z+d*.49:.49;e=.411;lancer()}
    watch=new ResizeObserver(taille);watch.observe(host);
    observer=new IntersectionObserver(x=>{actif=x[0].isIntersecting;if(actif)lancer()});observer.observe(host);
-   can.onpointerdown=x=>{mouse=[x.clientX,x.clientY,z,e];auto=false;can.setPointerCapture(x.pointerId);can.style.cursor='grabbing'};
+   can.onpointerdown=x=>{mouse=[x.clientX,x.clientY,z,e];auto=false;majAuto();can.setPointerCapture(x.pointerId);can.style.cursor='grabbing'};
    can.onpointermove=x=>{if(!mouse)return;z=mouse[2]-(x.clientX-mouse[0])*.012;e=Math.min(.81,Math.max(.127,mouse[3]+(x.clientY-mouse[1])*.007));lancer()};
    can.onpointerup=can.onpointercancel=()=>{mouse=null;can.style.cursor='grab'};
    can.onkeydown=x=>{if(['ArrowLeft','ArrowRight','Home'].includes(x.key)){x.preventDefault();tourner(x.key==='Home'?0:x.key==='ArrowLeft'?-1:1)}};
-   for(let b of el.querySelectorAll('[data-yaw]'))b.onclick=()=>tourner(Number(b.dataset.yaw));
+   for(let b of el.querySelectorAll('[data-yaw]'))b.onclick=()=>{if(+b.dataset.yaw===0){auto=!auto;majAuto();lancer()}else tourner(Number(b.dataset.yaw))};
+   majAuto();
    taille();el.classList.add('interactif');
   }catch{el.classList.remove('interactif');can.hidden=true}
  }

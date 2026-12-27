@@ -24,6 +24,16 @@ for(const {id} of index){
  }
 }
 fs.writeFileSync(tmp+'sousTitres.json',JSON.stringify(tracks));
+if(!mini){
+  const tp=path.join(output,'pratique');fs.mkdirSync(tp,{recursive:true});
+  for(const name of ['Atelier_ML.ipynb','Corrige_ML.ipynb','Memento_ML.pdf']) fs.copyFileSync('pratique/'+name,path.join(tp,name));
+  const dossier=process.env.PROJET||'../ml-boulangeries-france';
+  const fichiers=['requirements.txt','data/communes.csv.gz','data/commerces.csv.gz','data/indicateurs.csv.gz','data/departements.csv.gz','resultats/predictions_validation.csv.gz','resultats/predictions_test.csv.gz','resultats/validation.csv','resultats/grilles.csv','resultats/essais.csv'];
+  for(const nom of fichiers){
+    const cible=path.join(tp,nom);fs.mkdirSync(path.dirname(cible),{recursive:true});fs.copyFileSync(path.join(dossier,nom),cible)
+  }
+  fs.copyFileSync('pratique/Mode-emploi.txt',path.join(tp,'Mode-emploi.txt'));
+}
 let css='',licences=[];
 for(const [folder,nom] of [['manrope','Manrope'],['source-serif-4','Serif'],['jetbrains-mono','Jet']]){
  let base='node_modules/@fontsource-variable/'+folder;
@@ -39,6 +49,6 @@ for(let n of ['three','katex'])licences.push(n+'\n'+read('node_modules/'+n+'/LIC
 licences.push('Voix française de synthèse SIWIS (Piper)\nhttps://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD\nCorpus SIWIS French Speech Synthesis Database, Université d’Édimbourg, CC BY 4.0, https://datashare.is.ed.ac.uk/handle/10283/2353\nNarration originale créée par synthèse vocale.\n\nDonnées agrégées, source : Insee et API Découpage administratif. Dates et conditions de réutilisation : https://github.com/VitalysRDT/ml-boulangeries-france/tree/main/data');
 fs.writeFileSync(path.join(output,'credits.txt'),licences.join('\n\n-----------------\n\n'));
 const js=(await build({entryPoints:[lecture?'web/lecture.js':mini?'web/cinema.js':'web/app.js'],target:'es2022',write:false,format:'iife',bundle:true,minify:true,legalComments:'none',loader:{'.png':'dataurl','.jpg':'dataurl','.svg':'dataurl','.woff2':'dataurl','.webp':'dataurl','.html':'text'}})).outputFiles[0].text;
-let body='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#125852"><meta name="robots" content="noindex"><meta name="description" content="Un cours pas à pas pour comprendre la classification de communes françaises, les choix de modèles et le code des deux notebooks."><title>Apprentissage automatique · Boulangeries</title><style>'+css+'</style></head><body><a class="skip" href="#cours" onclick="event.preventDefault();document.getElementById(&quot;cours&quot;).focus()">Aller au cours</a><div id="haut"></div><main id="cours" tabindex="-1"></main><footer><div class="wrap"><span>Apprentissage automatique · Étude des boulangeries en France</span><a href="credits.txt">Sources et licences</a></div></footer><noscript>Ce cours interactif utilise JavaScript. Les films restent disponibles dans le dossier videos.</noscript><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
+let body='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#125852"><meta name="robots" content="noindex"><meta name="description" content="Un cours pas à pas pour comprendre la classification de communes françaises, les choix de modèles et le code des deux notebooks."><title>Apprentissage automatique · Boulangeries</title><style>'+css+'</style></head><body><a class="skip" href="#cours" onclick="event.preventDefault();document.getElementById(&quot;cours&quot;).focus()">Aller au cours</a><div id="haut"></div><main id="cours" tabindex="-1"></main><footer><div class="wrap"><span>Apprentissage automatique · Étude des boulangeries en France</span><div class="linksFin"><a href="#ressources">Fiches et TP</a><a href="credits.txt">Sources et licences</a></div></div></footer><noscript>Ce cours interactif utilise JavaScript. Les films restent disponibles dans le dossier videos.</noscript><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
 fs.writeFileSync(path.join(output,'index.html'),body);
 console.log('Page',output,body.length,'caractères. Sous-titres',Object.values(tracks).reduce((a,b)=>a+b.length,0),'repères.');

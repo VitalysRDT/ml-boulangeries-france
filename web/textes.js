@@ -1,3 +1,4 @@
+import {tpLesson} from './ressources.js';
 import {ico,esc,$,$$,pad,pct,fmt,doc,canal,openTab,lineLink,raccourci} from './commun.js';
 import {codes} from './code.js';
 import contenu from '../.contenu/cours.json';
@@ -27,14 +28,14 @@ export function accueil(){
  return '<div class="wrap pageDepart"><section class="hero"><div class="introHero"><div class="rep"><i></i> Projet FIL A3 &nbsp; / &nbsp; 18 leçons</div>'+
  '<h1>Une commune<br>a&#8209;t&#8209;elle une<br>boulangerie&#8239;?</h1><p>Apprends à prédire la réponse. Pars d’une ligne de Python, suis les décisions du modèle et explique le résultat à l’oral.</p>'+
  '<div class="heroActions"><a class="btn" href="#cours/'+active+'">'+(reprise?'Reprendre la leçon '+active:'Commencer le cours')+' '+ico('next',19)+'</a><a class="btn muted" href="#films/commune">'+ico('play',15)+' Première vidéo</a></div>'+
- '<div class="repereTemps"><span>11 h 15 de parcours indicatif</span><i></i><span>6 films en 3D</span><i></i><span>72 exercices</span></div></div>'+
+ '<div class="repereTemps"><span>11 h 15 de cours guidé</span><i></i><span>6 films en 3D</span><i></i><span>72 exercices</span></div></div>'+
  '<div class="paysage">'+heroBg+montrerBourg()+'</div></section>'+
  '<div class="chemin"><div class="chapList"><div class="choiceRow"><h2>Ton parcours</h2><div class="switch" id="plan"><button aria-pressed="true" data-plan="chap">Par thème</button><button aria-pressed="false" data-plan="jour">Sur 7 jours</button></div></div><div id="programme">'+programme('chap')+'</div></div>'+
  '<aside class="penseBete"><section class="scorecard"><p class="legend">Ma progression</p><strong>'+n+' <span>/ 18 leçons</span></strong>'+progress(n,18)+
  '<dl><div><dt>Exercices réussis</dt><dd>'+Object.values(etat.quiz).filter(v=>v===1).length+' / 72</dd></div><div><dt>Films terminés</dt><dd>'+Object.keys(etat.videos).length+' / 6</dd></div><div><dt>Lignes comprises</dt><dd>'+fmt(Object.keys(etat.line).length)+' / 1 198</dd></div></dl>'+
  '<button data-save>'+ico('save',15)+' Sauvegarde et notes</button></section>'+
  '<section class="blocRessource"><h3>Les deux notebooks</h3><p>Choisis une ligne pour voir son explication, le piège à éviter et la sortie de la cellule.</p><a href="#code/A01/1">'+ico('code')+' Étude · 36 cellules</a><a href="#code/B01/1">'+ico('code')+' Essais · 14 cellules</a><a href="#code/X/1">'+ico('code')+' Scripts techniques</a></section>'+
- '<section class="blocRessource"><h3>Pour pratiquer</h3><a href="#exercices">'+ico('quiz')+' Quiz corrigés</a><a href="#oral">'+ico('mic')+' Simulation d’oral</a><a href="#lexique">'+ico('gloss')+' Lexique · 130 notions</a><a href="'+doc+'"'+openTab+'>'+ico('external')+' Dépôt du projet</a></section></aside></div></div>'
+ '<section class="blocRessource"><h3>Pour pratiquer</h3><a class="versTout" href="#ressources">'+ico('download')+' TP et mémento PDF</a><a href="#exercices">'+ico('quiz')+' Quiz corrigés</a><a href="#oral">'+ico('mic')+' Simulation d’oral</a><a href="#lexique">'+ico('gloss')+' Lexique · 130 notions</a><a href="'+doc+'"'+openTab+'>'+ico('external')+' Dépôt du projet</a></section></aside></div></div>'
 }
 function programme(mode){
  const jour=mode==='jour';
@@ -77,7 +78,7 @@ export function lecon(k){
  c.items.map(texteBloc).join('')+
  '<div class="reponseOrale"><span>'+ico('mic')+' À reformuler à voix haute</span><p>'+esc(c.oral)+'</p></div>'+
  '<div class="reflexes"><a href="#exercices/'+c.id+'" class="btn">'+ico('quiz',17)+' 4 exercices corrigés</a> <a href="#lexique/'+c.id+'" class="btn muted">Notions du chapitre</a></div>'+
- '<div class="noteZone"><label for="mesNotes">Explique cette leçon avec tes propres mots</label><textarea id="mesNotes" placeholder="Sans regarder, qu’as-tu retenu ?" rows="3" maxlength="4000">'+esc(etat.notes['lecon'+c.id]||'')+'</textarea><small>Notes conservées sur cet appareil.</small></div>'+
+ tpLesson(c.id)+'<div class="noteZone"><label for="mesNotes">Explique cette leçon avec tes propres mots</label><textarea id="mesNotes" placeholder="Sans regarder, qu’as-tu retenu ?" rows="3" maxlength="4000">'+esc(etat.notes['lecon'+c.id]||'')+'</textarea><small>Notes conservées sur cet appareil.</small></div>'+
  '<div class="endLesson"><button id="valider" class="btn">'+ico('check')+' <span>'+(etat.lu[c.id]?'Reprendre cette leçon':'Marquer comme comprise')+'</span></button>'+
  (suivant?'<a class="btn muted" href="#cours/'+suivant.id+'">Leçon '+suivant.id+' '+ico('next')+'</a>':'<a class="btn muted" href="#oral">Simuler l’oral '+ico('mic')+'</a>')+'</div>'+
  (prev?'<a class="precedente" href="#cours/'+prev.id+'">'+ico('prev',15)+' '+esc(prev.titre)+'</a>':'')+'</article>'+

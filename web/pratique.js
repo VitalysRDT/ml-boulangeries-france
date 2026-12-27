@@ -14,7 +14,7 @@ const lisible=(v)=>String(v).replace('.',',');
 export function exercices(k){
  return '<div class="wrap pageP">'+pageHead('Entraînement · 72 questions','Une question à la fois','Réponds avant de lire l’explication. Tu retrouveras la ligne exacte du projet après chaque essai.')+
  '<div class="exGrid"><aside class="selectionEx"><label>Choisir une séance<select id="themeEx">'+chapOpts('Les 18 leçons')+'<option value="erreurs">Mes erreurs à reprendre</option><option value="neuves">Questions non tentées</option></select></label>'+
- '<div id="progressQuiz"></div><button id="brasser" class="btn muted slim">'+ico('shuffle',16)+' Mélanger cette séance</button><a class="petitLien" href="#parcours">'+ico('prev',15)+' Revenir au parcours</a></aside>'+
+ '<div id="progressQuiz"></div><button id="brasser" class="btn muted slim">'+ico('shuffle',16)+' Mélanger cette séance</button><a class="petitLien" href="#parcours">'+ico('prev',15)+' Revenir au parcours</a><a class="petitLien" href="#ressources">Faire le TP Python</a></aside>'+
  '<section id="travail" aria-label="Question en cours"></section></div></div>'
 }
 function mix(tab){
@@ -156,9 +156,10 @@ export function chercher(d){
     let result=lexique.filter(z=>findIn(z.nom+' '+z.desc,mot)).sort((a,b)=>Number(findIn(b.nom,mot))-Number(findIn(a.nom,mot))).slice(0,6);
     let videos=films.flatMap(v=>v.cues.map((q,i)=>({t:v.id,k:q.titre,txt:q.texte,time:q.debut}))).filter(v=>findIn(v.k+' '+v.txt,mot)).slice(0,3);
     let selections=mot?chercherCode(mot).slice(0,7):[];
+    let docs=findIn('ressources exercices python tp corrigé fiches mémento pdf téléchargement',mot)?[['ressources','TP','Fiches, exercices Python et corrigé']]:[];
     let pages=cours.flatMap(x=>x.items.map((v,i)=>({v,i,ch:x.id}))).filter(y=>y.v[0]==='h'&&findIn(y.v[1],mot)).slice(0,4);
     let rs=(title,vals,fn)=>vals.length?'<h3>'+title+'</h3>'+vals.map(v=>{const [key,label,nom]=fn(v);return '<a href="#'+key+'"><b>'+esc(label)+'</b><span>'+esc(nom)+'</span>'+ico('fleche',15)+'</a>'}).join(''):'';
-    out.innerHTML=mot?(rs('Leçons',noms,x=>['cours/'+x.id,x.id,x.titre])+rs('Passages',pages,x=>['cours/'+x.ch+'/s'+x.i,x.ch,x.v[1]])+rs('Notions',result,x=>['lexique/tout/'+lexique.indexOf(x),x.ch,x.nom])+rs('Code',selections,x=>['code/'+x.c.id+'/'+x.l,x.c.id+' · '+x.l,x.txt])+rs('Films',videos,x=>['films/'+x.t+'/'+x.time,clock(x.time),x.k])):rs('Accès rapides',[['cours/01','01','Commencer par une commune'],['code/A21/8','A21','Décomposer une ligne de code'],['cours/09/lab-seuil','09','Faire varier le seuil'],['oral','Oral','Simuler une question du professeur']],x=>x);
+    out.innerHTML=mot?(rs('Ressources',docs,x=>x)+rs('Leçons',noms,x=>['cours/'+x.id,x.id,x.titre])+rs('Passages',pages,x=>['cours/'+x.ch+'/s'+x.i,x.ch,x.v[1]])+rs('Notions',result,x=>['lexique/tout/'+lexique.indexOf(x),x.ch,x.nom])+rs('Code',selections,x=>['code/'+x.c.id+'/'+x.l,x.c.id+' · '+x.l,x.txt])+rs('Films',videos,x=>['films/'+x.t+'/'+x.time,clock(x.time),x.k])):rs('Accès rapides',[['cours/01','01','Commencer par une commune'],['code/A21/8','A21','Décomposer une ligne de code'],['cours/09/lab-seuil','09','Faire varier le seuil'],['oral','Oral','Simuler une question du professeur'],['ressources','TP','Ouvrir les exercices Python et les fiches']],x=>x);
     if(!out.innerHTML)out.innerHTML='<p class="mutedResult">Aucun résultat. Essaie un terme plus court.</p>';
    }
    out.onclick=e=>{if(e.target.closest('a'))dlg.close()};

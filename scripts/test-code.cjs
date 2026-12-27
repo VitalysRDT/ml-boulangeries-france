@@ -1,5 +1,6 @@
 const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
+fs.mkdirSync('../etudes/qa',{recursive:true});
 const site=process.argv[2]||require('url').pathToFileURL(path.resolve('dist/index.html')).href;
 const corpus=JSON.parse(fs.readFileSync('.contenu/code.json','utf-8'));
 (async()=>{

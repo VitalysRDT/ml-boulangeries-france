@@ -1,8 +1,22 @@
 {
-  "name":"atelier-ml-boulangeries",
-  "type":"module",
-  "version":"1.0.0",
-  "private":true,
-  "scripts":{"build":"node scripts/compiler.mjs"},
-  "dependencies":{"three":"0.180.0","katex":"0.16.22","esbuild":"0.28.2","@fontsource-variable/manrope":"5.2.6","@fontsource-variable/source-serif-4":"5.2.6","@fontsource-variable/jetbrains-mono":"5.2.6"}
+  "name": "atelier-ml-boulangeries",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "python scripts/annoter.py && python scripts/contenu.py && python scripts/donnees.py && python scripts/rejouer.py",
+    "build": "node scripts/compiler.mjs",
+    "test": "node scripts/test-parcours.cjs && node scripts/test-code.cjs && node scripts/test-films.cjs && node scripts/test-interactions.cjs && node scripts/test-ressources.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "katex": "0.16.22",
+    "esbuild": "0.28.2",
+    "@fontsource-variable/manrope": "5.2.6",
+    "@fontsource-variable/source-serif-4": "5.2.6",
+    "@fontsource-variable/jetbrains-mono": "5.2.6"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
 }

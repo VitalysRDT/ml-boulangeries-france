@@ -31,7 +31,7 @@ Une classification choisit une classe. Une régression pourrait par exemple esti
 % 01 39 | 02 23–29, 52–53
 ## L’ordre réel d’un notebook
 Une cellule de texte explique. Une cellule Python fait exécuter des instructions à un **noyau**, le processus qui garde en mémoire les variables. Les nombres entre crochets donnent l’ordre d’exécution. Une sortie déjà visible peut dater d’une exécution antérieure.
-En Colab, ouvre d’abord une copie de travail. Exécute une cellule avec **Maj + Entrée**. Avant de conclure que tout fonctionne, redémarre la session et exécute depuis le début. Le lecteur de ce site reproduit les lignes et les sorties. Le notebook d’entraînement permet, lui, d’exécuter ton propre Python.
+Dans Colab, ouvre d’abord une copie de travail. Exécute une cellule avec **Maj + Entrée**. Avant de conclure que tout fonctionne, redémarre la session et exécute depuis le début. Le lecteur de ce site reproduit les lignes et les sorties. Le notebook d’entraînement permet, lui, d’exécuter ton propre Python.
 !line A01 32 Voir la graine et le chronomètre
 ## Affecter et comparer
 `population = 799` demande à Python d’évaluer ce qui est à droite, puis d’associer le résultat au nom de gauche. Avec `population == 799` on pose une question qui renvoie `True` ou `False`. L’opérateur `!=` demande si les deux côtés sont différents.
@@ -77,7 +77,7 @@ Un **DataFrame** pandas a deux axes, les lignes et les colonnes. Une **Series** 
 ## Étiquette ou position ?
 `loc` reçoit une étiquette d’index ou un masque booléen. `iloc` reçoit une position entière ou une liste de positions. `at` lit une seule case à partir de ses deux étiquettes. Les trois instructions suivantes sont à essayer sur le petit tableau du laboratoire.
 !lab index
-Le piège dans le vrai code est le passage de pandas à NumPy. Deux Series se combinent en général par **index**. Après `to_numpy()` on perd ces étiquettes. Les deux tableaux doivent alors être dans le même ordre.
+Le piège dans le code du projet est le passage de pandas à NumPy. Deux Series se combinent en général par **index**. Après `to_numpy()` on perd ces étiquettes. Les deux tableaux doivent alors être dans le même ordre.
 !line A23 17 Comprendre le réalignement avant la mesure
 ## Lire un masque de sélection
 Une comparaison comme `base.population > 0` retourne une série de booléens. `base.loc[masque]` garde les lignes vraies. `~masque` inverse la réponse. Avec `&` on impose les deux conditions et avec `|` on en exige au moins une. Entoure chaque comparaison de parenthèses avant de les combiner.

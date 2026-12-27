@@ -28,7 +28,7 @@ data=json.loads((D/'chiffres.json').read_text())
 d={}
 def lines(df):
     return json.loads(df.to_json(orient='records',force_ascii=False))
-# Les coordonnées en centièmes de millidegré et un code de groupe suffisent à la carte.
+# Les coordonnées en millièmes de degré et un code de groupe suffisent à la carte.
 points=np.zeros(len(df),dtype=[('x','<i2'),('y','<i2'),('r','u1')])
 points['x']=(df.lon*1000).round().astype(int)
 points['y']=((df.lat-46)*1000).round().astype(int)

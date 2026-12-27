@@ -40,7 +40,7 @@ function recap(c){
  return '<span class="meter" aria-hidden="true"><i style="width:'+100*m/o+'%"></i></span><span class="meterText">'+m+' / '+o+' lignes comprises</span>'
 }
 export function lecteur(id,row,avecCours=true){
- let key=codes[id]?id:etat.retour.split('/')[0],c=codes[key]||codes.A01;
+ let key=Object.hasOwn(codes,id)?id:etat.retour.split('/')[0],c=codes[key]||codes.A01;
  let n=Math.max(1,Math.min(+row||(!id?Number(etat.retour.split('/')[1]):1)||1,c.lines.length));
  const working=groupe(c.id),section=list.filter(cell=>groupe(cell.id)===working);
  return '<div class="codeLayout" data-cell="'+c.id+'" data-ligne="'+n+'"><aside class="codeSide">'+
@@ -53,7 +53,7 @@ export function lecteur(id,row,avecCours=true){
  '<div class="readTools">'+(avecCours?'<a class="btn muted slim" href="#cours/'+c.lesson+'">'+ico('book',15)+' Leçon '+c.lesson+'</a>':'')+
  '<a class="btn muted slim" href="'+(working==='S'?doc+'/blob/'+pin+'/'+c.source:colab+c.source)+'"'+openTab+'>'+(working==='S'?'GitHub':'Colab')+ico('external',15)+'</a></div></div>'+
  '<p class="but">'+esc(c.but)+'</p>'+
- '<div class="readerBar"><div class="switch"><button data-mode="un" aria-pressed="true">Pas à pas</button><button data-mode="tous" aria-pressed="false">Toutes les lignes</button></div><div class="readProgress">'+recap(c)+'</div><button class="copyCell iconBtn" title="Copier toute la cellule" aria-label="Copier toute la cellule">'+ico('copy',17)+'</button></div>'+
+ '<div class="readerBar"><div class="switch"><button data-mode="un" aria-pressed="true">Pas à pas</button><button data-mode="tous" aria-pressed="false">Toutes les lignes</button></div><button class="memoToggle" type="button" aria-pressed="false">Me tester</button><div class="readProgress">'+recap(c)+'</div><button class="copyCell iconBtn" title="Copier toute la cellule" aria-label="Copier toute la cellule">'+ico('copy',17)+'</button></div>'+
  '<div class="reading">'+
  '<div class="lignes" tabindex="0" aria-label="Code source, flèches haut et bas pour se déplacer">'+c.lines.map((l,i)=>'<div id="ln'+(i+1)+'" class="pair '+(!l.trim()?'vide':'')+'"><button class="cLine" data-i="'+(i+1)+'" aria-label="Ligne '+(i+1)+' '+esc(l)+'" tabindex="-1"><span class="idx">'+(i+1)+'</span><code>'+c.colored[i]+'</code></button>'+(l.trim()?'<div class="allNote">'+esc(c.notes[i])+'</div>':'')+'</div>').join('')+'</div>'+
  '<div class="explication"></div></div>'+
@@ -99,7 +99,8 @@ export function activerLecteur(){
   if(l>0&&l<=c.lines.length)show(l);
   else{let page=list[prevPage+step];if(page)va(page.id,step===1?1:page.lines.length)}
  }
- function show(l){
+ let interroger=false;
+ function show(l,revele=false){
    line=+l;let code=c.lines[l-1],s=pos(c,l-1),acquis=!!etat.line[s],mark=!!etat.marked[s];
    etat.retour=s;garder();
    if(location.hash!=='#code/'+s)history.replaceState(null,'','#code/'+s);
@@ -108,9 +109,11 @@ export function activerLecteur(){
    for(let a of $$('.cLine[aria-current]'))a.removeAttribute('aria-current');
    $('.cLine',active).setAttribute('aria-current','true');
    html.innerHTML='<div class="noteTop"><strong>'+c.id+' · ligne '+line+'</strong><button class="pin iconBtn '+(mark?'saved':'')+'" aria-pressed="'+mark+'" title="À revoir" aria-label="À revoir">'+ico('save',18)+'</button></div>'+
-     '<pre><code>'+c.colored[line-1].trim()+'</code></pre><p>'+esc(c.notes[line-1])+'</p>'+
-     (code.trim()?'<button aria-pressed="'+acquis+'" class="btn slim '+(acquis?'muted':'')+'" id="acquis">'+ico('check',16)+' '+(acquis?'Ligne comprise':'Compris, continuer')+'</button>':'')+
+     '<pre><code>'+c.colored[line-1].trim()+'</code></pre>'+
+     (interroger&&!revele&&code.trim()?'<div class="maskedExplain"><p>Explique cette ligne à voix haute.</p><ol><li>Que lit-elle ?</li><li>Quelle opération fait-elle ?</li><li>Quel résultat ou effet obtiens-tu ?</li></ol><button id="devoiler" class="btn slim">'+ico('eye',16)+' Voir l’explication</button></div>':'<p>'+esc(c.notes[line-1])+'</p>'+
+     (code.trim()?'<button aria-pressed="'+acquis+'" class="btn slim '+(acquis?'muted':'')+'" id="acquis">'+ico('check',16)+' '+(acquis?'Ligne comprise':'Compris, continuer')+'</button>':''))+
      (c.commun?'<small>À comparer avec <a href="#code/'+c.commun+'/1">'+c.commun+'</a> dans le premier carnet.</small>':'');
+   if($('#devoiler'))$('#devoiler').onclick=()=>show(line,true);
    $('.pin').onclick=()=>{marquer('marked',s,!mark);show(line);if(only)afficherMenu();$('.pin').focus({preventScroll:true})};
    const lu=$('#acquis');if(lu)lu.onclick=()=>{
        marquer('line',s,!acquis);if(acquis||line===c.lines.length)show(line);else move(1)
@@ -124,10 +127,11 @@ export function activerLecteur(){
    }
  }
  function setMode(mode){
-   zone.dataset.mode=mode;$$('.switch button',zone).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+   $('.memoToggle').hidden=mode==='tous';zone.dataset.mode=mode;$$('.switch button',zone).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
    if(mode==='un')show(line)
    else {const target=$('#ln'+line); if(line>1)target.scrollIntoView({block:'center'})}
  }
+ $('.memoToggle').onclick=e=>{interroger=!interroger;e.currentTarget.setAttribute('aria-pressed',String(interroger));e.currentTarget.textContent=interroger?'Test actif · Quitter':'Me tester';show(line)};
  root.onclick=e=>{
     let b=e.target.closest('button');
     if(!b)return;
