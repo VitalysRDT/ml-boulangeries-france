@@ -1,0 +1,143 @@
+@@ X 17 Des publications aux cinq fichiers
+> Reconstituer les petits extraits utilisés par les deux carnets. Ce script facultatif est plus long que le chargement ordinaire car il vérifie les sources et les jointures.
+! Les publications peuvent être remplacées. Si l’empreinte d’un fichier change, il faut vérifier l’édition. Le cours et les carnets fonctionnent avec les extraits figés.
+? Pourquoi rapprocher deux tables de boulangeries publiées par le même organisme ? | Pour vérifier les codes de communes et les effets du découpage administratif. Elles reposent sur le même inventaire, donc ne constituent pas deux observations indépendantes de la réalité.
+1 Les trois guillemets ouvrent la description du script, accessible ensuite par __doc__.
+3 Cette ligne de documentation précise les versions nécessaires à l’extraction. Le lecteur ordinaire des notebooks n’a pas à lire les fichiers Excel d’origine.
+4 Les publications initiales sont mises en cache pour pouvoir reprendre l’extraction sans les retélécharger à chaque passage.
+5 Fin de la chaîne de documentation du module Python.
+6 Cette directive diffère l’évaluation des annotations de types dans l’environnement Python utilisé. Elle ne modifie pas les données.
+8 argparse permet de lire les options passées au lancement du programme.
+9 gzip assurera la compression de chaque CSV produit.
+10 hashlib sert au contrôle des données téléchargées et à l’affichage des empreintes des copies produites.
+11 io fournit un fichier en mémoire, pratique pour lire un classeur à l’intérieur d’une archive.
+12 json convertit la réponse structurée du service géographique en objets Python.
+13 Path représente ici les chemins d’accès aux archives et aux dossiers du projet.
+14 urlopen récupère les contenus en ligne quand la copie locale n’existe pas.
+15 ZipFile permet d’ouvrir l’archive et d’en lire un fichier donné sans tout extraire.
+17 pandas fournit la lecture tabulaire et les opérations sur les colonnes, avec le nom court pd.
+19 __file__ désigne le fichier Python. Après résolution du chemin, parents[0] est scripts et parents[1] la racine du dépôt.
+20 LIENS associe une clé locale courte à chaque fichier distant utilisé.
+21 La première archive contient les classeurs de comptages, dont l’onglet Commerce de la BPE 2025.
+22 Le deuxième fichier contient des indicateurs de présence sur plusieurs années. Seule l’année 2025 servira au recoupement.
+23 Les aires d’attraction fournissent la liste des communes et leurs catégories en géographie du 1er janvier 2026.
+24 Le comparateur de territoires fournit le recensement et les indicateurs socio-économiques.
+25 La requête géographique demande plusieurs champs dont mairie. Ses coordonnées permettront de positionner chaque commune sur la carte.
+26 On termine le dictionnaire des cinq publications.
+27 EMPREINTES associe les mêmes noms aux signatures de contenu attendues. On contrôle ici les octets des publications brutes.
+28 Cette valeur attendue concerne l’archive de dénombrement des équipements.
+29 Cette empreinte distingue l’édition de la table d’évolution utilisée pour vérifier les communes positives.
+30 Cette entrée fige le classeur de composition communale et la version des zonages.
+31 Cette entrée identifie l’archive compressée du comparateur avant le filtrage des lignes de 2023.
+32 Cette valeur contrôle la réponse de l’API Géo, susceptible d’évoluer au fil du temps.
+33 On ferme la correspondance des cinq fichiers et de leurs empreintes.
+34 Le dictionnaire suivant traduit les codes bruts des mesures Insee en noms de colonnes employés dans les deux notebooks.
+35 On associe population, superficie et population des 15–64 ans à leurs trois identifiants officiels.
+36 Ces deux mesures sont tous les logements et les seules résidences principales.
+37 Les logements secondaires ou occasionnels et les logements vacants forment les deux autres composantes du total.
+38 Les résidences principales occupées par leurs propriétaires sont séparées de la population des ménages, deux mesures de nature différente.
+39 La dernière paire associe le nombre d’emplois salariés et le niveau de vie médian à leurs noms de travail.
+40 Les onze mesures sont désormais définies dans l’ordre où elles seront exportées.
+43 La fonction sha attend un objet de chemin. Elle sert aussi bien aux sources qu’aux CSV compressés après transformation.
+44 On lit le fichier comme des octets et on renvoie l’empreinte SHA-256 en caractères hexadécimaux. Le test vise l’identité de deux copies.
+47 On ouvre la définition de la fonction qui assure la présence des cinq publications dans un dossier.
+48 Les dossiers parents nécessaires sont créés et un dossier déjà présent est accepté.
+49 La boucle fournit successivement un nom local et son adresse distante.
+50 L’opérateur / de Path combine le dossier et le nom de fichier.
+51 Une copie déjà présente évite un nouvel accès au réseau. L’empreinte sera tout de même vérifiée.
+52 On ouvre la réponse HTTP avec un délai de 120 secondes pour les opérations réseau. Le bloc with gère la fermeture.
+53 La réponse est lue en mémoire avant l’écriture du fichier.
+54 write_bytes enregistre exactement les octets reçus, sans les réencoder comme du texte.
+55 On compare au contenu de référence la copie existante ou celle qui vient d’être reçue.
+56 Si les octets diffèrent, le programme s’arrête avec un message qui indique le nom de la publication à examiner.
+57 Python joint cette deuxième partie du message à la première. Les extraits déjà validés restent disponibles dans data.
+60 Cette fonction reçoit l’archive et le nom du classeur que l’on veut lire à l’intérieur.
+61 Le gestionnaire de contexte ouvre puis referme automatiquement le fichier ZIP.
+62 La méthode read lit le classeur dans l’archive. BytesIO le présente comme un fichier et le moteur calamine le rend lisible par pandas.
+65 Cette fonction construit les deux tables d’identification et de positionnement des communes.
+66 On ouvre le classeur de composition des aires à la date retenue.
+67 header=5 choisit la sixième ligne comme en-tête. Le type texte préserve les zéros initiaux des codes.
+68 L’onglet par aire fournit seulement l’identifiant AAV2020 et la tranche de taille TAAV2017.
+69 Plusieurs communes peuvent appartenir à la même aire, mais une aire ne doit fournir qu’une ligne de taille. C’est le sens de m:1.
+70 On conserve six champs et on en fait une copie indépendante pour les renommer.
+71 Les nouveaux noms reprennent l’ordre des six colonnes sélectionnées. Un mauvais ordre inverserait les significations.
+72 Le référentiel doit avoir 34 875 lignes, un code distinct par commune et aucune valeur absente sur ces six colonnes.
+73 Le texte encodé en UTF-8 est transformé en une liste de fiches géographiques Python.
+74 Le constructeur attend une liste de lignes. La prochaine instruction crée un triplet par commune.
+75 Chaque fiche fournit son code puis les deux coordonnées de la mairie. L’étoile déplie le couple longitude, latitude dans le triplet.
+76 Les trois colonnes sont nommées dans cet ordre. Inverser longitude et latitude fausserait la carte.
+77 On ne garde que les clés du champ communal en reliant les points par code avec une contrainte d’unicité des deux côtés.
+78 Le nombre de communes doit être conservé et chacune doit disposer de coordonnées.
+79 Les deux DataFrame restent séparés. Le premier décrit le zonage, le second sert à la carte.
+82 La fonction recensement transforme un grand fichier d’indicateurs au format long en une ligne par commune.
+83 On collecte les parties filtrées du fichier, sans conserver en mémoire toutes les colonnes et toutes les années.
+84 Le premier with ouvre le ZIP. Le second ouvre le fichier comparateur.csv à l’intérieur. Ils seront fermés ensemble.
+85 Le séparateur du fichier source est le point-virgule. dtype=str préserve les codes. chunksize limite chaque lecture à 120 000 lignes.
+86 usecols limite les colonnes lues. Les quatre premières concernent le référentiel, le niveau géographique, le code et l’année.
+87 On récupère aussi la nature de la mesure, sa valeur et son éventuel statut confidentiel.
+88 La condition exige la géographie de 2026 et le niveau communal COM. Le symbole & combine deux critères ligne par ligne.
+89 On exige des valeurs datant de 2023 et un code de mesure présent parmi les onze clés du dictionnaire.
+90 loc applique les quatre conditions réunies au morceau de données courant.
+91 Toutes les observations signalées confidentielles par C doivent demeurer absentes. Une valeur zéro à leur place serait une autre information.
+92 On conserve seulement les trois colonnes nécessaires pour reconstruire le tableau final, une fois que les filtres ont joué leur rôle.
+93 Ce commentaire explique le choix de pivot. Une même paire code, mesure ne doit pas être présente deux fois.
+94 concat réunit les morceaux. pivot construit une ligne par code GEO et une colonne par mesure, remplie avec OBS_VALUE.
+95 L’ordre des colonnes est stabilisé selon le dictionnaire. rename remplace ensuite les codes techniques par les noms courts.
+96 On enlève le titre technique de l’axe des colonnes qui avait été hérité du pivot. Les noms des variables restent intacts.
+97 L’index GEO est renommé code puis rétabli en colonne ordinaire. Le résultat pourra être exporté sans dépendre d’un index implicite.
+100 La fonction de comptage reçoit le dossier et le référentiel communal pour vérifier les clés et les totaux.
+101 On lit le fichier du thème Commerce dans l’archive nationale de la BPE.
+103 On déclare une fonction locale commune aux lectures par commune, département et zone nationale. Elle voit le classeur b de la fonction englobante.
+104 La première ligne après l’en-tête du classeur contient les intitulés en toutes lettres. Elle doit être sautée.
+105 parse récupère l’onglet au format texte. iloc[1:] ignore la première ligne de données apparente et conserve toutes les suivantes.
+106 On garde la première colonne et celle dont l’en-tête est B207. get_loc retrouve sa position même si d’autres colonnes la précèdent.
+107 On nomme la clé en fonction du niveau géographique. Le nombre d’établissements s’appelle toujours nb_b207.
+108 to_numeric convertit le texte et interrompt la lecture en cas de valeur impossible. Le résultat est converti en entier pour ce comptage.
+109 La clé doit être unique dans l’onglet et les comptages ne peuvent pas être négatifs.
+110 La fonction interne rend une table à deux colonnes prête à être comparée aux autres.
+112 Trois appels de la même fonction fournissent les niveaux commune, département et France.
+113 Aucune clé du fichier Commerce ne doit être étrangère au référentiel des communes.
+114 On joint les comptages sur tous les couples code et département du référentiel. La jointure gauche garde les communes absentes de l’onglet.
+115 On calcule les totaux par département puis on trie les étiquettes pour les rapprocher de la table de référence.
+116 On exige l’égalité avec les 101 nombres de l’onglet départemental B207, dans le même ordre de codes.
+117 Une comparaison chaînée vérifie à la fois l’accord avec le total France et la valeur de référence de 50 122 établissements.
+118 Le filtre sur les départements de deux caractères limite la somme à la métropole. On contrôle le total FM de 48 344 établissements.
+120 Le commentaire annonce un recoupement avec un autre format de diffusion issu de la même base.
+121 Pour Paris, Lyon et Marseille, les arrondissements municipaux sont à ramener au code communal avant toute comparaison.
+122 On lit la table d’évolution directement depuis l’archive. Le code GEO doit conserver sa forme textuelle.
+123 Les cinq colonnes conservées indiquent l’année, le code, le niveau géographique, le type d’équipement et la présence.
+124 On choisit seulement l’année 2025 et le code B207. L’édition contient d’autres années qui ne doivent pas entrer dans cette cible.
+125 Toutes les valeurs retenues doivent être des indicatrices 0 ou 1. Un comptage supérieur à un signalerait une mauvaise lecture du fichier.
+126 Le masque arr cible les lignes dont le niveau est l’arrondissement municipal et non la commune entière.
+127 Pour ces seuls arrondissements, les deux premiers caractères indiquent laquelle des trois communes mères utiliser.
+128 On vérifie que les préfixes des arrondissements rencontrés sont exactement ceux des trois villes prévues.
+129 On remplace chaque code d’arrondissement concerné par celui de sa commune. Les autres codes restent inchangés.
+130 On refuse tout niveau géographique autre que COM ou ARM dans cet extrait.
+131 On ne garde que les lignes positives et on place les codes dans un ensemble. Plusieurs arrondissements positifs donnent ainsi une seule commune.
+132 On exige le même ensemble de codes positifs que dans les comptages de Commerce. Ce contrôle est plus précis qu’une simple comparaison de nombres de communes.
+133 On renvoie les comptages par commune et par département. La table d’évolution et le total France n’avaient qu’un rôle de vérification.
+136 La fonction d’export reçoit un tableau, un chemin de sortie et le nom de la clé qui doit être unique.
+137 Un dernier contrôle évite de publier une clé dupliquée ou absente dans les extraits.
+138 On ordonne les lignes par clé et on produit le CSV sans index numérique. Le retour à la ligne est fixé pour rendre les fichiers comparables.
+139 On ouvre la destination en écriture binaire et on prépare une compression gzip autour de ce flux.
+140 Le nom d’origine est vide et la date intégrée à l’archive vaut 0. Cela évite de changer les octets simplement à cause du lieu ou de l’heure de création.
+141 Le flux gzip est appelé f dans le bloc. La sortie finale sera correctement fermée en quittant ce bloc.
+142 Le texte CSV devient des octets UTF-8 avant d’être écrit dans le flux compressé.
+143 L’affichage réunit le nom, l’effectif et l’empreinte de sortie, que l’on peut comparer à la liste du notebook.
+146 La fonction principale commande les tâches d’extraction dans un ordre qui respecte leurs dépendances.
+147 On prépare l’interprétation des arguments du terminal et on donne la documentation du module pour le message d’aide.
+148 L’option --sources permet de choisir le cache des publications brutes. Sans option on utilise le dossier sources-brutes du projet.
+149 L’option --sortie permet d’écrire ailleurs que dans data. C’est utile pour comparer une reconstruction aux fichiers versionnés.
+150 Les options saisies sont transformées en chemins accessibles dans args.
+151 On vérifie les cinq publications et on télécharge celles qui n’ont pas encore de copie.
+152 On récupère le référentiel communal et les positions de mairies qui serviront à la carte.
+153 Le comparateur est filtré et pivoté pour obtenir les onze mesures initiales.
+154 On construit les comptages des communes et des départements, en contrôlant le champ et les deux formats de la BPE.
+155 Tous les codes de la métropole doivent être couverts par la table des indicateurs. Il reste possible qu’un indicateur particulier soit manquant.
+156 On prépare le dossier où les fichiers agrégés seront écrits.
+157 La liste de triplets indique pour chaque table son nom de sortie et la clé à vérifier. Les deux premières utilisent le code communal.
+158 Le recensement et les commerces suivent la même convention de clé.
+159 La cinquième table est celle des départements. Elle exige une clé dep au lieu de code.
+160 À chaque tour, le script construit le nom du CSV gzip puis appelle la fonction d’export.
+163 Cette condition distingue le lancement direct d’un simple import du fichier par un autre programme.
+164 main lance effectivement le téléchargement et la transformation lorsque le programme est exécuté directement.

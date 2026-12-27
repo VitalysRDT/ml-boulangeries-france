@@ -1,0 +1,93 @@
+@@ V 17 Vérifier les résultats sans entraîner le modèle
+> Partir des scores individuels pour reconstruire les mesures annoncées. Le script contrôle également la population, les étiquettes et l’ordre des cellules.
+! Ce contrôle détecte des écarts de calcul et de fichiers. Il ne prouve pas à lui seul que le protocole est pertinent ou que la source décrit parfaitement la réalité.
+? Pourquoi le bilan dit-il 300 mesures ? | Cinq mesures multipliées par dix modèles, sur les cinq validations externes et sur le test. On a donc 5 × 10 × 6 = 300.
+1 Début de la documentation. Le but du fichier est de vérifier les sorties indépendamment du réentraînement.
+3 Cette ligne donne la commande à exécuter pour lire les résultats fournis dans le dépôt. Elle est à l’intérieur du texte de documentation.
+4 Cette seconde commande vise les sorties que l’on vient de recalculer au lieu des tables partagées.
+5 Les trois guillemets terminent la documentation avant les imports Python.
+6 La classe Path permettra de retrouver le répertoire du dépôt et les fichiers à contrôler.
+7 argparse lit l’option qui sélectionne le dossier des résultats.
+8 re permet de repérer des motifs de texte indésirables dans les notebooks.
+10 nbformat lit les notebooks et connaît leur format de validation.
+11 NumPy permettra de faire des tests de masques, des comptages et des comparaisons numériques.
+12 pandas lira les tableaux et les alignera par code communal et par modèle.
+13 On reprend le calcul de l’aire ROC sur les scores continus. Les quatre métriques de décision seront reconstituées par leurs formules.
+15 À partir du chemin de ce fichier dans scripts, le deuxième parent désigne la racine du dépôt.
+16 La liste ordonnée fixe les cinq noms de mesures attendues. Il faut que le vecteur recalculé respecte cet ordre.
+19 La fonction de lecture accepte le nom de fichier et le dossier où le chercher.
+20 read_csv conserve les identifiants géographiques comme chaînes. L’extension .gz suffit ici à reconnaître la compression.
+23 Début du contrôle des deux documents Jupyter livrés à la racine du projet.
+24 On traite successivement le carnet principal et le carnet des expériences.
+25 Le nom est rattaché à la racine. Cela évite de confondre l’original avec une copie d’essai.
+26 On charge l’ensemble du document comme texte pour les contrôles de contenu.
+27 L’expression régulière recherche des chemins locaux, une trace d’erreur ou une indication de brouillon. Une occurrence arrête la vérification.
+28 On interprète le document comme un notebook au format version 4.
+29 Le validateur examine la structure des cellules et de leurs champs obligatoires.
+30 On isole les cellules de code, seules concernées par les compteurs d’exécution.
+31 La double compréhension rassemble toutes les sorties de toutes les cellules Python en une seule liste.
+32 La suite des numéros doit être 1, 2, …, jusqu’au nombre de cellules. Un saut ou un retour arrière serait détecté.
+33 On refuse une sortie d’erreur ou un message enregistré dans le flux d’erreur standard de la cellule.
+34 On compte les sorties contenant une image PNG. get avec un dictionnaire vide permet aussi de traverser les sorties en texte brut.
+35 Le test exige au moins dix graphiques dans le carnet principal et un dans le second. La version utilisée en contient quatorze et un.
+36 On affiche pour chaque fichier les quantités vérifiées. La terminaison du mot figure s’adapte à leur nombre.
+39 On définit la routine qui recalcule les mesures d’une validation ou du test à partir d’un tableau de scores individuels.
+40 La docstring précise que l’opération ne dépend d’aucun modèle entraîné en mémoire.
+41 Le tableau vrai marque les lignes où la présence observée vaut 1. Les autres sont les négatifs réels.
+42 Chaque modèle doit avoir une unique ligne de référence et les noms doivent correspondre à ceux que l’on va parcourir.
+43 On répète le contrôle pour chaque colonne de scores de modèle.
+44 p est le vecteur numérique de scores de la famille courante, dans l’ordre des communes du tableau.
+45 On exclut les nombres manquants, infinis et en dehors de l’intervalle de 0 à 1.
+46 On reproduit la règle de décision commune du projet. L’égalité au seuil compte comme positive.
+47 L’intersection de la présence réelle et de la présence prédite donne les vrais positifs. Leur somme est VP.
+48 Le tilde inverse la vérité. Une absence réelle combinée à une présence prédite est une fausse alerte.
+49 Une présence réelle combinée à l’absence prédite est un faux négatif.
+50 L’intersection des deux masques inversés donne les vrais négatifs.
+51 Le vecteur commence par le F1, puis la précision. Le test après if évite une division par zéro si aucune commune n’est annoncée positive.
+52 Le rappel divise par les vrais positifs plus les faux négatifs. L’exactitude divise toutes les réponses justes par l’effectif. L’aire ROC utilise p.
+53 On récupère les cinq nombres publiés pour le nom courant dans l’ordre fixé plus haut et on les compare au vecteur recalculé.
+54 On accepte seulement un très petit écart absolu pour l’écriture décimale du fichier. Le nom de la famille accompagne une erreur éventuelle.
+57 On commence le contrôle global d’un jeu de fichiers produits par les deux carnets.
+58 La table des scores de développement hors pli est réindexée par le code communal.
+59 Même opération pour le test de l’Ouest. La comparaison des clés et des réponses va s’appuyer sur ces index.
+60 Le fichier validation contient un enregistrement par modèle et pli externe, soit 50 lignes.
+61 Le fichier des conditions de l’annexe contient neuf essais sur cinq plis, soit 45 lignes.
+62 Les résultats du test sont indexés par Modèle. Chaque famille a une seule ligne.
+63 On retient les noms dans l’ordre communiqué dans le tableau de test, conservé depuis la validation.
+64 Ces trois tailles permettent de repérer un modèle ou une variante manquante.
+65 On attend exactement 27 912 communes de développement et 6 828 communes de test.
+66 Un même code ne doit apparaître qu’une fois dans chacune des deux tables de prédictions.
+67 Leur intersection doit être vide. Une commune ne doit jamais apparaître à la fois dans le test et dans le développement.
+68 La colonne pli doit présenter exactement les cinq identifiants externes, de 1 à 5.
+69 L’ensemble des colonnes de validation doit être formé des dix scores, de la présence et du numéro de pli. La barre verticale fait l’union des ensembles.
+70 Le test contient les dix scores et la présence. Un numéro de pli de développement n’y aurait aucun sens.
+72 On prépare le chemin des extraits de référence, indépendant du dossier choisi pour les scores.
+73 Le tableau des codes et des territoires fournit la population de départ au sens de l’ensemble des communes.
+74 La série des nombres d’habitants est identifiée par les codes du recensement.
+75 On récupère séparément le nombre de B207 par code communal pour reconstruire la vérité de référence.
+76 On reprend la métropole, on joint la population par code et on conserve les seules communes habitées, comme dans A04.
+77 reindex aligne les comptages sur le champ retenu. Un code absent reçoit zéro puis le test de positivité reconstitue la classe entière.
+78 Les quatre codes régionaux déterminent le masque de test. On peut ainsi vérifier les fichiers même si une commune avait été rangée dans le mauvais ensemble.
+79 À chaque table de scores correspond une liste d’index attendus, hors Ouest pour la validation et dans l’Ouest pour le test.
+80 La comparaison des ensembles vérifie une correspondance des codes sans faire d’hypothèse sur leur ordre dans les fichiers.
+81 loc remet les étiquettes reconstruites dans l’ordre du tableau lu. On compare donc les réponses des mêmes communes.
+82 On sépare les prédictions de développement en cinq groupes de validation externe.
+83 À chaque groupe, on associe les dix lignes de résultats du même pli et on recalcule les scores. Cinq fois dix modèles donnent 250 mesures.
+84 L’évaluation du test complet ajoute 50 mesures, obtenues sans partager le bloc géographique en plis.
+86 On retrouve la moyenne des cinq F1 externes de chaque variante, puis on la range dans l’ordre du tableau de test.
+87 On la compare à la colonne F1 validation déjà publiée. La tolérance tient compte des nombres écrits dans les CSV.
+88 On recalcule la variation en points dans le sens F1 du test moins F1 moyen de validation.
+89 On accepte une petite différence absolue car la soustraction et la multiplication par cent amplifient les arrondis.
+90 Le premier nom du tableau du test doit rester celui du meilleur modèle de validation. Cela vérifie l’ordre publié et non la date du choix.
+91 Deux variantes ont un équivalent exact dans l’annexe. On parcourt les couples de noms qui les désignent dans les deux carnets.
+92 On sélectionne les cinq lignes de la famille principale, triées par numéro de pli et réduites aux cinq mesures.
+93 On prend les mêmes colonnes pour les cinq résultats correspondants dans les essais.
+94 On exige les mêmes scores pli par pli à la précision des fichiers. On compare les nombres malgré la différence des noms d’affichage.
+95 Ce message récapitule la population vérifiée, le nombre de mesures recalculées et le rapprochement des deux variantes partagées.
+96 idxmax donne le nom du modèle sélectionné à partir de la moyenne des seuls F1 de validation.
+99 La suite se lance uniquement quand ce fichier est le point d’entrée du programme.
+100 On prépare l’interpréteur des arguments et l’aide, en utilisant le texte placé au début du module.
+101 On peut choisir un autre dossier de résultats. Par défaut, on examine les calculs enregistrés dans le dépôt.
+102 On transforme les options du terminal en attributs de l’objet options.
+103 On lance le contrôle de structure et d’exécution des deux carnets d’origine.
+104 On vérifie les tableaux du dossier demandé, avec les fichiers de données servant de référence.

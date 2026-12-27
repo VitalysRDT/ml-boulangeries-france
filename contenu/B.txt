@@ -1,0 +1,181 @@
+@@ B01 02 Démarrer l’expérience indépendante
+> Les essais se relancent sans le carnet principal. Les bibliothèques suffisent à construire et comparer plusieurs variantes de la logistique.
+! Un import charge un outil. Ce sont les appels à fit qui ajustent les paramètres sur les observations, plus tard dans le carnet.
+? Faut-il exécuter le carnet A avant le B ? | Non. Les cellules de B relisent les données, refont les contrôles et les découpages, puis ajustent leurs propres modèles.
+10 On importe le formateur qui transforme des proportions en pourcentages sur les graduations de la figure de comparaison.
+21 On importe les fonctions qui mesurent l’exactitude, le F1 et la précision. La liste se poursuit à la ligne suivante.
+22 Le rappel et l’aire ROC complètent les cinq mesures communes aux deux carnets.
+23 Seule la construction des plis stratifiés est importée ici. La boucle de réglage de C est écrite explicitement.
+25 Les deux outils préparent les catégories avec des indicatrices et les nombres avec une standardisation. On ne crée pas de produits dans ces essais.
+
+@@ B02 02 Garder les conventions de lecture
+> Les mêmes couleurs, largeurs de trait et formats de graduation permettent de retrouver les résultats de l’étude principale.
+! Le nombre de décimales affiché par pandas n’affecte pas les scores utilisés pour choisir C ni les valeurs du CSV.
+? Pourquoi passer 1 à PercentFormatter ? | Les scores sont des fractions. Une valeur de 1 représente donc 100 % et une valeur de 0,5 représente 50 %.
+
+@@ B03 03 Reprendre la même version des données
+> Le carnet des essais ouvre les cinq fichiers correspondant aux mêmes empreintes que le carnet principal. Il peut les obtenir du dépôt depuis une session vide.
+! Changer le fichier local sans vérifier sa version empêcherait de savoir si les écarts viennent du modèle ou des données.
+? Que renvoie la fonction lire ? | Un DataFrame dont la clé est unique et non vide. Les fichiers bruts ont été décompressés en mémoire.
+
+@@ B04 04 Refaire la cible et les contrôles
+> Les essais portent sur les mêmes communes habitées, avec le même codage B207 que l’étude principale.
+! Une comparaison serait biaisée si les employeurs, les petites communes ou les revenus absents faisaient disparaître des lignes dans une seule variante.
+? Pourquoi ne pas supprimer toutes les lignes vides avant de joindre ? | Les absences de comptage et les valeurs de revenu manquantes ont des sens différents. Supprimer des communes entières changerait le champ de comparaison.
+
+@@ B05 05 Laisser les communes de test à part
+> Les essais ne touchent qu’au développement. Ils doivent laisser de côté les quatre régions utilisées pour le contrôle final de A.
+! Les variables et les scores obtenus ici servent à comparer les options sur les mêmes plis. Ils ne constituent pas une nouvelle validation indépendante sur l’Ouest.
+? Combien de communes servent à comparer les variantes ? | Les 27 912 communes de développement. Les 6 828 du test final ne servent à aucun score de B.
+
+@@ B06 06 Construire le point de comparaison
+> On retrouve le tableau de douze variables avant d’en retirer certaines pour comprendre ce qu’elles apportent.
+! Un retrait de variable agit sur les colonnes. Un rééquilibrage agit sur les lignes d’entraînement. Les communes de validation restent inchangées.
+? Pourquoi construire X avant les essais ? | On peut repartir des mêmes colonnes pour plusieurs variantes et s’assurer que l’ordre des communes reste aligné sur y.
+
+@@ B07 11 Reproduire les plis de référence
+> Réutiliser la même graine, les mêmes étiquettes dans le même ordre et les mêmes effectifs pour comparer les variantes sur les mêmes validations.
+! Avoir simplement cinq plis dans deux expériences ne garantit pas des groupes identiques. Il faut vérifier la façon dont les lignes leur sont affectées.
+? Une même commune est-elle évaluée neuf fois dans B ? | Oui, une fois hors apprentissage pour chacun des neuf essais. Chaque variante dispose d’une validation externe par commune.
+
+@@ B08 06 Une chaîne plus simple pour les essais
+> La branche de degré 2 du carnet principal disparaît. Chaque variante reste une logistique régularisée, avec une préparation adaptée aux colonnes conservées.
+! La variante à deux composantes définira son propre bloc numérique à la cellule suivante. Les indicatrices ne seront pas projetées avec les nombres.
+? Si on retire les deux catégories, que fait la ligne if categories ? | La liste est vide, le bloc d’encodage est ignoré et le transformateur ne conserve que les colonnes numériques.
+1 On définit la préparation de base des essais. Cette version ne demande pas le degré polynomial utilisé dans A.
+6 On associe au bloc num le traitement médiane puis standardisation, ainsi que la liste des colonnes numériques à conserver.
+12 La fonction attend un modèle et éventuellement les noms des colonnes de la variante.
+14 Le pipeline de cet essai transforme les colonnes choisies puis ajuste le modèle. Le nom modele sert au réglage de C.
+
+@@ B09 16 Construire sept jeux d’entrées
+> Modifier l’information fournie au même type de modèle. On distingue mesures brutes, rapports, retrait de colonnes et réduction de dimension.
+! L’ACP de B utilise dix attributs numériques à l’intérieur des plis. Celle qui illustre K-means dans A utilise six descripteurs sur le développement. Leurs axes n’ont pas le même sens.
+? La variante Deux axes ACP reçoit-elle seulement deux nombres en entrée de la logistique ? | Elle reçoit deux composantes numériques auxquelles s’ajoutent les indicatrices des deux catégories conservées.
+1 On copie les onze mesures initiales de développement, avant calcul des rapports. Les codes et la cible sont absents de cette liste.
+2 On ajoute les deux catégories traduites pour que la variante brute conserve la même information de zonage.
+3 Le dictionnaire vues permet de retrouver par nom le tableau de chaque expérience.
+4 Les douze variables de l’étude forment le témoin. Il y a dix nombres et deux catégories.
+5 Cette entrée transmet les mesures d’origine et les catégories. On change la représentation des nombres, au lieu de créer des rapports.
+6 La suppression du revenu évalue le coût de se passer de la seule colonne incomplète du jeu préparé.
+7 On retire le nombre d’emplois pour 100 habitants. Cela permet de tester la dépendance à un indicateur qui peut déjà inclure des salariés de boulangerie.
+8 La liste CAT vaut role et aire. Les retirer laisse les dix variables numériques.
+9 On ne garde ici que population, densité, emploi et résidences secondaires. Les doubles crochets demandent une liste de plusieurs colonnes.
+10 On donne X entier à cette variante. L’ACP se fera dans le pipeline après séparation pour ne pas apprendre les axes sur la validation.
+11 Le dictionnaire contient sept vues. Deux autres conditions de rééquilibrage seront ajoutées dans B12.
+13 Le constructeur candidat choisit la bonne préparation à partir de la table et du nom de la variante.
+14 L’opérateur != vérifie qu’il s’agit d’un cas ordinaire. Tous les cas sauf un suivent cette branche.
+15 return termine immédiatement l’appel en rendant une logistique dont le pipeline connaît les colonnes propres à la variante.
+16 Pour l’ACP on commence par apprendre les médianes de chaque variable numérique de l’entraînement.
+17 La standardisation est faite avant la projection pour éviter qu’un changement d’unité domine artificiellement la variance.
+18 Deux composantes sont apprises dans le pli courant. L’algorithme complet de décomposition est demandé.
+19 On dirige les dix colonnes NUM vers cette suite de trois étapes.
+20 Le bloc parallèle transforme les deux catégories en indicatrices. Une modalité inconnue ne déclenche pas d’erreur.
+21 On réunit la préparation et la régression logistique dans un même pipeline. Le réglage de C reste accessible par modele__C.
+
+@@ B10 13 Sous-échantillonner ou suréchantillonner
+> Comparer deux façons de rendre les classes aussi nombreuses l’une que l’autre, en conservant strictement les lignes de validation.
+! La fonction utilise y du développement complet. Ses indices doivent donc être exprimés dans les positions de ce développement.
+? Que devient la première validation après le tirage ? | Rien ne change. Elle contient toujours 3 657 zéros et 1 926 uns. Seules les lignes de l’apprentissage sont retirées ou répétées.
+1 On fournit les seules positions autorisées, une stratégie nommée et une graine. Le vecteur y est lu dans l’environnement du notebook.
+2 Le mode Naturel est le témoin. Il n’applique aucun changement à la fréquence des classes.
+3 On retourne les positions reçues telles quelles et on quitte la fonction avant tout tirage.
+4 Un générateur local fournit des tirages reproductibles pour la graine donnée.
+5 Le masque des 0 donne les positions négatives parmi les lignes autorisées.
+6 On extrait de même les positifs, minoritaires dans ces entraînements.
+7 Cette branche réduit l’effectif majoritaire jusqu’à celui des positifs.
+8 On tire sans remise autant de négatifs qu’il y a de positifs. Dans le premier entraînement externe, il reste 7 702 exemples par classe.
+9 Une autre branche permet d’augmenter l’effectif des positifs en gardant tous les négatifs.
+10 On conserve tous les positifs et on ajoute l’écart d’effectifs en les tirant avec remise. Le premier entraînement atteint 14 627 exemples par classe.
+11 Le dernier else reçoit tout nom qui n’est aucune des trois stratégies prévues.
+12 raise interrompt l’exécution avec la valeur inconnue. Une faute de frappe ne devient pas silencieusement une expérience différente.
+13 On concatène les deux groupes puis on mélange les indices. Les doublons voulus du suréchantillonnage restent présents.
+14 On vérifie que tous les indices sont issus de l’ensemble autorisé et que le vecteur rééquilibré contient exactement 50 % de 1.
+15 Le tableau de positions est renvoyé. Les colonnes et la cible seront indexées avec le même tirage.
+17 externes[0] représente le premier passage externe. On sépare ici ses positions d’apprentissage a0 et de validation v0.
+18 Cette boucle de démonstration applique les trois stratégies au même entraînement.
+19 On appelle la fonction sur a0. Ce tirage sert à voir les effectifs, les graines de l’expérience complète sont définies plus loin.
+20 On refuse toute intersection entre les indices rééchantillonnés et la validation v0.
+21 bincount donne les quantités de 0 et de 1 avant évaluation. L’impression des deux distributions côte à côte montre quel jeu a changé.
+
+@@ B11 11 Indices locaux et indices globaux
+> Tester trois valeurs de C sur les trois plis internes, réajuster puis mesurer sur le seul pli externe autorisé.
+! ia et iv sont relatifs à la sous-table y[a]. Employer directement ia sur la vue complète décalerait les lignes. Le remède se lit dans a[ia] puis a[iv].
+? Si a contient les positions 4, 9 et 13 et si ia contient 0 et 2, que vaut a[ia] ? | On prend les éléments en positions locales 0 et 2 de a. Les positions globales correspondantes sont 4 et 13.
+1 L’essai reçoit la représentation des variables, son nom, la stratégie de tirage et les positions du pli externe courant.
+2 candidat fournit le pipeline non ajusté adapté au jeu de colonnes demandé.
+3 On construit trois plis internes dans le seul apprentissage externe. Leurs indices vont de zéro à la taille de a moins un.
+4 On compare trois valeurs de C. Le plus grand nombre correspond à la pénalité L2 la moins forte.
+5 Cette liste accueillera une moyenne interne par valeur candidate.
+6 La boucle extérieure de cette recherche parcourt les trois réglages de la logistique.
+7 Pour chaque réglage, on recommence avec une liste vide pour ne pas réutiliser les scores du précédent.
+8 L’indice j numérote les trois plis internes. ia décrit l’entraînement local et iv la validation locale.
+9 a[ia] traduit les positions locales en positions de développement. La graine dépend du pli, mais pas de C. Les candidats voient donc un tirage comparable.
+10 On réalise la même traduction pour les indices de validation sans y appliquer de tirage.
+11 La réunion des validations interne et externe est interdite au tirage d’apprentissage. Une seule position commune ferait échouer l’assertion.
+12 On clone le pipeline puis set_params fixe la valeur C de son étape modele.
+13 fit réapprend toutes les transformations utiles et la logistique sur les lignes tr et leurs étiquettes.
+14 On classe les communes de va et on calcule le F1 à partir des réponses correspondantes. Le pli externe v reste encore intact.
+15 On sort de la boucle interne. Les trois F1 sont réduits à une moyenne pour ce choix de C.
+16 argmax donne la position de la plus grande moyenne dans la liste. On récupère la valeur de C correspondante, en gardant la première en cas d’égalité.
+17 Le tirage final de ce passage peut utiliser tout a, y compris les validations internes. Il ne peut pas inclure la validation externe v.
+18 Dernière vérification de l’absence de recouvrement entre le nouvel entraînement et le pli à évaluer.
+19 Un modèle neuf est ajusté au C sélectionné, sur les lignes tr de la vue complète et sur les mêmes positions de y.
+20 On obtient les deux probabilités pour les lignes v et on extrait la colonne d’indice 1 pour la présence.
+21 Le résultat associe numéro de pli, C et cinq scores externes. Le déballage ** ajoute les champs du dictionnaire de mesures.
+
+@@ B12 16 Comparer neuf essais sur cinq plis
+> Construire 45 lignes de mesures puis exprimer les différences de F1 par rapport aux douze variables de référence.
+! Ici scores désigne tout un tableau de sorties. Dans B11 le même mot est une liste locale de trois F1. La portée d’une variable change son sens.
+? Que représente −14,19 dans la colonne de variation du F1 pour l’ACP ? | La différence de F1 entre l’ACP à deux axes et les douze variables vaut environ −0,1419. En multipliant par cent, on l’exprime en points.
+1 On forme un couple par vue avec le mode Naturel. Le plus ajoute une seconde liste à ces sept conditions.
+2 On ajoute les douze variables en retirant des négatifs du seul apprentissage.
+3 On ajoute les mêmes douze variables en répétant des positifs du seul apprentissage.
+4 Les neuf combinaisons sont maintenant explicites. Le mode et la vue ne sont pas croisés systématiquement.
+5 La liste va recevoir les résultats d’un pli externe pour chaque condition, puis du suivant.
+6 Chaque couple de la liste fournit le nom de la vue et le mode de tirage de cette expérience.
+7 Pour une expérience naturelle on garde le nom des entrées. Pour les deux essais équilibrés on affiche le nom du tirage afin de les distinguer.
+8 Chaque condition utilise les cinq couples d’indices externes déjà construits. La numérotation commence à un pour la lecture.
+9 La fonction essai réalise la sélection interne de C, le réajustement et la mesure externe de cette combinaison.
+10 On ajoute le nom de l’expérience aux résultats et on accumule ce dictionnaire dans la liste.
+11 pandas transforme les 45 dictionnaires en autant de lignes.
+12 La première condition contrôle le nombre d’expériences. La seconde impose qu’aucune valeur des résultats ne soit absente.
+13 On groupe les résultats par essai et on moyenne seulement les cinq mesures utiles. Le numéro de pli et le paramètre C ne sont pas des scores.
+14 On soustrait à chaque F1 moyen celui des douze variables naturelles. Le facteur 100 donne les écarts en points de F1.
+15 Le tableau arrondi permet de constater que le suréchantillonnage gagne 1,73 point en moyenne dans cette comparaison.
+16 On présente également un F1 par pli et par variante. Le maintien de l’ordre de synthese facilite le rapprochement des deux tableaux.
+
+@@ B13 16 Lire le compromis précision et rappel
+> À gauche, comparer chaque variante à la logistique de référence. À droite, regarder séparément ce qui change dans les deux composantes du F1.
+! Un rappel plus élevé peut aller avec une précision plus faible. Les changements opposés se comprennent mieux ensemble.
+? Que devient le rappel quand on suréchantillonne la logistique ? | Il passe d’environ 69,4 % à 77,6 % sur les plis externes. La précision passe de 88,4 % à 81,4 %.
+1 On prépare deux panneaux de largeur différente. Celui de gauche doit accueillir neuf noms de variantes.
+2 On trie les moyennes de F1 de bas en haut pour les reporter sur l’axe vertical.
+3 On parcourt le nom n et la ligne de chaque variante, en attribuant à chacune un numéro de rangée i.
+4 Le filtre extrait les cinq F1 de cette variante dans la table détaillée.
+5 On répète la même position verticale cinq fois afin de représenter les cinq validations par des cercles sur une rangée.
+6 Le losange représente la moyenne. Sa couleur verte signale la référence à douze variables et les autres restent bleus.
+7 Les numéros de ligne sont remplacés par les noms triés des essais.
+8 Le titre indique le nombre de validations et la légende de l’axe explique le symbole de la moyenne.
+9 La grille verticale indique les niveaux de F1.
+10 Une ligne verticale en tirets traverse toutes les rangées à la valeur de la référence. À droite de cette ligne, le F1 moyen est meilleur.
+11 On retient les trois conditions dont les variables sont les mêmes. Elles diffèrent par le seul choix d’échantillonnage et les réglages appris en conséquence.
+12 On prépare trois positions de référence, une pour chaque stratégie de tirage.
+13 L’indice i vaut zéro pour la précision et un pour le rappel. Chacune des mesures possède sa couleur.
+14 Le décalage place les barres à −0,18 et +0,18 autour de chaque groupe. La largeur de 0,36 les juxtapose exactement.
+15 Le pourcentage à une décimale est placé au-dessus de chaque barre avec trois points de marge.
+16 Les trois graduations portent les noms abrégés des stratégies.
+17 La hauteur commence à zéro. L’espace au-dessus de 1 sert aux libellés et à la légende.
+18 Six graduations réparties entre 0 et 1 donnent un pas de 0,2.
+19 La fonction de formatage rend les proportions en pourcentages.
+20 La légende sur deux colonnes maintient la précision et le rappel côte à côte.
+21 La grille horizontale facilite la comparaison des hauteurs.
+22 L’affichage final rapproche la dispersion des F1 et le déplacement du compromis entre précision et rappel.
+
+@@ B14 17 Rejouer les essais
+> Écrire les 45 résultats externes dans un fichier distinct du carnet principal.
+! Le nom de sortie est essais.csv. Le fichier contient cinq validations par condition, pas les réponses du test de l’Ouest.
+? Comment vérifier que le carnet annexe ne dépend pas du principal ? | On peut l’exécuter seul dans un dossier vide. Ses extraits sont téléchargés et son fichier de scores est recréé.
+1 On prépare le chemin relatif du dossier de sorties, comme dans le premier notebook.
+2 Le dossier est créé au besoin. exist_ok permet de partager ce dossier entre les deux exécutions.
+3 On écrit la table détaillée avec neuf décimales pour les nombres et sans ajouter de colonne d’index superflue.
+4 len(scores) vaut 45. On affiche aussi la durée depuis le début de l’exécution, arrondie à la seconde.

@@ -57,4 +57,3 @@ for clip in json.loads((dossier/'recit.json').read_text()):
     index.append(dict(id=clip["id"],nom=clip["nom"],resume=clip["resume"],duree=round(len(total)/fs,3),cues=notes))
     (cache/'index.json').write_text(json.dumps(index,ensure_ascii=False,indent=2))
 (dossier/'chronologie.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
-

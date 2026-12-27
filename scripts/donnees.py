@@ -102,4 +102,3 @@ assert donnees["confusion"][NOM]==[3196,688,340,2604]
 ecrire('chiffres.json',donnees)
 print(plis[0])
 print({k:donnees["seuils"][NOM]['seuils'][k] for k in (35,50,65)})
-

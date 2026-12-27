@@ -27,4 +27,3 @@ export const notesFilms='Voix de synthèse française <a href="https://huggingfa
 export function element(id,html){let el=document.getElementById(id);if(el)el.innerHTML=html}
 export function lineLink(id,n=1,t=''){return '<a class="linelink" href="#code/'+id+'/'+n+'">'+ico('code',16)+' '+esc(t||id+' · L'+n)+'</a>'}
 export const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-

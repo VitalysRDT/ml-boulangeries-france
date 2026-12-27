@@ -1,0 +1,848 @@
+@@ A01 02 Les outils et la graine
+> Installer les noms que les prochaines cellules vont appeler et consigner les versions du calcul. Ici, aucun modèle n’est encore entraîné.
+! Importer une classe rend son nom disponible. Il faut ensuite créer un objet et appeler fit pour apprendre.
+? Pourquoi enregistrer la graine et les versions ? | La graine stabilise les tirages. Les versions aident à reproduire les calculs et à comprendre d’éventuels petits écarts.
+1 Le module pathlib fournit Path. Ce nom servira à représenter les chemins de fichiers indépendamment du système.
+2 Dans la bibliothèque standard, urlopen sait ouvrir une adresse web. Il servira seulement si un fichier local manque.
+3 BytesIO permet de traiter des octets déjà en mémoire comme un fichier ouvert. pandas peut ainsi les lire sans étape de sauvegarde.
+4 sha256 sert ici à comparer l’empreinte des fichiers reçus à celle de la version prévue. C’est un contrôle de copie.
+5 perf_counter est une horloge pour mesurer une durée. On soustraira deux lectures, comme avec un chronomètre.
+6 sys donne accès à l’environnement Python. Le code lit ensuite sys.version.
+8 L’alias mpl abrège le nom matplotlib. On l’utilise pour définir les réglages graphiques communs.
+9 pyplot est la partie de Matplotlib qui crée les figures et les axes. plt est le raccourci choisi pour l’appeler.
+10 PercentFormatter convertit les graduations en pourcentages. FuncFormatter accepte une fonction maison pour écrire les nombres entiers.
+11 NumPy devient np. Il permet de calculer en une opération sur un tableau entier de valeurs, par exemple les milliers de classes de y.
+12 pandas devient pd. Ses DataFrame ont des lignes et des colonnes nommées, ses Series représentent souvent une seule colonne.
+13 SciPy est chargé pour afficher sa version. Le notebook ne lui demande pas directement d’entraîner un modèle.
+14 sklearn est le nom Python de scikit-learn. Le module racine fournit la version affichée en fin de cellule.
+15 display affiche un tableau riche dans le carnet. Un print écrirait surtout du texte brut.
+16 clone crée une nouvelle instance avec les mêmes paramètres de départ, sans réutiliser ce que le premier estimateur avait appris.
+17 KMeans regroupe les lignes selon leurs ressemblances, sans avoir à lui donner y.
+18 ColumnTransformer route des colonnes différentes vers des traitements différents. Les nombres et les catégories ne seront pas traités de la même façon.
+19 PCA est l’abréviation anglaise de l’analyse en composantes principales. On peut en tirer deux coordonnées pour représenter les communes.
+20 DummyClassifier fournit un témoin simple. Ici il annoncera toujours la classe majoritaire observée à l’entraînement.
+21 Trois classes d’ensemble arrivent ensemble. La forêt moyenne les arbres, le boosting additionne des corrections et le stacking apprend à combiner des prédictions.
+22 SimpleImputer apprend une valeur de remplacement par colonne. La stratégie choisie dans le code est la médiane.
+23 permutation_importance mesure le changement de score quand on mélange une colonne en gardant les autres en place.
+24 LogisticRegression sert ici à classer une commune dans l’une des deux catégories. Le paramètre C agit sur sa régularisation.
+25 Les parenthèses permettent de poursuivre l’import à la ligne suivante. On charge l’exactitude, le F1, la matrice de confusion et la précision.
+26 Fin de cet import avec le rappel, l’aire ROC et les fonctions qui donnent les points des courbes précision-rappel et ROC.
+27 StratifiedKFold prépare les plis. GridSearchCV fait la recherche. ParameterGrid énumère les configurations et learning_curve varie le nombre de lignes d’apprentissage.
+28 Pipeline assemble une suite de transformations et un estimateur. Chaque pli réapprend ainsi ses propres transformations.
+29 On importe l’encodage par indicatrices, la standardisation et la création de puissances et de produits de colonnes.
+30 Cette fonction limite les fils de calcul utilisés par les bibliothèques numériques compatibles. Ce réglage concerne la machine.
+32 On choisit 2027 pour les tirages reproductibles. Les majuscules signalent une constante par convention. Python permettrait de la modifier.
+33 On sauvegarde le départ du chronomètre en secondes. Le nombre pris isolément n’est pas une durée d’entraînement.
+34 Ce commentaire explique le risque de lancer plusieurs niveaux de calcul parallèle en même temps. Le caractère # empêche l’exécution du texte.
+35 On limite à un fil les calculs natifs concernés. limite garde l’objet de contrôle et ne contient aucun score.
+36 La chaîne préfixée par f évalue le contenu des accolades. split() découpe le texte de version et [0] retient son premier élément.
+37 Python colle automatiquement les deux chaînes voisines entre parenthèses. Le print termine la ligne de versions avec pandas, NumPy et SciPy.
+
+@@ A02 02 Des figures et des nombres lisibles
+> Séparer les conventions d’affichage des valeurs qui servent au calcul.
+! Arrondir pour l’écran ne change pas les données en mémoire. Arrondir le score avant la comparaison peut modifier le classement.
+? Si x vaut 0,3449, que montre pct avec une décimale ? | Le formateur affiche 34,5 %. Le tableau contient encore 0,3449.
+1 Les cinq noms reçoivent cinq codes de couleur dans le même ordre. Par exemple VERT désigne la troisième teinte.
+2 On ouvre un dictionnaire de réglages et on le transmet à update. Les futures figures reprendront ces choix.
+3 Par défaut une figure mesure 10 pouces sur 4. À 112 points par pouce, cela correspond à 1 120 × 448 pixels avant recadrage.
+4 La mise en page automatique réserve de la place aux titres et graduations. On fixe aussi la taille et la couleur du texte.
+5 Ces clés règlent le fond du graphique, les noms d’axes et la couleur du contour.
+6 On enlève deux bordures et on aligne les titres à gauche pour alléger la lecture.
+7 Les titres sont gras, en taille 12, avec 12 points d’espace avant le tracé.
+8 La grille passe sous les marques de données. Le gris clair et le trait fin la rendent secondaire.
+9 On assombrit les graduations des deux axes et on enlève le cadre de la légende.
+10 L’accolade ferme le dictionnaire, puis la parenthèse termine l’appel à update. L’ensemble forme une instruction Python.
+11 pandas peut afficher jusqu’à 14 colonnes avant d’abréger un grand tableau. Les autres colonnes ne sont pas supprimées.
+12 On demande quatre décimales d’affichage dans pandas. La précision des nombres utilisés par les modèles est conservée.
+13 def définit une fonction. Le second paramètre optionnel permet notamment de recevoir la position d’une graduation. Le nom _ indique qu’on l’ignore.
+14 Le format avec virgule groupe les milliers et .0f retire les décimales affichées. replace remplace la virgule par une espace. La fonction renvoie du texte.
+15 Cette fonction recevra un axe de graduation et, facultativement, le nombre de décimales. Par défaut, dec vaut 0.
+16 La valeur 1 représente ici 100 %. Le formateur convertit donc 0,8 en 80 % sans modifier l’échelle réelle de l’axe.
+
+@@ A03 03 Ouvrir les cinq tables
+> Transformer cinq fichiers CSV compressés en objets pandas. Tous les contrôles ont lieu avant les modèles.
+! Un code communal tel que 01001 doit rester du texte. Le convertir en nombre ferait disparaître le zéro initial.
+? Un fichier local existe mais son empreinte diffère. Le notebook le télécharge-t-il à nouveau ? | Non. Il lit le fichier local, puis le contrôle échoue. Il faut vérifier la copie avant de poursuivre.
+1 VERSION contient l’identifiant du commit qui fige les données. Un nouveau commit sur la branche principale ne change pas ce contenu.
+2 La chaîne f insère VERSION dans l’adresse des fichiers bruts. Elle s’arrête au dossier data.
+3 Le dictionnaire d’empreintes associe un nom court de table à la valeur de contrôle de son fichier compressé.
+4 Cette entrée identifie la table des 34 875 communes, la liste de départ.
+5 On contrôle séparément le fichier des positions des mairies. Il sert à la carte.
+6 La troisième entrée correspond aux indicateurs de logement, de population, d’emploi et de niveau de vie.
+7 Le fichier des commerces contient les comptages B207 pour les codes figurant dans l’onglet Commerce.
+8 Pour cette dernière table la clé est le département. Ses totaux permettent de contrôler le rapprochement.
+9 Fin des cinq associations. L’ordre d’insertion sera utilisé lorsque map distribuera les tables.
+11 Définir lire(nom) prépare une procédure réutilisable. Son corps ne démarre que lorsqu’on l’appelle avec un nom.
+12 On concatène le nom et les deux extensions. Par exemple communes devient communes.csv.gz, un tableau CSV compressé avec gzip.
+13 Avec Path, le signe / assemble deux morceaux d’un chemin. On cherche dans le dossier data du répertoire de travail.
+14 Le if teste si ce chemin mène à un fichier. Le bloc indenté suivant ne tourne que si la réponse est vraie.
+15 On lit les octets du fichier local tels quels. brut est encore un objet bytes.
+16 Le bloc else décrit le cas où le fichier local est absent, typiquement dans une session Colab neuve.
+17 On ouvre l’adresse complète avec un délai de connexion et de lecture de 90 secondes. with ferme la réponse en sortant du bloc.
+18 read récupère le contenu de la réponse. Les deux branches donnent donc le même type d’objet dans brut.
+19 On calcule l’empreinte des octets et on compare son texte à la valeur attendue. assert interrompt l’exécution normale si la copie diffère.
+20 dict.fromkeys associe le type str à cinq noms de colonnes. Les identifiants restent des chaînes, même s’ils ressemblent à des nombres.
+21 pandas lit le contenu en mémoire, décompresse le gzip et applique les types demandés. Le résultat est un DataFrame.
+22 Cette condition sur une ligne choisit dep pour la table des départements, code pour les quatre autres.
+23 Il faut une clé unique ET aucune clé vide. is_unique donne une réponse globale et notna().all() vérifie toutes les lignes.
+24 return renvoie le tableau validé à l’appelant et termine la fonction.
+26 map applique lire aux cinq clés du dictionnaire. Le déballage attribue chacun des cinq résultats au bon nom. totaux désigne la table departements.
+27 Cette chaîne introduit le contrôle des dimensions avant les jointures. Rien n’est recalculé.
+28 zip réunit en parallèle chaque nom et son tableau. La boucle les parcourt dans l’ordre sans fusionner leurs colonnes.
+29 len compte les lignes. shape[1] compte les colonnes. Les indications de largeur dans les accolades alignent le petit bilan.
+
+@@ A04 04 Construire la cible sans perdre de communes
+> Obtenir une ligne par commune habitée et une colonne presence valant 0 ou 1. La partie la plus délicate est la différence entre un commerce absent et une information non publiée.
+! Une jointure interne garderait seulement les communes présentes dans les deux tables. Une ligne absente du classeur Commerce ne justifie le zéro qu’après contrôle du champ et des sommes.
+? Pourquoi utiliser pop ici ? | pop renvoie les comptages et retire simultanément la colonne de la table. Le nombre exact de commerces ne pourra pas donner la réponse aux modèles.
+1 On mesure la longueur de chaque code sous forme de chaîne. eq(5) teste les cinq caractères et all exige que tous les codes les aient.
+2 Entre ensembles, <= signifie « est inclus dans ». Chaque code ayant un comptage doit exister dans le référentiel, mais l’inverse n’est pas exigé.
+3 Les valeurs présentes dans le fichier de comptage doivent être renseignées et positives ou nulles. ge(0) signifie supérieur ou égal à zéro.
+4 La jointure gauche garde les 34 875 communes et associe nb_b207 par code. validate="1:1" refuse une clé répétée d’un côté ou de l’autre.
+5 On groupe par département, additionne les comptages renseignés, convertit les sommes en entiers puis trie l’index pour comparer les mêmes départements.
+6 set_index place dep en étiquette de ligne. equals compare les 101 totaux et leurs index après tri, sans se contenter du total national.
+7 Les nombres sont des établissements. On doit retrouver 50 122 en France entière et 48 344 en métropole, où le code département possède deux caractères.
+8 On compte ici 101 départements et 13 980 lignes sans comptage après la jointure. Ce sont deux unités différentes.
+9 pop retire le comptage. fillna(0) complète les codes absents après contrôle. gt(0) teste la présence. int8 transforme False et True en 0 et 1.
+10 Comme chaque présence vaut un, la somme donne 12 689 communes positives en France entière, indépendamment du nombre d’établissements par commune.
+12 Le commentaire motive le filtre géographique. Les départements corses 2A et 2B ont eux aussi deux caractères.
+13 Le masque ne retient que la métropole. copy crée une table indépendante. On passe de 34 875 à 34 746 communes.
+14 Deux tables vont rejoindre le référentiel à tour de rôle. Les mêmes contrôles sont utiles pour chacune.
+15 Le test d’inclusion vérifie qu’aucune commune du champ retenu ne manque dans la table qu’on s’apprête à ajouter.
+16 On ajoute les colonnes de la table courante par code. Le contrôle 1:1 protège contre la duplication accidentelle d’une commune.
+17 On vérifie la présence d’une valeur de population pour chaque ligne avant de décider si la commune est habitée.
+18 On affiche 34 746 communes et six populations nulles. La somme du masque compte les True.
+19 On garde les populations strictement positives. Le code communal devient l’index de la table, ensuite trié. Les calculs par habitant ont un dénominateur positif.
+20 La table finale doit contenir 34 740 lignes distinctes. Cet assert détecterait une perte ou une multiplication de lignes.
+21 Trois autres dénominateurs sont contrôlés, superficie, logements et résidences principales. Le premier all résume chaque colonne, le second résume les trois résultats.
+22 On additionne les trois catégories de logements pour chaque commune. allclose compare les résultats numériques avec une petite tolérance.
+23 Les totaux publiés peuvent être fractionnaires. L’écart admis est 0,0001 en valeur absolue. La tolérance relative vaut zéro, même pour une grande ville.
+24 On annonce le nombre de lignes qui passeront à l’analyse. Cet effectif englobe encore développement et test.
+
+@@ A05 05 Isoler l’Ouest et préparer y
+> Fabriquer deux ensembles disjoints et un vecteur de réponses pour les 27 912 communes de développement.
+! Ce masque est géographique. Les plis ultérieurs sont stratifiés par classe, donc deux communes du même département peuvent se retrouver dans des plis différents.
+? Pourquoi ne pas tirer au hasard le test final dans tout le pays ? | Ici, on veut vérifier le transfert vers quatre autres régions. Ce choix donne un test géographique précis, sans garantir que ces régions représentent la France entière.
+1 OUEST est un dictionnaire. On y associe les codes régionaux 24 et 28 au Centre-Val de Loire et à la Normandie.
+2 Les codes 52 et 53 ajoutent les Pays de la Loire et la Bretagne. Les clés sont des chaînes comme la colonne region.
+3 isin renvoie un booléen par ligne. Avec un dictionnaire, on parcourt ses clés. True signifie que la commune appartient aux quatre régions du test.
+4 Le tilde inverse le masque booléen. loc garde les autres lignes, puis copy permet de travailler sur le développement séparément.
+5 On extrait la cible dans un tableau NumPy d’entiers de longueur 27 912. Une fois les index retirés, l’ordre des lignes devient crucial.
+6 On extrait les codes départementaux dans ce même ordre. Ils servent au contrôle géographique. Les plis ne sont pas construits à partir de groupes.
+7 isdisjoint exige une intersection vide entre les départements du développement et ceux du test. Un code commun ferait échouer le contrôle.
+8 On compare un triplet à des nombres attendus. La somme du masque donne les 6 828 lignes de test. L’ensemble des départements de développement en compte 76.
+9 La longueur de y est l’effectif du développement. Le formatage des milliers améliore la lecture.
+10 Les quatre régions représentent 20 départements. La ligne affiche leur nombre total de communes.
+11 La moyenne d’une colonne binaire est sa proportion de 1. Ici 9 628 divisé par 27 912 donne 34,49 %. Le format .2% réalise l’affichage en pourcentage.
+@@ A06 05 Lire la carte du test
+> Représenter chaque mairie par un point. La couleur et la forme indiquent seulement le jeu auquel appartient la commune.
+! Voir une zone dense en points signifie qu’elle contient beaucoup de communes. Cela ne renseigne ni sur son nombre d’habitants ni sur ses boulangeries.
+? Le code utilise-t-il la longitude pour prédire ? | Non. lon et lat servent seulement au dessin. Le contrôle final de A09 les exclut des variables.
+1 subplots renvoie le support général fig et la zone de tracé ax. figsize est une paire largeur, hauteur en pouces.
+2 La boucle va déballer quatre éléments à chaque tour. On prépare le masque de sélection, la couleur, le symbole et le nom de légende.
+3 Au premier tour, le masque inversé sélectionne les communes de développement. Un point bleu clair les représente.
+4 Le second tour sélectionne le test. La couleur ocre et le caractère s, pour square, le distinguent aussi par la forme.
+5 Le crochet ferme la liste des deux cas. Les deux-points ouvrent le corps de la boucle, indenté aux lignes suivantes.
+6 loc retient les lignes où le masque m vaut True. La lettre z désigne ici ce sous-tableau temporaire.
+7 scatter place les longitudes sur l’axe horizontal et les latitudes sur le vertical. s règle l’aire du symbole, lw=0 retire le contour et label alimente la légende.
+8 La table a déjà le code communal en index. loc["44109"] retrouve la ligne de Nantes, sans compter les lignes depuis le début.
+9 On place la pointe de la flèche aux coordonnées de Nantes et le texte à gauche, en −5,1 et 46,5.
+10 arrowprops contient le style et la couleur de la flèche. weight rend le nom de la ville gras.
+11 À une latitude donnée, un degré de longitude représente moins de distance qu’un degré de latitude. Ce facteur corrige approximativement les proportions autour de 46,5°.
+12 On nomme le graphique et on indique que les deux axes sont exprimés en degrés.
+13 La légende est ancrée en bas à gauche. markerscale grossit seulement les symboles de la légende, pour qu’ils soient identifiables.
+14 Le graphique est envoyé dans les sorties du notebook.
+
+@@ A07 07 Compter les valeurs absentes et décrire la population
+> Obtenir un bilan des onze colonnes sources dans le seul développement. Chercher si l’absence de revenu se concentre dans certaines communes.
+! Une valeur manquante n’est pas un zéro. Pour un indicateur booléen, la moyenne des True et False donne en revanche bien une proportion.
+? Combien de valeurs du niveau de vie manquent parmi les communes de 1 à 100 habitants ? | 3 178 sur les 3 256 communes de cette tranche, contre une seule absence dans la tranche de 301 à 600.
+1 Une compréhension de liste parcourt les noms de colonnes d’indicateurs et exclut le code, identifiant sans quantité à mesurer.
+2 Les crochets avec une liste créent le tableau des onze mesures brutes. Aucune étiquette de test n’entre dans cette description.
+3 Un nouveau DataFrame va rassembler les statistiques. Les séries du dictionnaire ont les noms des mesures en index.
+4 dtypes indique le type de chaque colonne. isna convertit les absences en True. sum les compte par colonne.
+5 La moyenne de ce même masque mesure la part manquante. Le produit par 100 l’exprime sur une échelle de 0 à 100.
+6 min calcule le plus petit nombre et median la valeur du milieu pour chaque mesure, en ignorant les absences.
+7 Le 99e percentile se situe vers le haut de la distribution. Le maximum permet de repérer les valeurs très éloignées de ce seuil.
+8 Fin du dictionnaire et du constructeur. Les statistiques sont alignées sur les mêmes noms de variables.
+9 On produit une vue arrondie à deux décimales. style.format prépare un rendu lisible des minima et des médianes.
+10 Le même format avec groupement des milliers et deux décimales est appliqué au 99e percentile et au maximum.
+11 Le taux est déjà multiplié par cent. On précise le séparateur de milliers et la virgule décimale du tableau.
+12 cut range chaque population dans un intervalle ouvert à gauche et fermé à droite. np.inf évite d’écarter les plus grandes villes. crosstab va compter les croisements.
+13 Les premières étiquettes correspondent aux intervalles. Une population de 100 reste dans le premier, 101 entre dans le deuxième.
+14 Les deux étiquettes finales vont jusqu’à 2 000 puis au-delà. Les six étiquettes correspondent aux sept bornes.
+15 Le second axe du tableau croisé est le masque des valeurs absentes. False devient « Niveau de vie connu ».
+16 True devient « Non diffusé ». Les deux colonnes donnent les effectifs par tranche, sans changer les données d’origine.
+17 Les doubles crochets gardent deux colonnes. nunique compte les valeurs distinctes et to_dict prépare un affichage court. Il y a cinq rôles et six tailles d’aire.
+18 bincount compte les occurrences de chaque entier. Les deux positions du tableau donnent 18 284 absences et 9 628 présences.
+
+@@ A08 07 Histogramme et taux d’équipement
+> À gauche on compte les communes par taille. À droite on calcule, dans une tranche donnée, la proportion qui possède au moins un B207.
+! La dernière classe regroupe toutes les communes de plus de 5 000 habitants. La largeur visuelle des barres de droite ne représente pas l’amplitude des tranches.
+? Que représente la hauteur de la barre étiquetée 1 000 ? | La proportion équipée parmi les communes de 801 à 1 000 habitants inclus, soit environ 48,6 % des 1 428 communes concernées.
+1 On demande une rangée et deux colonnes de graphiques. Le déballage associe a à l’histogramme et b aux proportions.
+2 geomspace choisit 42 bornes dont le rapport est constant, soit 41 intervalles. Les traits de soulignement séparent les milliers dans un nombre Python.
+3 On compte les communes du développement dont la population tombe dans chaque intervalle. Les contours blancs séparent les barres.
+4 L’axe des populations est logarithmique pour rendre les écarts de taille lisibles. Un même pas horizontal représente un même facteur multiplicatif.
+5 Fin des réglages de gauche avec le titre. L’échelle logarithmique reste limitée à l’affichage.
+6 FuncFormatter transmet chaque graduation verticale à la fonction entier définie plus tôt.
+7 On trace des lignes horizontales de grille pour faciliter la comparaison des effectifs.
+8 Ces onze bornes définissent dix tranches métier différentes des 41 intervalles du premier graphique. Les petites populations sont détaillées.
+9 Les étiquettes courtes indiquent pour l’essentiel la borne supérieure de la tranche. Elles économisent de la place sous le graphique.
+10 On regroupe les lignes selon le résultat de cut. Une commune de 800 habitants se range dans la tranche qui se termine à 800.
+11 Seuls les groupes effectivement observés sont affichés. size compte les lignes et mean calcule la proportion de 1 de la cible binaire.
+12 arange produit les positions des barres à partir de zéro. Les hauteurs viennent de la moyenne de présence par groupe.
+13 Les positions sont associées aux noms des tranches, inclinés à 40 degrés et alignés à droite.
+14 Les noms des deux axes précisent le sens de la borne et de la proportion affichée.
+15 On réserve une marge verticale au-dessus de 1 pour les textes. Les proportions observées ne dépassent jamais 1.
+16 La fonction pct transforme une graduation comme 0,8 en 80 %.
+17 On ajoute la grille horizontale du second graphique.
+18 enumerate donne à chaque tour le numéro de barre i et le taux v qu’elle représente.
+19 Le texte est centré un peu au-dessus de la barre. Le taux est converti en pourcentage avec une décimale.
+20 On affiche ensemble les deux graphiques avant de changer les noms de lignes du tableau.
+21 On remplace les étiquettes abrégées par les intervalles complets. Les statistiques déjà calculées ne changent pas.
+22 Les quatre derniers intitulés rendent explicites les bornes, y compris la tranche ouverte au-delà de 5 000.
+23 rename traduit les deux colonnes pour le lecteur. L’arrondi à trois décimales s’applique au tableau affiché.
+
+@@ A09 06 Fabriquer les douze variables
+> À partir des données brutes, calculer dix colonnes numériques et deux catégories. Le tableau X possède alors 27 912 lignes et 12 colonnes.
+! Les rapports utilisent uniquement les valeurs de la ligne concernée. La médiane et l’échelle dépendent de plusieurs communes. Elles attendent donc le pipeline de chaque pli.
+? Pourquoi le nombre d’emplois pour 100 habitants peut-il dépasser 100 ? | Le numérateur compte les postes de travail sur le territoire. Les salariés peuvent habiter dans d’autres communes.
+1 CAT recense les deux colonnes de texte que l’encodeur traitera séparément.
+2 Les codes 11 et 12 distinguent une commune-centre des autres communes du pôle principal. Les clés entre guillemets sont des textes.
+3 Le code 13 correspond à un pôle secondaire, 20 à la couronne et 30 à une commune hors attraction.
+4 AIRES traduit une autre information, la population de l’aire entière d’après la tranche de taille 2017. Le k des libellés désigne des milliers.
+5 On complète les tranches pour les grandes aires. Paris possède sa propre catégorie. Le texte sera encodé sans imposer un ordre numérique.
+7 La fonction reçoit d, le tableau source. Elle n’a besoin d’aucun indicateur de présence.
+8 On crée une table vide avec exactement les mêmes codes en index que d. Les colonnes ajoutées ensuite s’alignent sur ces codes.
+9 La population totale est conservée. C’est aussi la seule entrée de la référence démographique.
+10 On conserve la superficie en kilomètres carrés sous le nom surface.
+11 Pour chaque ligne, la population est divisée par la surface. À La Vernelle, 799 / 17,08 donne 46,78 habitants par km².
+12 La tranche des 15–64 ans est rapportée à toute la population. Cette part décrit l’âge. Elle ne dit pas qui a effectivement un emploi.
+13 La population des ménages divisée par les résidences principales donne une taille moyenne en personnes par ménage. Les quatre zéros repérés sont conservés.
+14 Les résidences secondaires et logements occasionnels sont divisés par tous les logements. Pour 10 logements de ce type sur 100, on obtient 0,10.
+15 Le taux de vacance a le même dénominateur, mais le numérateur compte les logements vacants.
+16 Pour la part de propriétaires, la référence pertinente est le nombre de résidences principales. Diviser par tous les logements changerait le sens du taux.
+17 On calcule les emplois salariés pour 100 habitants. À La Vernelle, 100 × 151,16639 / 799 donne 18,92.
+18 Diviser les euros annuels par 1 000 fournit des milliers d’euros par an. Une valeur manquante reste absente.
+19 map recherche chaque code dans son dictionnaire. Les deux séries obtenues remplissent role et aire. Une clé inconnue créerait une valeur absente.
+20 La fonction renvoie le tableau des variables calculées. La cible est restée en dehors.
+22 On reprend les onze mesures sans l’identifiant. Répéter cette définition rend la construction indépendante de la cellule descriptive.
+23 L’addition concatène deux listes de noms. On calcule les mêmes rapports pour toutes les communes, sans utiliser leurs étiquettes ni des statistiques globales.
+24 L’index du développement sélectionne les lignes de X_tout dans le bon ordre. Cette copie doit correspondre position par position à y.
+25 On parcourt les colonnes de X et on garde celles qui ne sont pas dans CAT. NUM contient dix noms.
+26 shape est le couple nombre de lignes, nombre de colonnes. On exige autant de lignes que dans y et exactement douze colonnes.
+27 On écarte provisoirement le revenu du contrôle. Les deux all exigent que toutes les autres cases soient renseignées.
+28 np.isinf détecte les infinis, par exemple après une division par zéro. any puis not exigent qu’il n’y en ait aucun. Les valeurs manquantes sont contrôlées séparément.
+29 On refuse tout nom commun entre les entrées et les colonnes interdites, dont la réponse, le comptage B207, les codes et les coordonnées de la carte.
+30 On affiche les nombres de colonnes numériques et catégorielles avant l’encodage en indicatrices.
+@@ A10 07 Neuf distributions à décoder
+> Regarder les formes et les ordres de grandeur des variables. Le zoom sur des valeurs centrales ne modifie aucun entraînement.
+! La légende « 280 au-delà » compte ce qui sort du cadre. Ces communes restent dans X. dropna sert ici seulement à construire l’histogramme du revenu.
+? Que représente le facteur 100 dans le premier panneau de la deuxième rangée ? | La proportion de 15–64 ans est multipliée par 100 pour lire des pourcentages. Dans X elle reste comprise entre 0 et 1.
+1 On commence une liste de neuf descriptions. Chaque élément contient un nom de colonne, un titre et un facteur d’affichage.
+2 On affichera directement la superficie en km² et la densité en habitants par km². Le facteur 1 conserve l’unité.
+3 Le nombre d’emplois a déjà été ramené à 100 habitants. Il ne faut pas le multiplier une seconde fois.
+4 La proportion des 15–64 ans devient un pourcentage. La taille des ménages reste une moyenne en personnes.
+5 La proportion de résidences principales occupées par leurs propriétaires est affichée sur 100.
+6 Le même principe donne la part en pourcentage des résidences secondaires et logements occasionnels.
+7 La vacance passe en pourcentage. Le niveau de vie est déjà en milliers d’euros par an.
+8 Le crochet termine la liste des neuf graphiques.
+9 La grille contient trois rangées et trois colonnes. axes est un tableau à deux dimensions d’objets graphiques.
+10 flat parcourt les axes ligne après ligne. zip associe chacun à sa description et enumerate ajoute son numéro de 0 à 8.
+11 On retire les absences pour ce dessin, puis on change l’unité avec le facteur. X reste intact.
+12 Si le panneau fait partie des trois premiers, on ne dessine que les valeurs au plus égales au 99e percentile. Les six autres gardent toutes les valeurs disponibles.
+13 On regroupe les valeurs visibles dans 25 intervalles par panneau. Le bleu signale les trois vues limitées et le vert les autres.
+14 Le titre vient de la description courante. Une seule boucle suffit donc aux neuf titres.
+15 La grille horizontale aide à lire le nombre de communes.
+16 La taille 8 réserve suffisamment de place aux graduations dans les petites figures.
+17 On écrit les effectifs entiers avec les milliers séparés, comme dans la figure de population.
+18 Le reste de la division du numéro par 3 vaut zéro pour les panneaux 0, 3 et 6, tous à gauche.
+19 Le titre vertical de la première colonne se lit pour les trois panneaux de la même rangée.
+20 Seuls les trois panneaux où la vue est limitée doivent annoncer les effectifs hors cadre.
+21 La différence entre la longueur initiale et celle du zoom compte les valeurs non dessinées. ha et va fixent le point d’ancrage du texte.
+22 Avec transAxes, les coordonnées 0,98 et 0,93 désignent une position relative dans le cadre. Elles ne dépendent pas de l’unité de la variable.
+23 La boucle est finie. show rend la grille entière en une seule figure.
+24 Le masque repère les communes qui ont davantage d’emplois salariés que d’habitants. Sa somme vaut 250 dans le développement.
+25 On sélectionne les noms des quatre communes où la population des ménages vaut zéro, puis on transforme la série en liste pour inspection.
+26 On rassemble les communes par taille d’aire et on affiche l’effectif et la moyenne de présence. Le nom avant le signe égal devient le titre de la colonne.
+
+@@ A11 07 Comparer à population proche
+> Pour des communes de taille comparable, mettre en regard l’équipement et les emplois. Puis regarder séparément les rôles dans les aires d’attraction.
+! Ces comparaisons n’établissent aucune causalité. D’autres caractéristiques varient à l’intérieur des tranches et les emplois peuvent inclure des postes en boulangerie.
+? Pourquoi La Vernelle n’entre-t-elle pas dans les courbes de développement ? | Son code département 36 la place dans le Centre-Val de Loire, réservé au test. Elle illustrera les erreurs finales.
+1 cut crée six intervalles entre 300 et 1 500. Les communes de 300 habitants ou moins et celles au-dessus de 1 500 restent hors de cette comparaison.
+2 Le libellé de chaque intervalle reflète les bornes retenues. Une commune de 900 habitants reste dans la tranche 701–900.
+3 np.where donne une des deux chaînes selon que le rapport d’emploi atteint ou non 10. C’est une catégorie descriptive pour ce graphique.
+4 On rétablit l’index communal sur le tableau NumPy renvoyé par where. Les séries se recroiseront désormais par leur code.
+5 On obtient un index à deux niveaux, tranche et groupe d’emploi. Chaque combinaison observée reçoit un taux de présence et un nombre de communes.
+6 Les deux graphiques sont côte à côte. Le rapport 1,3 pour 1 laisse plus de place aux intervalles de gauche.
+7 On parcourt deux présentations. Les cercles et les carrés permettent de distinguer les groupes même en noir et blanc.
+8 xs extrait le groupe d’emploi au deuxième niveau, numéroté 1. reindex remet toutes les tranches dans le même ordre pour les deux courbes.
+9 On trace la moyenne de présence de chaque tranche dans le groupe courant. Le mot label prépare la légende.
+10 On associe aux positions 0 à 5 les libellés des tranches, légèrement inclinés.
+11 L’axe vertical couvre toute la plage des proportions. L’axe horizontal donne la population de chaque tranche.
+12 Le formatage applique le facteur de lecture 100 sans transformer les données.
+13 Les lignes de grille facilitent la lecture d’un écart vertical entre les deux séries.
+14 La légende placée en haut à gauche établit quelle ligne illustre le rapport d’emploi le plus élevé.
+15 Cette seconde analyse utilise toutes les communes de développement, regroupées par rôle urbain. Les lignes sont triées par proportion équipée croissante.
+16 barh place les rôles sur l’axe vertical et leur proportion sur l’axe horizontal.
+17 L’espace après 100 % accueille les étiquettes de valeur. Une barre ne peut pas représenter plus de 100 %.
+18 La grille est maintenant verticale car la longueur utile se lit sur l’axe x.
+19 linspace produit six graduations à intervalles réguliers, de 0 à 1 inclus. L’écart est de 0,2.
+20 Les graduations deviennent 0 %, 20 %, …, 100 %.
+21 On récupère la hauteur de chaque ligne et la proportion associée.
+22 Le texte est placé à droite de la barre. Le format .1% convertit notamment 0,998 en 99,8 %.
+23 Les deux graphiques sont affichés ensemble.
+24 unstack déplace le dernier niveau de l’index, le groupe d’emploi, vers les colonnes. On compare donc les deux groupes sur une ligne par tranche.
+25 Le dernier tableau permet de lire les effectifs derrière les barres. Le groupe des pôles secondaires ne comporte que 33 communes.
+
+@@ A12 07 Comprendre la matrice de Pearson
+> Mesurer les associations linéaires deux à deux. On ajoute temporairement la cible pour la description, sans changer les variables de prédiction.
+! Un petit coefficient n’exclut pas une relation courbe. Ici la présence plafonne dans les grandes communes et la population brute a des valeurs extrêmes.
+? Pourquoi vider la moitié de la matrice ? | La corrélation entre A et B est la même qu’entre B et A. L’autre moitié montrerait une seconde fois les mêmes valeurs.
+1 Début du dictionnaire qui traduit les noms techniques des variables en libellés plus courts.
+2 Les quatre premières traductions décrivent la taille, la surface, la densité et l’âge.
+3 On raccourcit les libellés du nombre moyen de personnes par ménage et de la part de résidences secondaires.
+4 Deux proportions du logement sont distinguées, la vacance et les propriétaires.
+5 Ces deux noms désignent les emplois salariés pour 100 habitants et le niveau de vie médian.
+6 Les catégories et la présence reçoivent aussi des noms. Les deux catégories ne sont pas incluses dans cette corrélation de variables numériques.
+7 Fin des correspondances. Ce dictionnaire resservira pour l’importance par permutation.
+8 On sélectionne dix mesures puis on ajoute y sur une copie de travail via assign. corr produit une matrice 11 × 11 en utilisant les paires renseignées.
+9 On crée une figure et une seule zone de tracé.
+10 ones fabrique un masque vrai partout. triu avec 1 garde le triangle au-dessus de la diagonale. mask le cache. imshow colore les coefficients de −1 à +1.
+11 La colonne j reçoit le nom de la variable j, traduit par le dictionnaire. On incline les textes pour éviter les chevauchements.
+12 Les lignes utilisent le même ordre que les colonnes car chaque variable est comparée à chacune des autres.
+13 Le titre rappelle que seules les communes de développement ont servi.
+14 La boucle extérieure visite chacun des onze numéros de ligne.
+15 La boucle intérieure s’arrête avant i. Elle parcourt les colonnes strictement à gauche de la diagonale.
+16 iloc accède à une case par position. On affiche le nombre si sa valeur absolue atteint 0,4. Ce critère reste graphique.
+17 Les coordonnées d’affichage sont données en ordre colonne, ligne. Le coefficient est écrit avec deux décimales au centre de la case.
+18 Sur les cases foncées, le nombre est blanc pour rester visible. Le seuil 0,64 ne joue aucun rôle dans l’analyse.
+19 Une échelle commune relie la couleur au coefficient de Pearson. shrink réduit la hauteur de la légende.
+20 La carte est envoyée au notebook.
+21 On extrait la colonne de la cible, retire son autocorrélation de 1, traduit l’index et trie sur la valeur absolue tout en conservant le signe.
+22 La série devient un tableau d’une colonne. L’affichage donne notamment −0,46 pour la part de propriétaires et +0,13 pour la population.
+
+@@ A13 07 Examiner un extrême sans l’effacer
+> Tester des bornes logiques et retrouver les communes des maxima. Le but est de distinguer erreur de mesure et situation réellement inhabituelle.
+! Les emplois pour 100 habitants n’ont pas la même borne supérieure qu’une proportion de logements. L’emploi sur place ne se limite pas aux résidents.
+? Pourquoi une tolérance de 0,00001 autour de zéro et un ? | Les effectifs publiés sont parfois fractionnaires et arrondis. Ce contrôle tolère un très petit écart, pas une proportion comme 1,2.
+1 Le commentaire précise quelle propriété doit être vérifiée pour les trois proportions examinées.
+2 Cette liste nomme les parts de logements secondaires, de logements vacants et de propriétaires.
+3 Les deux min prennent le plus petit nombre de toute la sous-table, les deux max le plus grand. 1e-5 signifie un cent-millième.
+4 idxmax renvoie le code de la ligne qui atteint le maximum de chaque colonne. En cas d’égalité on obtient la première occurrence.
+5 On retrouve les communes par ces codes. On copie seulement les quatre colonnes qui aident à interpréter les valeurs extrêmes.
+6 On ajoute le rapport d’emplois pour 100 habitants en conservant l’alignement sur les codes.
+7 Les libellés indiquent pourquoi chaque commune figure dans ce tableau. Une même commune pourrait occuper plusieurs lignes.
+8 La population est montrée sans décimale et la superficie avec deux. Le style n’altère pas les valeurs.
+9 Les estimations d’emplois et leur rapport conservent deux décimales d’affichage.
+10 La présentation française sépare les milliers par des espaces et les décimales par une virgule. Roissy-en-France atteint ainsi 2 507,67 emplois pour 100 habitants.
+
+@@ A14 08 Regrouper d’abord, révéler la présence ensuite
+> Chercher trois profils sur six variables standardisées et les projeter en deux dimensions pour les voir.
+! Les groupes sont appris dans les six dimensions. Les deux coordonnées de l’ACP servent à dessiner. Ni les groupes ni les axes calculés ici ne sont fournis au classifieur.
+? Quand intervient y dans les groupes ? | Après la formation des groupes. La moyenne de presence mesure ensuite le taux d’équipement dans chaque profil.
+1 On retient la part des 15–64 ans, la taille moyenne du ménage et la part de résidences secondaires.
+2 La vacance, la part de propriétaires et le niveau de vie complètent la liste des six mesures. On exclut la présence et la population totale.
+3 Le pipeline exploratoire apprend d’abord les médianes de remplacement, puis les moyennes et écarts-types pour centrer et réduire.
+4 fit_transform estime ces paramètres sur le développement, puis transforme les 27 912 lignes. Z a six colonnes. Cet ajustement est réservé à la description.
+5 On fixe trois groupes, une graine et dix initialisations. K-means conserve la solution de plus faible somme de distances au carré à son centre.
+6 fit_predict ajuste les centres puis renvoie un numéro de groupe par ligne. On lui donne Z seul.
+7 On demande deux composantes principales. full calcule la décomposition complète avant de garder les deux premiers axes.
+8 On apprend le plan de plus grande variance et on y projette Z. Chaque commune reçoit deux coordonnées dans plan.
+9 Le commentaire précise que l’ordre des lettres est indépendant de la présence d’une boulangerie.
+10 On calcule la part moyenne de résidences secondaires dans chaque groupe. On trie cette moyenne pour obtenir les numéros dans l’ordre croissant.
+11 zip associe ces numéros aux lettres A, B et C. map les traduit pour chaque commune et conserve les codes en index.
+12 On calcule les moyennes descriptives des six colonnes d’origine. Pour le revenu, ces moyennes ignorent les absences, contrairement à la matrice imputée utilisée par K-means.
+13 insert ajoute en première colonne la taille des profils. pandas aligne les comptages sur les lettres. On retrouve 13 439, 9 995 et 4 478 communes.
+14 On complète par la population médiane de chaque profil. Cette variable n’a pas servi à construire les groupes.
+15 On rapproche seulement maintenant les profils de la cible. La moyenne d’une classe binaire donne le taux équipé de chaque groupe.
+16 La transposition T place les trois profils en colonnes. Chaque mesure se compare sur une seule ligne.
+17 On additionne les fractions de variance retenues sur les deux axes. On obtient 56,5 % de la variance de Z, pas 56,5 % de bonnes classifications.
+@@ A15 08 Lire les profils sur le plan
+> Passer d’une matrice de deux coordonnées par commune à une figure avec trois nuages, puis comparer les proportions de communes équipées.
+! Un recouvrement sur le plan est compatible avec des groupes distincts dans l’espace à six dimensions. Chaque point perd une partie de son information.
+? À quoi correspond pts[:, 1] ? | Le premier symbole garde toutes les lignes. Le nombre 1 choisit la deuxième colonne, donc la coordonnée sur l’axe 2.
+1 On crée deux axes. Le nuage de points à gauche reçoit une largeur 1,35 fois supérieure au graphique en barres.
+2 Les trois couleurs seront utilisées dans le même ordre pour les nuages et pour leurs barres.
+3 iterrows donne le nom du profil et sa ligne de bilan. zip y associe une couleur et un marqueur. Ici row n’est pas utilisé ensuite.
+4 classe == g est un masque des communes du profil. to_numpy le rend utilisable sur plan, qui est un tableau positionnel et non un DataFrame.
+5 La première coordonnée va sur x et la seconde sur y. Les petits points semi-transparents se foncent par superposition. Chaque groupe a aussi sa forme.
+6 La moyenne sur l’axe 0 parcourt les lignes et conserve les deux colonnes. On obtient le couple des coordonnées moyennes du profil.
+7 L’étoile déplie ce couple en deux arguments du texte. Il reste à écrire la lettre g au centre de ces coordonnées.
+8 La boîte circulaire blanche avec le bord de couleur garde le nom du groupe lisible au milieu des points.
+9 Le nom de l’axe horizontal inclut la proportion de variance de la première composante, environ 36,7 %.
+10 L’index 1 désigne la deuxième composante qui restitue environ 19,8 % de la variance.
+11 La fermeture de set termine le paramétrage du nuage de points.
+12 Trois barres de même largeur représentent la proportion équipée par profil. Leur hauteur ne représente pas la taille du profil.
+13 La ligne horizontale est la moyenne de y sur toutes les communes de développement, environ 34,5 %. Le tireté sert de repère.
+14 Le second axe va de 0 à 1, toute l’échelle des proportions possibles.
+15 Le titre indique que la présence est examinée après la formation des groupes.
+16 Les graduations sont converties en pourcentages pour le lecteur.
+17 La légende précise le niveau de la ligne pointillée.
+18 La grille horizontale sert à comparer les hauteurs.
+19 On parcourt le couple position et taux de chacune des trois barres.
+20 La lettre v est la hauteur. v/2 place le pourcentage au centre de la barre. Le blanc contraste avec la couleur de fond.
+21 Le rendu permet de rapprocher les trois nuages des taux 33,2 %, 41,1 % et 23,5 %.
+
+@@ A16 09 Mesurer une classification et préparer les plis
+> Définir les cinq scores communs à tous les modèles et une fonction de découpage dont on vérifie les indices.
+! L’aire ROC utilise les scores continus. Pour les quatre mesures de décision, il faut d’abord choisir un seuil.
+? Pourquoi concaténer puis trier les validations ? | Il faut retrouver exactement une fois chaque position de 0 à n−1. Le tri neutralise l’ordre du tirage sans effacer un éventuel doublon.
+1 La fonction reçoit les vraies classes, un score par exemple et un seuil facultatif fixé à 0,5 par défaut.
+2 asarray fournit un tableau. La comparaison fonctionne élément par élément, y compris à l’égalité. Un score de 0,50 donne True, donc 1.
+3 Le premier score du dictionnaire combine précision et rappel. Si le dénominateur est nul, on opte ici pour la convention zéro.
+4 La précision demande quelle part des présences annoncées est correcte. Le témoin majoritaire n’en annonce aucune, d’où la convention zero_division.
+5 Le rappel demande quelle part des présences réelles est retrouvée. Il pénalise les présences manquées.
+6 L’exactitude est la proportion d’observations correctes des deux classes réunies.
+7 L’aire ROC s’appuie sur l’ordre des scores, pas seulement sur les choix à 0,50. L’accolade termine le dictionnaire renvoyé.
+9 La fonction plis reçoit les classes de la population courante et le nombre k de partitions. Les indices seront locaux à ce tableau.
+10 StratifiedKFold répartit approximativement les proportions de classes dans les k validations. shuffle mélange les indices dans chaque classe avec une graine fixe.
+11 Seule la longueur des données et la cible sont utiles pour ce tirage. Un vecteur de zéros tient lieu d’entrées. list conserve les couples d’indices pour les réutiliser.
+12 Pour chaque paire de tableaux, on calcule leur intersection. Une taille nulle vaut faux, donc not la transforme en vrai. all exige cela pour chaque paire.
+13 On rassemble tous les indices de validation, on les trie et on les compare à 0, 1, …, n−1. Une position oubliée ou répétée ferait échouer l’égalité.
+14 Les couples d’indices sont renvoyés dans une liste. Chaque couple contient un entraînement et une validation.
+16 L’appel crée les cinq plis externes sur le développement. Le futur test de 6 828 communes n’y figure pas.
+17 Chaque couple fournit un dictionnaire avec le numéro de pli et les deux effectifs. Les dictionnaires deviendront les lignes du bilan.
+18 La moyenne de y aux positions v est la fréquence de présences dans ce pli de validation. On attend environ 34,5 %.
+19 enumerate commence ici à 1 pour l’affichage. Les positions des communes commencent toujours à 0. set_index place le numéro de pli à gauche.
+
+@@ A17 06 Apprendre les transformations sans fuite
+> Construire des objets encore non entraînés. La sélection des colonnes et l’ordre des transformations sont ici des choix explicites.
+! L’encodeur, la médiane et l’échelle apprennent sur l’entraînement de chaque pli. Ajuster ces composants sur toute la table avant la validation laisserait filtrer de l’information.
+? Combien de termes numériques au degré deux avec dix entrées ? | Dix termes simples, dix carrés et quarante-cinq produits entre colonnes distinctes donnent 65. Les indicatrices sont ajoutées séparément.
+1 Une fonction construit la préparation des colonnes demandées. Sans argument supplémentaire, le degré vaut 1.
+2 La compréhension garde les noms qui ne figurent pas dans CAT. Ici, ces noms désignent des nombres.
+3 La sélection complémentaire retient role et aire si ces noms ont été demandés.
+4 On commence une liste de couples nom, transformateur. La première étape apprendra la médiane de chaque colonne numérique du pli.
+5 La standardisation apprend une moyenne et un écart-type après imputation. Elle soustrait la moyenne et divise par l’échelle de chaque colonne.
+6 La branche est exécutée seulement quand on a demandé le degré 2. Un simple appel à preparation conserve les variables du premier degré.
+7 extend ajoute plusieurs étapes à la liste. PolynomialFeatures fabrique les puissances et produits jusqu’au degré 2. include_bias=False évite une colonne constante supplémentaire.
+8 Les nouveaux carrés et produits ont leur propre dispersion. Un second StandardScaler les remet sur une échelle comparable avant la pénalisation.
+9 Dans le premier bloc, le pipeline des étapes précédentes sera appliqué aux seules colonnes numériques de la liste.
+10 Une liste vide est fausse en Python. La référence fondée sur la population peut ainsi sauter l’encodage.
+11 Une indicatrice vaut 1 pour la modalité présente. Une modalité inconnue à la transformation donne des zéros dans son bloc. sparse_output=False renvoie un tableau dense.
+12 On ajoute le traitement cat, son encodeur et les noms des colonnes concernées à la liste des blocs parallèles.
+13 ColumnTransformer applique les blocs puis juxtapose leurs sorties. remainder="drop" écarte les colonnes qui n’ont été demandées dans aucun bloc.
+15 Cette seconde fonction assemble un pipeline complet, avec un modèle, une liste de colonnes éventuellement restreinte et un degré.
+16 Si la liste est absente, on prend les noms de colonnes de X. Accéder à ces noms ne calcule pas leurs statistiques.
+17 Le premier composant prépare les données et le second prédit. Le nom modele permettra à une grille de régler ses paramètres avec le préfixe modele__.
+19 Cette fonction crée une régression logistique. Par défaut C vaut 1 et une valeur plus grande réduit la force de la pénalité.
+20 La pénalité par défaut de cette version est L2. On laisse au solveur au plus 3 000 itérations. La graine ne force pas un solveur déterministe à devenir aléatoire.
+22 La dernière fonction fabrique une nouvelle instance de boosting à chaque appel.
+23 Le commentaire rappelle qu’on a déjà prévu comment valider les modèles et qu’on ne souhaite pas réserver en plus des lignes internes automatiques.
+24 Le boosting par histogrammes est créé avec arrêt anticipé désactivé. Les itérations seront fixées par défaut ou par la grille, sans nouveau jeu pour arrêter l’apprentissage.
+
+@@ A18 12 Définir les classifieurs et le stacking
+> Préparer sept chaînes de base, puis un moyen de combiner trois d’entre elles. Les deux variantes équilibrées arriveront dans A22.
+! Les trois chaînes utilisées par le stacking sont des constructions fixes. Les résultats d’une recherche de paramètres sur le pli à prédire ne leur sont pas fournis.
+? Le stacking additionne-t-il simplement les trois scores ? | Non. La régression logistique finale apprend une combinaison de trois scores hors pli, une colonne par modèle de base pour cette tâche binaire.
+1 Chaque appel fabrique de nouveaux estimateurs. Aucune valeur des données n’est apprise dans cette définition.
+2 La forêt comporte 120 arbres. Au moins cinq observations d’apprentissage doivent rester dans chaque feuille, pour limiter les découpages trop spécialisés.
+3 random_state fixe les tirages de la forêt et n_jobs=1 limite les calculs en parallèle de cet estimateur.
+4 La fonction rend un dictionnaire dont les noms serviront aussi dans les tableaux de résultats.
+5 Le témoin prédit la classe la plus fréquente du pli. Pour ces données, la classe 0 l’emporte.
+6 La référence à une variable donne seulement population au pipeline de la logistique. Elle mesure ce que la taille explique déjà.
+7 Avec les valeurs par défaut de chaine, la logistique reçoit les douze variables, encodées et standardisées selon leur type.
+8 La logistique est la même famille. La différence vient de l’ajout des termes polynomiaux du bloc numérique.
+9 La forêt créée au début est placée après les transformations standards.
+10 Le premier boosting sert de témoin fixe. On conserve les réglages de la fonction boosting.
+11 Celui-ci commence avec les mêmes valeurs, mais son nom l’associe à une grille de seize configurations dans A19.
+12 L’accolade ferme le dictionnaire des sept familles, avant l’ajout des variantes dans la fonction ajuster.
+14 Cette fonction accepte soit des couples d’indices internes, soit un nombre de plis. Elle prépare un empilement de modèles.
+15 On rappelle familles pour obtenir des chaînes neuves, indépendantes de celles déjà ajustées ailleurs.
+16 Les deux premiers composants nommés logit et foret fournissent les scores de la logistique et de la forêt à réglages fixes.
+17 Le troisième est le boosting de référence. Ne pas le confondre avec l’entrée « Boosting réglé ».
+18 StackingClassifier va produire les prédictions hors pli de ses bases pour apprendre une logistique finale. Les modèles de base sont aussi réajustés pour les prédictions futures.
+19 predict_proba demande des probabilités aux bases. En binaire seule la colonne positive est transmise par modèle, l’autre est son complément. Les plis sont explicitement fournis.
+
+@@ A19 13 Choisir une grille d’hyperparamètres
+> Distinguer une liste de réglages candidats des paramètres appris sur les communes.
+! Une grille indique les choix effectivement testés. Si le meilleur C est en bord de grille, on ne sait rien de garanti sur les valeurs situées au-delà.
+? D’où viennent les seize configurations de boosting ? | Quatre paramètres avec deux possibilités indépendantes chacun. On multiplie 2 × 2 × 2 × 2, puis on évalue chaque configuration sur trois plis.
+1 Chaque clé du dictionnaire est le nom exact d’une entrée de familles. L’orthographe sert à retrouver la grille adaptée.
+2 Le double soulignement signifie « paramètre C de l’étape modele ». La référence essaie 1, 10 et 100, trois pénalités de plus en plus faibles.
+3 La logistique complète compare C égal à 0,1, 1 et 10.
+4 Les nombreuses colonnes de degré 2 suggèrent de tester une pénalité plus forte. Le plus petit C vaut ici 0,01.
+5 On ouvre une grille distincte pour le boosting auquel on souhaite donner plusieurs réglages.
+6 Le taux 0,05 ou 0,12 pondère l’amplitude des corrections successives. Il agit conjointement avec le nombre d’étapes.
+7 Avec l’arrêt anticipé désactivé, cette recherche compare 60 et 150 itérations de boosting.
+8 On autorise au plus 7 ou 23 feuilles par arbre. Moins de feuilles contraignent davantage la complexité de chaque correction.
+9 Les seuils 20 et 75 concernent l’effectif minimal d’une feuille. Un seuil plus haut limite les règles attachées à des cas rares.
+10 On ferme le sous-dictionnaire. La virgule finale facilite l’ajout ultérieur d’une autre clé sans créer de nouvel essai.
+11 On ferme la table des grilles. Une famille absente recevra une grille vide équivalant à une configuration fixe.
+
+@@ A20 13 Répéter des lignes de la classe minoritaire
+> Construire un tableau de positions où les deux classes ont le même effectif. La fonction renvoie des indices et ne crée aucune nouvelle commune.
+! Cette fonction suppose que la classe 1 est minoritaire ou à égalité et qu’elle existe. Elle convient aux plis de ce projet. Une autre répartition demanderait un contrôle adapté.
+? Combien de duplications si l’entraînement contient 9 751 zéros et 5 135 uns ? | 4 616 duplications de positifs donnent deux classes de 9 751 lignes, soit 19 502 positions dans le tirage.
+1 La cible et les positions sont dans le même espace d’indexation. La graine commande uniquement le tirage de cette exécution.
+2 cible[indices] récupère les classes du bloc autorisé. Le test == 1 produit un masque qui garde les positions positives parmi ces indices.
+3 Si N vaut n₀ + n₁, N − 2n₁ vaut n₀ − n₁. C’est le nombre de positifs supplémentaires nécessaires.
+4 On crée un générateur local à partir de la graine fournie. Cela évite de dépendre d’un tirage effectué ailleurs dans le carnet.
+5 choice choisit uniquement parmi les positifs autorisés. replace=True autorise une commune à être tirée plusieurs fois.
+6 np.r_ met à la suite les positions d’origine et les positions ajoutées. permutation mélange l’ensemble sans supprimer les répétitions.
+7 Le premier contrôle refuse un indice extérieur. Le second exige une moyenne de classes égale à 0,5, donc autant de 0 que de 1.
+8 Le résultat est une liste NumPy de positions à réutiliser de façon identique sur les lignes de X et sur les valeurs de y.
+
+@@ A21 13 Chercher les réglages avec suréchantillonnage
+> Faire la recherche manuellement pour contrôler le moment exact où on ajoute des copies. Chaque configuration d’un pli reçoit le même tirage.
+! a et v sont des positions relatives à x et cible dans cette fonction. Utiliser à la place une position du développement complet pourrait sélectionner une autre commune.
+? Pourquoi scores.mean(axis=1) ? | Les lignes de scores sont les configurations et les colonnes les trois plis. Réduire les colonnes laisse une moyenne par configuration.
+1 On reçoit un modèle de départ, une grille, les données autorisées, les trois découpages internes et le numéro de passage externe.
+2 ParameterGrid énumère le produit cartésien des choix. La conversion en liste permet ensuite de retrouver une configuration par son numéro.
+3 On réserve une matrice sans l’initialiser, par exemple 16 × 3. Il faut donc réellement remplir chacune de ses cases avant de lire les moyennes.
+4 Pour chaque pli interne j, le tableau a contient l’apprentissage et v contient les positions à évaluer.
+5 On équilibre uniquement a. La graine combine l’année choisie, le numéro du pli externe et le numéro interne. Le tirage a lieu avant la boucle de configurations.
+6 Une intersection vide entre tirage et validation a une taille nulle. Ce contrôle protège contre une copie d’un exemple de validation.
+7 On parcourt chaque dictionnaire de réglages et on conserve son numéro i comme ligne de scores.
+8 clone crée un pipeline neuf. Les deux étoiles distribuent les réglages. fit apprend sur x.iloc[lignes] et cible[lignes], doublons compris.
+9 predict produit des classes sur les lignes de validation inchangées. On compare aux réponses v et on remplit une seule case de la matrice.
+10 Chaque ligne du tableau d’essais contient les réglages et leur F1 moyen sur les trois plis. Le nom mean_test_score désigne ici les validations internes.
+11 La dispersion est l’écart-type NumPy entre les trois scores, avec diviseur 3 par défaut. Elle donne une mesure de variation entre plis.
+12 idxmax localise la première moyenne maximale. Le tableau a un index entier créé par défaut, donc cette étiquette sert aussi de position dans la liste.
+13 Pour le réajustement, on autorise toutes les lignes du bloc reçu. Si on est dans une boucle externe, le pli externe réservé en est toujours exclu.
+14 On crée une instance neuve et on applique les meilleurs paramètres avant d’entraîner sur le bloc rééquilibré. Aucun modèle d’un seul sous-pli n’est conservé comme modèle final.
+15 On renvoie trois objets distincts, le modèle réajusté, tous les résultats de la grille et le dictionnaire du meilleur réglage.
+@@ A22 13 Coordonner les dix modèles
+> Une seule fonction règle et réentraîne les familles sur les lignes reçues. Une seconde applique les modèles à un autre tableau de mêmes colonnes.
+! Dans scikit-learn la colonne 1 de predict_proba est la deuxième classe dans classes_. On peut la traiter ici comme la classe positive parce que les classes sont ordonnées 0, 1.
+? Pourquoi l’appel à ajuster ne reçoit-il pas y de la validation externe ? | La sélection interne n’a aucune raison de connaître ces réponses. Le code appelant les utilisera ensuite pour mesurer la généralisation.
+1 Début de la fonction d’ajustement. À chaque tour elle reçoit uniquement les lignes et les étiquettes de son entraînement externe.
+2 Cette chaîne placée juste après def est une docstring. Elle explique le contrat de la fonction et reste consultable avec help.
+3 Trois couples d’indices locaux sont créés. Les mêmes objets servent à tous les candidats de ce passage pour rendre les comparaisons équitables.
+4 On crée quatre dictionnaires distincts. Ils contiendront les estimateurs, les tableaux de recherche, les choix et les durées, tous accessibles par nom.
+5 items fournit les noms des sept modèles de base et leurs pipelines encore vierges.
+6 On mémorise le moment du début du travail sur ce candidat.
+7 get cherche la grille sous le nom du modèle. En son absence, le dictionnaire vide fait essayer une seule configuration. cv reçoit les trois plis déjà fixés.
+8 On maximise le F1, on réajuste le meilleur candidat, on utilise un seul travail simultané et on laisse les erreurs interrompre le calcul.
+9 fit effectue les recherches internes sur les seules lignes fournies, puis réentraîne la configuration retenue sur leur totalité.
+10 best_estimator_ est le pipeline complet réajusté. Le soulignement final identifie un attribut disponible après apprentissage.
+11 cv_results_ contient les paramètres, scores et durées par configuration. La conversion en DataFrame facilite les figures à venir.
+12 La compréhension de dictionnaire retire le préfixe du pipeline dans les noms destinés à la lecture. Elle ne modifie aucun paramètre du modèle.
+13 La différence entre les deux lectures de l’horloge mesure les secondes écoulées pour cette famille.
+14 Deux variantes réutilisent les grilles de leurs équivalents naturels. Le premier nom désigne la variante et le second sa famille de départ.
+15 Pour mesurer le coût de chaque variante, on redémarre le chronomètre.
+16 La fonction de A21 renverra un modèle, le détail des essais et les paramètres sélectionnés. Les arguments continuent à la ligne suivante.
+17 Une chaîne neuve reçoit sa grille, les données autorisées, les trois mêmes plis et le numéro utilisé pour les tirages.
+18 Les deux premiers résultats sont sauvegardés sous le nom de la version rééquilibrée. Les modèles sans tirage restent disponibles.
+19 On rend les noms des paramètres lisibles avec le même retrait du préfixe que pour les recherches standard.
+20 Le temps de cette recherche manuelle est enregistré séparément.
+21 Retour au niveau principal de la fonction. On lance le dernier chronomètre, pour l’empilement.
+22 Le stacking apprend ses trois bases, leurs scores hors pli et le mélangeur. Les mêmes indices internes sont utilisés, sans nouvelle grille pour le mélangeur.
+23 On enregistre le temps du dixième modèle. Il inclut plusieurs ajustements des trois bases.
+24 La fonction renvoie les quatre dictionnaires. Les recherches et paramètres concernent les familles qui ont une procédure de recherche.
+26 predire reçoit un dictionnaire de modèles déjà ajustés et une table de nouvelles lignes. Aucune cible n’est nécessaire pour prédire.
+27 Pour chaque modèle, predict_proba renvoie deux colonnes. [:, 1] garde la seconde pour toutes les lignes. Le dictionnaire construit une colonne par modèle.
+28 L’index original de x assure qu’on pourra associer chaque score à son code communal.
+29 On refuse les valeurs manquantes et tout score inférieur à zéro ou supérieur à un. Une valeur valide n’est pas une garantie de prédiction correcte.
+30 Le tableau retourné contient un score par couple commune et modèle. Le seuil sera appliqué dans la fonction de mesure.
+
+@@ A23 11 Les cinq passages de la boucle externe
+> Exécuter tout ce qui a été défini, obtenir cinquante lignes de résultats et ranger une prédiction hors pli pour chacune des 27 912 communes.
+! Le F1 moyen utilisé pour classer les modèles est la moyenne des cinq F1 calculés séparément. Le F1 des prédictions réunies peut légèrement différer.
+? Pourquoi faut-il remettre hors_pli dans l’ordre de X ? | Les lignes sont concaténées pli après pli alors que y suit l’ordre original. Sans réalignement, une prédiction pourrait être comparée à la réponse d’une autre commune.
+1 On crée trois listes indépendantes. Elles recevront les mesures, les réglages et les blocs de scores de validation.
+2 enumerate compte les plis externes à partir de 1. a et v sont ici des positions relatives à l’ensemble du développement.
+3 iloc sélectionne les lignes par position et y[a] sélectionne les mêmes étiquettes. Le nom _ reçoit le détail interne qui n’est pas utilisé dans cette boucle.
+4 pv contient les scores de communes que les modèles de ce tour n’ont pas utilisées pour apprendre.
+5 pa contient les scores sur leurs propres lignes d’apprentissage. On utilise les lignes d’origine, avant répétitions éventuelles.
+6 assign ajoute un numéro de pli sur une nouvelle table. La liste blocs conservera les cinq morceaux nécessaires au tableau hors pli.
+7 Parcourir directement un DataFrame donne les noms de ses colonnes. Ici chaque colonne désigne un des dix modèles.
+8 Les deux étoiles insèrent les cinq couples nom de mesure, valeur dans le dictionnaire du pli. Les vérités utilisées ici sont y[v].
+9 Le F1 d’apprentissage est calculé avec le même seuil de 0,5. Le comparer au F1 de validation permet de repérer un écart de généralisation.
+10 On ajoute la durée de la famille et on termine le dictionnaire. append vient de déposer une ligne complète dans la liste.
+11 Cette seconde boucle récupère les paramètres choisis pour chaque recherche du pli.
+12 Un dictionnaire vide est faux. Une famille sans paramètre réglé n’encombre donc pas la table des choix.
+13 On conserve le nom, le numéro du pli et les paramètres, avec un champ par hyperparamètre grâce à **param.
+14 Les durées des familles sont additionnées. Le texte annonce le passage courant sur cinq et le temps à une décimale.
+15 On libère la référence au dictionnaire des modèles de ce pli. Les scores et réglages déjà enregistrés restent disponibles.
+17 concat empile les cinq blocs. loc[X.index] rétablit l’ordre initial des communes en utilisant leurs codes.
+18 On vérifie à la fois l’identité de l’index dans le bon ordre et l’absence de cellule manquante. C’est la condition pour se comparer à y.
+19 Les dictionnaires de la liste deviennent les 50 lignes d’un tableau, une pour chaque combinaison de modèle et de pli externe.
+20 La taille de chaque groupe de modèle doit être égale à 5. all exige que cette propriété soit vraie pour les dix variantes.
+21 On calcule les moyennes des colonnes numériques par modèle. La moyenne des numéros de plis n’a pas d’intérêt, elle est donc supprimée.
+22 pandas calcule ici l’écart-type des cinq F1 avec un diviseur de 4 par défaut. Les cinq entraînements se recoupent, cette dispersion n’est pas un intervalle de confiance.
+23 Le tri est décroissant sur les scores non arrondis. L’arrondi à quatre décimales viendra après la sélection.
+24 L’index de la première ligne donne le nom du modèle sélectionné, ici Boosting équilibré.
+25 On présente le classement avec quatre décimales. Deux résultats imprimés à 0,7944 peuvent être légèrement différents.
+26 On rend le choix visible avant de passer au test. Les cellules suivantes ne doivent plus sélectionner une famille à partir du test.
+
+@@ A24 14 Afficher les cinq F1 de chaque modèle
+> Vérifier visuellement si les écarts entre les moyennes sont importants par rapport aux mouvements d’un pli à l’autre.
+! Le témoin à F1 nul est omis uniquement dans ce zoom. L’axe horizontal est resserré et les marques représentent des points, pas des longueurs de barres.
+? Pourquoi voit-on parfois moins de cinq cercles distincts ? | Des F1 proches peuvent se recouvrir. Le tableau sous la figure contient bien les cinq valeurs.
+1 On ouvre une figure assez large pour les noms des modèles et les scores à droite.
+2 drop enlève la référence majoritaire sur une copie de travail. Le tri place les plus petits scores en bas de l’axe vertical.
+3 iterrows fournit le nom et les statistiques de chaque famille. enumerate donne son numéro de rangée.
+4 Un filtre sur la colonne Modèle choisit les cinq lignes correspondantes. On en extrait la colonne F1.
+5 Une expression conditionnelle affecte l’ocre au modèle choisi et le bleu aux autres.
+6 Les cinq valeurs donnent les abscisses et np.full répète le même numéro de ligne pour les cinq ordonnées. Les marqueurs sont des cercles blancs bordés.
+7 Le D de plot dessine un losange rempli à l’emplacement du F1 moyen.
+8 La valeur écrite à droite garde quatre décimales. La transformation choisie combine une position horizontale relative au cadre avec une ordonnée de données.
+9 On centre le texte verticalement et on l’écrit en gras dans la teinte déjà choisie.
+10 Chaque numéro d’ordonnée est remplacé par le nom correspondant dans l’index de la table triée.
+11 Le titre rappelle qu’on trace des validations externes. Le F1 concerne la classe des communes équipées.
+12 On ajoute une grille verticale pour comparer les abscisses entre modèles.
+13 Les marges sont exprimées comme des fractions des plages des données. Elles dégagent les bords du dessin.
+14 La figure est affichée.
+15 pivot transforme les 50 lignes en une table de dix modèles et cinq colonnes de pli. Un couple modèle, pli doit fournir une seule valeur.
+16 On retrouve l’ordre décroissant du classement original et on affiche les cinq F1 par modèle, témoin compris.
+
+@@ A25 14 Tracer les courbes d’apprentissage
+> Faire varier le nombre d’exemples reçus par les trois modèles de base, en gardant la validation comparable.
+! La logistique de cette figure utilise le C fixe de la base du stacking. Son résultat ne doit pas être confondu avec la logistique réglée par la grille.
+? Pourquoi les courbes s’arrêtent-elles à 22 329 lignes alors que le développement en contient 27 912 ? | Une partie reste en validation à chaque tour. Le dernier point utilise le plus grand effectif commun prévu pour les sous-ensembles d’entraînement.
+1 On prépare une liste de lignes. Il y aura quatre tailles pour chacune des trois bases, soit douze lignes.
+2 On lit la liste estimators de l’empilement pour en récupérer les bases non ajustées. On ne calcule pas ici une courbe du mélangeur.
+3 learning_curve renvoie les effectifs entiers utilisés et deux matrices de scores, pour l’apprentissage et la validation.
+4 Les tailles correspondent à 10, 30, 60 et 100 % de la capacité d’entraînement de référence. Les cinq plis externes et le F1 sont réutilisés.
+5 Le mélange de l’ordre d’apprentissage est reproductible. Chaque modèle est traité dans un seul travail à la fois et les erreurs sont remontées.
+6 zip réunit, pour une taille n, les cinq scores d’entraînement et les cinq scores de validation. Ici a et v sont des scores, pas des indices.
+7 On enregistre le nom, l’effectif et la moyenne du F1 sur les cinq ensembles d’apprentissage.
+8 La moyenne sur les cinq validations complète la même ligne.
+9 La liste devient une table de douze lignes. Les deux colonnes de scores permettent aussi de calculer l’écart.
+10 Les trois graphiques partagent exactement le même axe vertical. Les hauteurs se comparent donc directement.
+11 groupby sépare la table par base. sort=False respecte l’ordre de première apparition, important pour les titres à venir.
+12 Les trois libellés correspondent successivement à la logistique, à la forêt et au boosting de référence.
+13 Les cercles reliés en bleu mesurent les performances sur les communes d’entraînement.
+14 Les carrés reliés par des tirets mesurent le F1 sur les lignes de validation. Un écart persistant avec le bleu signale une généralisation imparfaite.
+15 Chaque panneau reçoit le titre de la famille et le nom de l’axe des effectifs.
+16 On place les graduations aux quatre tailles réellement utilisées. La fonction entier sépare les milliers.
+17 La grille horizontale sert à mesurer l’écart entre les deux lignes.
+18 Le titre de l’axe commun est inscrit une seule fois à gauche.
+19 Une légende suffit car les couleurs et les symboles ont le même sens dans les trois panneaux.
+20 On rend les trois courbes d’apprentissage sur une même figure.
+21 Le tableau permet de vérifier les nombres exacts. Le boosting passe notamment d’environ 1,000 à 0,834 sur l’apprentissage lorsque sa taille augmente.
+
+@@ A26 14 Réentraîner avec toutes les communes autorisées
+> La famille a été choisie. On refait maintenant ses réglages sur le développement entier et on prépare aussi les autres modèles pour la comparaison commune.
+! Les scores des grilles finales ont servi à sélectionner les paramètres. Leur rôle diffère des cinq scores externes et des performances sur le test.
+? Pourquoi ne récupère-t-on pas simplement le meilleur modèle d’un des cinq plis ? | Il n’aurait appris que sur quatre cinquièmes du développement. Le réajustement mobilise les 27 912 communes avant le test.
+1 ajuster reçoit tout X et tout y de développement. numero=0 réserve des graines spécifiques au dernier passage. Le résultat contient les dix modèles prêts à prédire.
+2 Les ensembles de noms doivent être égaux. Une variante supplémentaire ou absente serait détectée avant la comparaison finale.
+3 La liste va contenir une ligne par configuration effectivement réglée.
+4 Chaque entrée de recherches associe un nom de variante et son tableau de résultats internes.
+5 iterrows parcourt les lignes. Le caractère _ indique qu’on n’a pas besoin de l’index de l’essai.
+6 Le test est vrai pour un dictionnaire de paramètres non vide. Les grilles fixes sont écartées de ce récapitulatif.
+7 On retire le préfixe du composant modele pour garder des titres plus courts comme C et learning_rate.
+8 Le déballage étale les hyperparamètres dans une ligne commune. Le F1 retenu est la moyenne des trois validations internes de cette configuration.
+9 On y ajoute la dispersion des trois scores, puis on range la ligne.
+10 Les essais deviennent un seul DataFrame. Les paramètres qui ne concernent pas un modèle produisent des cases vides.
+11 On conserve seulement les lignes avec C renseigné puis on place les différentes valeurs de C en colonnes. Une case montre le F1 interne correspondant.
+12 Les valeurs non essayées sont affichées avec un tiret. Un tiret n’est donc pas un F1 égal à zéro.
+13 La transposition place un modèle par ligne. On enlève les lignes où aucun paramètre n’était à choisir.
+14 On présente les paramètres finaux. Le boosting équilibré retient notamment 150 itérations et un maximum de 7 feuilles.
+15 On rappelle le nom déjà déterminé par les cinq plis externes. Cette ligne ne fait pas une nouvelle sélection.
+16 Le début du print explique ce que l’on va compter dans le tableau de recherche.
+17 La longueur du tableau de boosting réglé est 16. Le rééquilibrage utilise la même grille, lui aussi avec 16 configurations.
+
+@@ A27 14 Suivre un réglage sur les coordonnées parallèles
+> Partir d’une configuration et relier ses quatre valeurs au F1 interne. Le dernier axe sert à lire la performance, les autres décrivent les réglages.
+! Chaque axe a ses propres unités. Une ligne qui monte entre le taux et le nombre d’itérations ne montre pas une amélioration au cours du temps.
+? Quelle courbe correspond au meilleur réglage ? | La ligne ocre relie les réglages de la configuration de meilleur F1 interne dans chaque tableau. Elle se termine en haut du dernier axe de sa grille.
+1 On fixe l’ordre technique des quatre paramètres sur les axes du graphique.
+2 Les quatre noms de lecture sont suivis du cinquième axe, le F1 des validations internes.
+3 Seules les configurations de boosting possèdent un taux d’apprentissage. Le filtre garde les deux grilles de seize essais.
+4 Multiplier par mille puis appliquer floor et diviser par mille fournit une borne inférieure au millième sans couper la plus petite valeur.
+5 ceil fait l’opération symétrique vers le haut pour la meilleure valeur. Les deux graphiques auront donc la même échelle de score.
+6 Deux zones sont disposées l’une sous l’autre pour comparer les versions naturelle et équilibrée.
+7 Chaque groupe de lignes d’un même modèle est associé à un panneau. On conserve l’ordre d’origine.
+8 Un tri croissant place les scores faibles avant les meilleurs. copy permet ensuite de manipuler la table sans effet sur la source.
+9 idxmax renvoie l’étiquette de l’essai ayant obtenu le meilleur F1 moyen. Il peut exister des ex æquo.
+10 On copie cinq colonnes utiles. La liste des quatre paramètres est prolongée du nom du score.
+11 À chaque tour on obtient le numéro horizontal j et le nom p de la colonne à représenter.
+12 Pour le cinquième axe, j vaut 4, donc on prend les bornes communes de F1. Chaque autre axe prend ses propres extrêmes.
+13 La transformation ramène chaque position entre 0 et 1 pour le dessin. Elle suppose deux bornes différentes, ce qui est vrai pour ces grilles.
+14 Deux points de même abscisse et d’ordonnées 0 et 1 tracent l’axe vertical. zorder le place derrière les courbes importantes.
+15 On affiche la borne haute en unités réelles, avec trois décimales pour le F1 et un format court pour les paramètres.
+16 Même principe sous l’axe pour la borne basse. Les réglages proposés sont ainsi lisibles sans inverser la normalisation à la main.
+17 Le libellé est placé sous les deux graduations du panneau.
+18 On retire temporairement la meilleure configuration, puis on transpose les autres pour dessiner une ligne bleue par essai sur les cinq axes.
+19 On ajoute la meilleure ligne en ocre avec des marqueurs. Le trait plus épais permet de la suivre malgré les superpositions.
+20 L’ordonnée provient de la table normalisée pts. Le texte affiché vient de la table originale t pour indiquer le véritable F1.
+21 Le texte est centré à la hauteur du dernier point et garde la couleur de la meilleure ligne.
+22 On réserve de la marge autour des cinq axes et on donne au panneau le nom de la famille.
+23 On masque le cadre et les graduations automatiques. Les axes ont été tracés explicitement dans la boucle.
+24 Les deux grilles sont rendues ensemble pour faciliter leur comparaison.
+25 On trie les essais du meilleur au moins bon avant de garder les trois premières lignes de chaque famille.
+26 On écarte C, sans objet pour le boosting, puis on arrondit les valeurs et réinitialise les numéros de lignes sans recopier l’ancien index.
+
+@@ A28 09 Déplacer le seuil et lire les courbes
+> Comprendre ce qui change lorsqu’on déplace la frontière entre 0 et 1 tout en gardant les scores du modèle fixes.
+! La courbe ROC et son aire portent sur les prédictions de développement réunies hors pli. Elles ne proviennent pas du bloc final de l’Ouest.
+? Que devient le rappel quand le seuil monte ? | Les présences annoncées ne peuvent que se raréfier. Le rappel baisse ou reste identique. La précision peut fluctuer, elle ne monte pas nécessairement à chaque pas.
+1 On prend la colonne de scores de la famille retenue et on enlève l’index après le contrôle d’alignement de A23.
+2 Chaque dictionnaire contient un seuil et les cinq mesures recalculées sur les mêmes valeurs hors pli.
+3 On répète pour 0,35, 0,50 et 0,65. Le seuil devient l’index de la table.
+4 L’affichage rend le compromis visible. À 0,35 le rappel atteint environ 87,8 %, contre 74,1 % à 0,65.
+5 Deux axes vont recevoir les courbes précision-rappel et ROC.
+6 On oppose le modèle retenu, en vert continu, à la référence démographique, en tirets bleus.
+7 À chaque tour p contient tous les scores hors pli du modèle en cours dans le même ordre que y.
+8 La fonction renvoie précision, rappel et seuils. On ignore le troisième résultat avec _ car les deux premiers suffisent au dessin.
+9 On obtient les taux de faux positifs et de vrais positifs. Le tableau des seuils correspondant est ici encore ignoré.
+10 Par convention, le rappel est en abscisse et la précision en ordonnée. Une même paire définit un point de la courbe.
+11 L’axe x de la ROC montre FP / (FP + VN), la part des absences réelles signalées à tort. L’axe y montre le rappel. L’aire est ajoutée dans la légende.
+12 at lit une seule case par étiquette. Le point ocre est défini par le rappel et la précision du modèle choisi au seuil commun 0,50.
+13 La ligne horizontale de référence représente la fréquence de présences dans le développement, environ 34,5 %.
+14 Le segment de (0,0) à (1,1) indique le classement au hasard en moyenne sur le graphique ROC.
+15 Les axes de gauche précisent l’ordre rappel, précision. Il est inverse de l’ordre de retour de la fonction.
+16 Les axes de droite nomment les deux taux conditionnels de la courbe ROC.
+17 Une seule boucle applique les trois réglages graphiques suivants aux deux panneaux.
+18 Les bornes vont un peu au-delà de 1 pour éviter de couper les courbes qui atteignent les bords.
+19 La légende est placée dans un coin différent selon le panneau pour ne pas cacher les courbes.
+20 La grille facilite la lecture des coordonnées des points.
+21 On affiche les deux courbes. Déplacer le seuil change le point de fonctionnement mais laisse l’aire de la courbe ROC identique.
+@@ A29 15 Ouvrir le test final
+> Appliquer une seule procédure figée aux 6 828 communes jusque-là réservées et mesurer les dix variantes dans l’ordre choisi en validation.
+! On peut comparer toutes les familles pour analyser leur généralisation. Rechoisir la gagnante sur le test transformerait ce dernier en outil de sélection.
+? Pourquoi la forêt n’est-elle pas retenue malgré son F1 de test supérieur ? | Le modèle avait déjà été choisi sur la validation externe. La forêt atteint 0,8388 dans l’Ouest, contre 0,8352 pour le boosting équilibré. Cet écart est un résultat à commenter.
+1 On utilise le masque de l’Ouest sur les variables calculées ligne par ligne. Aucune statistique de préparation n’est réapprise ici.
+2 On sélectionne les réponses de l’Ouest dans le même ordre et on les convertit en tableau d’entiers.
+3 L’intersection des codes doit être vide. On vérifie aussi l’effectif prévu, ce qui aide à détecter une sélection incohérente.
+4 equals exige les mêmes colonnes dans le même ordre que lors de l’apprentissage. Une colonne manquante ou déplacée serait repérée.
+5 predire appelle predict_proba sur les pipelines déjà ajustés. Aucune nouvelle commande fit n’est permise à ce stade de l’évaluation.
+6 On calcule les cinq métriques pour chaque famille. La transposition T donne une ligne par modèle et une colonne par mesure.
+7 loc réordonne le bilan selon le classement de validation. Cela évite de présenter le test comme une seconde compétition de sélection.
+8 insert en position 0 ajoute le F1 externe moyen. L’index nominal associe chaque valeur au bon modèle.
+9 L’écart est calculé dans le sens test moins validation, puis multiplié par 100 pour obtenir des points de F1. Ce n’est pas un taux de croissance.
+10 Le modèle se trouve face à 2 944 présences sur 6 828 communes, soit environ 43,1 %. Leur fréquence diffère de celle du développement.
+11 Le nom retenu vient du résultat de A23. Ce rappel distingue choix et évaluation.
+12 Affichage du tableau, arrondi uniquement pour la lecture. Chaque modèle reçoit les mêmes mesures.
+
+@@ A30 15 Comparer les résultats sur un graphique commun
+> Distinguer les scores mesurés sur les exemples appris, la validation hors pli et le test de l’Ouest. La seconde partie juxtapose les cinq indicateurs du test.
+! Les trois symboles d’un modèle sont légèrement décalés verticalement pour être visibles. Leur abscisse seule code le F1.
+? Comment lire une ligne de la figure ? | À gauche, comparer les trois positions horizontales. À droite, suivre la même ligne pour lire le F1, la précision, le rappel, l’exactitude et l’aire ROC sur le test.
+1 Deux panneaux côte à côte sont créés. Une largeur supplémentaire à droite permet d’afficher les cinq colonnes de scores.
+2 On retourne l’ordre de validation, car la première ordonnée du graphique se lit en bas. Le meilleur modèle de validation restera ainsi en haut.
+3 On produit les positions des dix rangées, de 0 à 9.
+4 Un triangle gris représente la moyenne d’apprentissage des cinq plis. Le décalage +0,17 évite de masquer le cercle central.
+5 Le cercle bleu indique la moyenne de validation. Toutes les valeurs suivent l’ordre des familles choisi à la ligne 2.
+6 Le carré ocre placé un peu plus bas indique le F1 calculé sur l’ensemble des communes du test.
+7 Les dix positions sont associées aux noms des modèles.
+8 On ajoute des marges pour que les symboles proches de zéro ou des bords restent visibles. Le F1 théorique reste entre 0 et 1.
+9 La grille verticale permet de comparer les valeurs sans confondre les lignes.
+10 La légende est placée sous la zone de tracé. Ses trois colonnes présentent les trois types de score.
+11 Ces paramètres réduisent l’espace entre les symboles et les textes pour faire tenir la légende.
+12 On sélectionne cinq mesures sur les mêmes dix lignes. Seule la colonne F1 de test est conservée ici, la validation est montrée à gauche.
+13 origin="lower" place la première ligne en bas. L’intensité du bleu représente la valeur du score sur la même échelle de 0 à 1.
+14 Les cinq graduations horizontales sont nommées d’après les colonnes du tableau.
+15 On évite de répéter les dix noms des modèles puisqu’ils sont déjà inscrits à gauche.
+16 Le second panneau reprend les limites verticales du premier. Les lignes du tableau et celles des symboles se correspondent.
+17 On parcourt la matrice ligne par ligne. i désigne ici un modèle.
+18 On parcourt les cinq scores de cette ligne. j donne le numéro de colonne et v la valeur.
+19 Chaque cellule reçoit son score à trois décimales au centre de la case.
+20 La couleur du texte dépend de l’intensité du fond afin de rester lisible. Le seuil 0,62 ne sert à aucune décision sur les communes.
+21 L’ensemble de la comparaison est affiché.
+
+@@ A31 09 Des scores aux quatre cases
+> Compter les décisions justes et fausses du modèle retenu et de la référence démographique, puis vérifier le F1 à la main.
+! Les lignes indiquent le relevé BPE. Les colonnes indiquent la décision. Confondre les deux échange les faux positifs et les faux négatifs, donc la précision et le rappel.
+? Comment calculer le F1 avec 2 604 vrais positifs, 688 faux positifs et 340 faux négatifs ? | Le numérateur vaut 5 208. Le dénominateur vaut 5 208 + 688 + 340 = 6 236. On retrouve 0,83515 environ.
+1 On récupère le vecteur des 6 828 scores de la famille sélectionnée en validation.
+2 La comparaison au seuil commun donne un tableau de booléens. astype(int) écrit les décisions sous forme de 0 et de 1.
+3 Deux graphiques de même taille permettront de comparer la population seule et le modèle choisi.
+4 Le dictionnaire vide recueillera les deux matrices sous leur nom de modèle.
+5 zip associe le premier axe à la référence et le second à la famille choisie.
+6 confusion_matrix reçoit la vérité en premier et les classes prédites en second. labels fixe explicitement l’ordre absence, présence.
+7 On conserve la matrice pour pouvoir vérifier les effectifs et le F1 après le dessin.
+8 L’échelle de couleur va de zéro à l’effectif de la classe réelle la plus nombreuse. C’est la même dans les deux dessins.
+9 L’axe horizontal donne les deux décisions possibles du modèle.
+10 L’axe vertical donne les deux classes observées dans la BPE.
+11 Les légendes rendent explicite ce qui est prédit et ce qui est recensé. Le titre distingue les modèles.
+12 ndindex parcourt les quatre couples de positions d’une matrice 2 × 2, en commençant par (0,0).
+13 L’accès à la matrice se fait en ordre ligne i, colonne j. Pour placer le texte dans la figure, on donne d’abord l’abscisse j.
+14 Les grands effectifs assombrissent la cellule. Le seuil graphique de 0,58 sert uniquement à passer le texte en blanc.
+15 On affiche les deux matrices côte à côte.
+16 ravel aplatit par lignes. Dans l’ordre imposé on lit 3 196 vrais négatifs, 688 faux positifs, 340 faux négatifs et 2 604 vrais positifs.
+17 Toute commune doit se trouver dans une et une seule case. Leur somme doit donc donner exactement 6 828.
+18 On recalcule le F1 avec la formule des effectifs. isclose tolère de très petits écarts de représentation des nombres décimaux.
+19 La sortie met en avant les trois effectifs intervenant dans le F1. Les vrais négatifs comptent dans l’exactitude, pas directement dans ce F1.
+
+@@ A32 15 Localiser les erreurs par taille
+> Distinguer la tranche où l’on fait le plus d’erreurs de la tranche où le risque d’erreur est le plus élevé.
+! Comparer les nombres bruts entre des tranches d’effectifs différents est trompeur. Il faut donner le nombre de cas et le taux.
+? La tranche de 801 à 1 000 habitants a-t-elle le plus grand nombre d’erreurs ? | Elle a le taux le plus élevé, 162 erreurs sur 434, soit 37,3 %. Les 1 001 à 1 500 habitants cumulent davantage d’erreurs, 247 sur 772.
+1 On retrouve dans la base le nom, les codes territoriaux, la population et la présence pour les seuls codes de test, dans l’ordre des prédictions.
+2 On ajoute le score de la classe 1 comme information continue.
+3 On range aussi le résultat après application du seuil. Cette colonne prend seulement deux valeurs possibles.
+4 != donne True lorsque classe annoncée et classe réelle diffèrent. On obtient une indicatrice par commune.
+5 On crée l’indicatrice d’erreur de la référence avec le même seuil. Les deux modèles pourront être comparés ligne à ligne.
+6 cut réutilise les bornes choisies pendant l’exploration et les noms complets de tranches du tableau par_pop.
+7 On regroupe par tranches réellement observées puis on lance plusieurs calculs nommés sur chaque sous-ensemble.
+8 size fournit le dénominateur de chaque tranche. La somme du masque d’erreurs en donne le numérateur.
+9 Les deux moyennes de booléens donnent directement la proportion d’erreurs du modèle retenu et celle de la référence.
+10 La somme des erreurs par tranche doit être égale aux 688 fausses alertes plus 340 présences manquées. Ce contrôle détecte notamment des lignes non classées.
+11 On ouvre une nouvelle figure horizontale, adaptée à la dizaine de tranches.
+12 La première configuration de la boucle correspond à la colonne d’erreurs de la référence. Des carrés et des tirets bleus l’identifient.
+13 La seconde montre les erreurs du modèle retenu avec une ligne continue et des cercles ocres.
+14 Les positions 0 à 9 sont associées aux taux de la colonne courante. Deux séries seront superposées sur le même axe.
+15 On remplace les numéros par les intervalles réels de population.
+16 Le titre nomme le périmètre et l’axe vertical représente la part de communes mal classées.
+17 L’axe commence à zéro. La borne supérieure prend ici au moins 52 % et laisse une marge au-dessus du pic de la référence.
+18 Une grille horizontale facilite la lecture de la fréquence.
+19 Les fractions apparaissent en pourcentages, par exemple 0,3733 devient environ 37,3 %.
+20 La légende identifie les deux séries de prédictions.
+21 Le graphique met en évidence des erreurs surtout dans les tailles intermédiaires.
+22 Le tableau permet de retrouver à la fois les dénominateurs et les taux. Ce sont les valeurs utilisées pour commenter la figure.
+
+@@ A33 15 Comparer les quatre régions
+> Vérifier si le score global cache des situations régionales différentes, sans ajuster un modèle distinct pour chacune.
+! Le F1 total n’est pas la moyenne simple des quatre F1. Les tailles, les fréquences de la classe positive et les erreurs diffèrent.
+? Où le F1 est-il le plus bas et le plus élevé ? | Il va d’environ 0,785 en Normandie à 0,874 en Pays de la Loire. Les présences représentent respectivement 29,8 % et 57,6 % des communes.
+1 On prépare une liste, avec une future ligne de bilan par région de l’Ouest.
+2 Le dictionnaire OUEST fournit à chaque passage la clé de la région et son nom complet.
+3 Le masque i vaut vrai pour les lignes de cette région. La conversion en NumPy préserve l’ordre commun à y_test et p_test.
+4 i.sum() compte les communes de la région. La moyenne des classes sur ce masque donne sa proportion équipée.
+5 On recalcule les cinq mesures sur les mêmes positions de vérité et de score, puis on ajoute leurs valeurs au dictionnaire régional.
+6 Le nom de la région devient l’index. Le tableau est arrondi à quatre décimales pour être lu.
+
+@@ A34 15 Retrouver deux communes comparables
+> Prendre un faux positif et un faux négatif au voisinage de 800 habitants pour raconter l’erreur concrètement.
+! Deux exemples sont utiles pour comprendre un mécanisme. Ils ne mesurent ni la fréquence d’une erreur dans toute la France ni sa cause.
+? Pourquoi regrouper par presence après avoir filtré les erreurs ? | Parmi les erreurs, une vraie classe 0 est forcément un faux positif et une vraie classe 1 est forcément un faux négatif.
+1 On copie uniquement les communes du test pour lesquelles la prédiction est fausse. Les cas bien prédits ne peuvent plus être choisis.
+2 La valeur absolue rend comparables les distances à 800. Les populations 799 et 801 donnent toutes deux un écart de 1.
+3 Le tri stable préserve l’ordre initial des codes pour les ex æquo. On prend le premier exemple de chaque classe réelle puis on présente la classe 0 d’abord.
+4 join rattache quatre colonnes explicatives par l’index communal. Les caractéristiques proviennent de X_test.
+5 La première partie de la sélection retient le nom, le département, la population, les emplois et la part de résidences secondaires.
+6 On complète avec la propriété du logement, le rôle, le score, la prédiction et la vérité. On lit environ 0,533 pour La Vernelle et 0,220 pour Mittainvilliers-Vérigny.
+
+@@ A35 15 Interpréter une permutation
+> Garder un modèle fixe, mélanger une variable entre les communes et regarder de combien le F1 baisse.
+! Une importance exprime la dépendance de ce modèle à une colonne sur ce jeu. Elle ne démontre ni causalité ni utilité universelle. Deux colonnes redondantes peuvent se remplacer.
+? La baisse de 30,55 points signifie-t-elle que 30,55 % des commerces dépendent de la population ? | Non. Le F1 chute de 0,3055 en moyenne après mélange de la population. C’est une différence de score dans une expérience de permutation.
+1 Le premier argument est le pipeline déjà ajusté et retenu. On utilise les entrées et étiquettes du test pour une interprétation après sélection, avec le F1.
+2 On répète chaque mélange cinq fois avec une graine fixe et un seul travail simultané. On ne réentraîne jamais les modèles ici.
+3 importances_mean donne la moyenne des différences entre F1 initial et F1 après permutation, une valeur par colonne.
+4 importances_std décrit la variation entre les cinq permutations. Les noms des variables initiales deviennent l’index du tableau.
+5 Le tri est croissant. Les plus grandes baisses se retrouveront en haut du dessin horizontal.
+6 On crée une figure assez haute pour les douze noms.
+7 On traduit les noms et on multiplie les écarts par 100 pour exprimer des points de F1. Les barres d’erreur horizontales représentent un écart-type.
+8 Une couleur distincte signale une baisse négative. Dans ce cas le mélange a légèrement amélioré le score observé. capsize règle les extrémités des barres d’erreur.
+9 Une ligne verticale à zéro sépare explicitement baisse et hausse du score après mélange.
+10 Les graduations verticales de grille aident à lire les longueurs horizontales.
+11 Le titre rappelle le modèle dont la sensibilité est mesurée.
+12 La légende de l’axe identifie l’unité et les cinq mélanges. Ces barres d’erreur ne sont pas un intervalle de confiance.
+13 On affiche l’ensemble des douze variables, même celles dont l’importance est proche de zéro.
+14 Après le tri croissant, tail(5) conserve les cinq plus grandes baisses. On inverse leur ordre, convertit les deux colonnes en points et affiche les chiffres.
+
+@@ A36 17 Sauvegarder la preuve des calculs
+> Relier les figures aux tableaux exportés et aux scores individuels. Tous ces fichiers sont des sorties de la présente exécution.
+! Les nouveaux fichiers vont dans sorties. Les copies de référence publiées se trouvent dans resultats. Les durées peuvent varier entre deux exécutions.
+? Pourquoi conserver le code en index dans les fichiers de prédictions ? | Pour rattacher chaque score à sa commune, vérifier les groupes et reconstruire les matrices sans réentraîner les modèles.
+1 Le chemin relatif sorties désigne un dossier sous le répertoire de travail du noyau.
+2 On crée le dossier s’il manque. exist_ok=True autorise le dossier existant, mais un fichier ordinaire du même nom poserait problème.
+3 Les 50 lignes de validation sont écrites en CSV sans index numérique inutile. Les nombres flottants sont écrits avec neuf décimales.
+4 La liste des réglages par pli est convertie en table puis enregistrée. Seules les familles avec paramètres réglés ont une ligne.
+5 Le bilan de test garde son index nominal. La première colonne du fichier est nommée Modèle pour qu’il reste identifiable à la relecture.
+6 On sauvegarde les configurations des grilles finales et leurs scores internes. Les paramètres sans objet pour une famille restent vides.
+7 Le fichier d’apprentissage contient les scores des trois bases aux quatre tailles, soit douze lignes.
+8 Le nom des variables est gardé comme index. Les baisses de F1 du CSV sont enregistrées avant la multiplication par cent du graphique.
+9 Cette boucle traite successivement le développement hors pli puis le test avec leur propre vecteur d’étiquettes.
+10 Chaque ligne doit correspondre à un code unique et la longueur doit être celle du vecteur cible.
+11 assign ajoute les réponses après les prédictions afin de permettre le contrôle. Le suffixe .csv.gz indique à pandas de compresser le fichier.
+12 L’index devient la colonne code. Le format à quinze chiffres significatifs préserve les scores avec davantage de précision que l’affichage.
+13 On retranche l’heure de départ du chronomètre et on divise les secondes par 60. La durée inclut aussi l’exploration et les graphiques.

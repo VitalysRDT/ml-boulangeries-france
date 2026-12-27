@@ -1,0 +1,29 @@
+@@ E 17 Rejouer les carnets dans un noyau neuf
+> Enlever les sorties mémorisées, exécuter le Python et sauvegarder une nouvelle copie de chaque carnet. Les fichiers d’origine restent intacts.
+! Une figure visible dans un notebook enregistré peut provenir d’un ancien essai. Rejouer toutes les cellules dans l’ordre vérifie qu’aucune variable cachée n’est nécessaire.
+? Pourquoi lancer les essais en premier ? | Les deux carnets sont autonomes. Cet ordre rend visible que l’annexe peut produire ses 45 lignes de scores sans aucun résultat du principal.
+1 La documentation résume l’effet du programme sur les fichiers. Les copies d’exécution sont séparées des sources.
+2 Path donnera un sens aux chemins et à l’assemblage de dossiers avec des noms de fichiers.
+3 sys permet d’indiquer quel interpréteur lance le script.
+5 nbformat lit, valide et écrit la structure du fichier Jupyter, qui réunit cellules, métadonnées et sorties.
+6 NotebookClient lance le noyau et lui transmet les cellules dans l’ordre.
+8 On réutilise la racine du dépôt et la vérification des scores fournies par le fichier voisin verifier.py.
+11 La fonction reçoit un nom de notebook et le dossier où sa copie exécutée sera écrite.
+12 On lit le fichier à la racine du projet au format de notebook version 4. Le numéro 4 ne désigne pas la version de Python.
+13 La boucle parcourt toutes les cellules dans l’ordre où elles apparaissent.
+14 Les seules cellules à réinitialiser ici sont les cellules Python. Le Markdown du texte est conservé.
+15 On vide les sorties anciennes pour éviter qu’un résultat précédent soit confondu avec la nouvelle exécution.
+16 Le numéro de passage redevient absent. Le noyau attribuera le nouveau numéro pendant l’exécution.
+17 On demande un noyau python3 et un délai maximal de 3 600 secondes par cellule. Les horodatages détaillés ne sont pas inscrits dans le carnet.
+18 Le répertoire de travail demandé au noyau est la racine du projet. Les chemins relatifs data et sorties sont alors cohérents.
+19 La commande exécute les cellules. Une erreur non autorisée interrompt la procédure.
+20 On vérifie que le document produit respecte la structure des notebooks Jupyter. Les nombres sont contrôlés séparément plus bas.
+21 La copie complète, avec ses nouveaux résultats, est écrite dans le dossier prévu.
+22 On signale la fin du carnet. flush=True rend le message immédiatement visible dans le terminal.
+25 Ce bloc s’exécute lorsque le fichier est lancé comme programme principal, pas lors d’un simple import.
+26 On affiche le chemin du Python qui pilote l’exécution, utile si plusieurs environnements sont installés.
+27 Le répertoire choisi est sorties à côté des deux carnets.
+28 On le crée seulement s’il n’existe pas déjà.
+29 L’ordre de passage est explicite. L’annexe est exécutée avant le notebook principal.
+30 À chaque tour, executer crée un nouveau client et produit un fichier séparé dans le dossier de résultats.
+31 Quand les deux carnets ont terminé, le script recalcule les mesures depuis les nouvelles prédictions et vérifie les tableaux, y compris les deux variantes communes.
