@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.785
+Imaginons qu’on présente exactement la même commune à plusieurs modèles.
+
+00:00:04.785 --> 00:00:06.944
+Tous disposent des mêmes renseignements,
+
+00:00:06.944 --> 00:00:08.887
+mais ils les combinent différemment.
+
+00:00:09.487 --> 00:00:13.103
+La régression logistique multiplie chaque valeur par un coefficient,
+
+00:00:13.103 --> 00:00:15.656
+additionne les produits et ajoute une constante.
+
+00:00:16.256 --> 00:00:20.839
+La fonction sigmoïde transforme cette somme en un score entre zéro et un.
+
+00:00:20.839 --> 00:00:24.040
+Une somme nulle donne exactement zéro virgule cinq.
+
+00:00:24.640 --> 00:00:27.625
+Avec le degré deux, on ajoute des carrés et des produits.
+
+00:00:27.625 --> 00:00:31.081
+La pénalité de régularisation limite les coefficients trop grands.
+
+00:00:31.681 --> 00:00:34.180
+Dans une forêt, les arbres sont différents.
+
+00:00:34.180 --> 00:00:36.563
+Chaque arbre suit une suite de questions,
+
+00:00:36.563 --> 00:00:39.411
+puis propose une proportion de communes équipées.
+
+00:00:40.011 --> 00:00:44.148
+Dans ce petit exemple, les trois arbres donnent zéro virgule deux,
+
+00:00:44.148 --> 00:00:46.593
+zéro virgule sept et zéro virgule neuf.
+
+00:00:46.593 --> 00:00:48.661
+La moyenne vaut zéro virgule six.
+
+00:00:49.261 --> 00:00:52.076
+Avec le boosting, les arbres travaillent à la suite.
+
+00:00:52.076 --> 00:00:55.865
+Chaque étape apporte une correction au score interne construit par les
+
+00:00:55.865 --> 00:00:56.515
+précédentes.
+
+00:00:57.115 --> 00:01:00.581
+Le taux d’apprentissage règle l’ampleur de chaque correction.
+
+00:01:00.581 --> 00:01:05.070
+Notre modèle retenu effectue cent cinquante étapes avec un taux de zéro virgule
+
+00:01:05.070 --> 00:01:05.411
+douze.
+
+00:01:06.011 --> 00:01:09.919
+Pour le stacking, une nouvelle régression logistique reçoit les scores de trois
+
+00:01:09.919 --> 00:01:12.047
+modèles. Elle apprend comment les combiner.
+
+00:01:12.647 --> 00:01:16.360
+Pour entraîner ce dernier modèle, il faut des scores obtenus hors pli.
+
+00:01:16.360 --> 00:01:20.338
+Chaque base doit avoir produit le score d’une commune sans avoir appris sur
+
+00:01:20.338 --> 00:01:20.603
+elle.
+

@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:03.491
+Voici deux communes de presque huit cents habitants.
+
+00:00:03.491 --> 00:00:05.734
+Dans laquelle trouvera-t-on une boulangerie ?
+
+00:00:06.334 --> 00:00:10.590
+Pour répondre, il faut d’abord décider ce que représente une ligne.
+
+00:00:10.590 --> 00:00:13.258
+Ici, une ligne décrit une commune entière.
+
+00:00:13.858 --> 00:00:16.921
+À La Vernelle, on compte sept cent quatre-vingt-dix-neuf habitants,
+
+00:00:16.921 --> 00:00:19.069
+pour un peu plus de dix-sept kilomètres carrés.
+
+00:00:19.669 --> 00:00:22.127
+En divisant la population par la superficie,
+
+00:00:22.127 --> 00:00:25.589
+on obtient environ quarante-sept habitants au kilomètre carré.
+
+00:00:26.189 --> 00:00:30.719
+La population, la densité et les autres caractéristiques forment les colonnes
+
+00:00:30.719 --> 00:00:33.895
+du tableau X. Elles sont connues au moment de prédire.
+
+00:00:34.495 --> 00:00:36.951
+La dernière information est différente.
+
+00:00:36.951 --> 00:00:40.731
+C’est la réponse recherchée. Zéro pour une absence recensée,
+
+00:00:40.731 --> 00:00:42.053
+un pour une présence.
+
+00:00:42.653 --> 00:00:44.780
+Qu’il y ait une boulangerie ou douze,
+
+00:00:44.780 --> 00:00:49.205
+la réponse vaut un. Garder leur nombre parmi les entrées donnerait la réponse
+
+00:00:49.205 --> 00:00:49.779
+au modèle.
+
+00:00:50.379 --> 00:00:53.292
+La Vernelle est classée zéro. L’autre commune,
+
+00:00:53.292 --> 00:00:55.951
+de huit cent un habitants, est classée un.
+
+00:00:55.951 --> 00:01:00.447
+Deux habitants de différence ne suffisent pas à expliquer ce contraste.
+
+00:01:01.047 --> 00:01:03.427
+Peut-on faire mieux avec le logement et les emplois ?
+
+00:01:03.427 --> 00:01:06.256
+On va l’évaluer sur des communes que le modèle n’a jamais vues.
+

@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:03.549
+Prenons une seule colonne, le niveau de vie,
+
+00:00:03.549 --> 00:00:06.439
+en milliers d’euros. Dans cet exemple simplifié,
+
+00:00:06.439 --> 00:00:07.523
+une valeur manque.
+
+00:00:08.123 --> 00:00:11.064
+Les trois valeurs connues de l’entraînement sont vingt,
+
+00:00:11.064 --> 00:00:14.220
+vingt-quatre et vingt-huit. Le bloc orange reste à l’écart.
+
+00:00:14.820 --> 00:00:18.766
+Les nombres sont déjà ordonnés. La valeur du milieu est vingt-quatre.
+
+00:00:18.766 --> 00:00:21.282
+C’est la médiane apprise sur l’entraînement.
+
+00:00:21.882 --> 00:00:24.455
+On remplace la case vide par vingt-quatre.
+
+00:00:24.455 --> 00:00:27.027
+Si la même colonne est vide en validation,
+
+00:00:27.027 --> 00:00:29.109
+on réutilise exactement ce nombre.
+
+00:00:29.709 --> 00:00:33.386
+Ensuite, la moyenne de nos quatre valeurs est vingt-quatre.
+
+00:00:33.386 --> 00:00:35.816
+On retire vingt-quatre à chaque valeur.
+
+00:00:35.816 --> 00:00:37.997
+Le centre vient se placer sur zéro.
+
+00:00:38.597 --> 00:00:42.166
+On divise par l’écart-type, environ deux virgule huit trois.
+
+00:00:42.166 --> 00:00:45.616
+Vingt-huit devient alors un peu plus de un virgule quatre.
+
+00:00:46.216 --> 00:00:51.121
+Et si la commune est en couronne ? L’encodage crée une colonne par catégorie.
+
+00:00:51.121 --> 00:00:54.242
+La case couronne vaut un, les autres valent zéro.
+
+00:00:54.842 --> 00:00:57.405
+Le pipeline enchaîne toutes ces opérations.
+
+00:00:57.405 --> 00:01:00.505
+À chaque nouveau pli, on recommence l’apprentissage,
+
+00:01:00.505 --> 00:01:02.710
+uniquement sur les lignes autorisées.
+

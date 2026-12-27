@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:03.426
+Voici un petit nuage de points pédagogique.
+
+00:00:03.426 --> 00:00:05.542
+Chaque point représente une commune.
+
+00:00:05.542 --> 00:00:08.714
+On garde pour l’instant sa véritable étiquette cachée.
+
+00:00:09.314 --> 00:00:13.109
+Les coordonnées représentent des caractéristiques standardisées.
+
+00:00:13.109 --> 00:00:17.555
+Ainsi, les grands nombres ne dominent pas simplement à cause de leur unité.
+
+00:00:18.155 --> 00:00:22.113
+On place trois centres. Chaque point rejoint le centre le plus proche.
+
+00:00:22.113 --> 00:00:24.601
+Ce sont les couleurs que tu vois apparaître.
+
+00:00:25.201 --> 00:00:29.245
+On déplace ensuite chaque centre vers la moyenne des points de son groupe.
+
+00:00:29.245 --> 00:00:31.704
+Certaines communes peuvent changer de groupe.
+
+00:00:32.304 --> 00:00:36.285
+On répète les deux opérations jusqu’à ce que les groupes se stabilisent.
+
+00:00:36.285 --> 00:00:37.888
+C’est le principe de K-means.
+
+00:00:38.488 --> 00:00:41.528
+Dans le notebook, le regroupement utilise six variables.
+
+00:00:41.528 --> 00:00:44.949
+La présence d’une boulangerie ne sert pas à former les groupes.
+
+00:00:45.549 --> 00:00:49.752
+Pour dessiner le résultat, l’analyse en composantes principales trouve des axes
+
+00:00:49.752 --> 00:00:52.146
+qui conservent le plus de variation possible.
+
+00:00:52.746 --> 00:00:57.038
+Sur le plan, deux points éloignés en profondeur peuvent se retrouver voisins.
+
+00:00:57.038 --> 00:01:01.218
+Dans notre étude, les deux premiers axes gardent cinquante-six virgule cinq
+
+00:01:01.218 --> 00:01:02.612
+pour cent de la variance.
+
+00:01:03.212 --> 00:01:06.778
+On dévoile enfin la cible. Dans chacun des trois groupes,
+
+00:01:06.778 --> 00:01:09.218
+certaines communes ont une boulangerie,
+
+00:01:09.218 --> 00:01:12.284
+d’autres non. Un profil n’est pas une prédiction.
+

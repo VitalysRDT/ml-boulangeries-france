@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:03.913
+Sur trente-quatre mille sept cent quarante communes,
+
+00:00:03.913 --> 00:00:06.057
+on réserve quatre régions de l’Ouest.
+
+00:00:06.057 --> 00:00:08.722
+Leurs étiquettes ne serviront à aucun réglage.
+
+00:00:09.322 --> 00:00:13.741
+Dans le reste de la France, on forme cinq groupes de communes en conservant la
+
+00:00:13.741 --> 00:00:16.856
+proportion de chaque classe. Ce sont les plis externes.
+
+00:00:17.456 --> 00:00:21.308
+Gardons le premier pli de côté. Les quatre autres servent à apprendre.
+
+00:00:21.308 --> 00:00:24.335
+On ne connaît pas encore le meilleur réglage du modèle.
+
+00:00:24.935 --> 00:00:28.010
+On réunit ces quatre plis, puis on les découpe à nouveau,
+
+00:00:28.010 --> 00:00:31.841
+cette fois en trois. Deux parties servent à entraîner et la troisième à
+
+00:00:31.841 --> 00:00:33.028
+comparer les réglages.
+
+00:00:33.628 --> 00:00:36.594
+Si on répète des exemples de la classe minoritaire,
+
+00:00:36.594 --> 00:00:40.840
+on le fait ici. Aucune copie ne doit apparaître dans le pli qui servira à
+
+00:00:40.840 --> 00:00:41.306
+évaluer.
+
+00:00:41.906 --> 00:00:44.911
+On fait tourner les rôles trois fois pour chaque configuration.
+
+00:00:44.911 --> 00:00:48.585
+Le réglage choisi est celui qui obtient le meilleur score moyen sur ces trois
+
+00:00:48.585 --> 00:00:49.157
+validations.
+
+00:00:49.757 --> 00:00:53.672
+On recommence avec ce réglage sur les quatre plis externes réunis.
+
+00:00:53.672 --> 00:00:58.001
+Le premier pli, resté à l’écart, peut enfin servir à mesurer le résultat.
+
+00:00:58.601 --> 00:01:00.908
+Chaque pli externe joue ce rôle une fois.
+
+00:01:00.908 --> 00:01:05.015
+Chaque commune reçoit donc une prédiction d’un modèle entraîné sans elle.
+
+00:01:05.615 --> 00:01:07.869
+On compare les moyennes des cinq scores.
+
+00:01:07.869 --> 00:01:12.320
+Puis on refait les réglages internes sur tout le développement et on réentraîne
+
+00:01:12.320 --> 00:01:12.996
+les modèles.
+
+00:01:13.596 --> 00:01:16.890
+Maintenant seulement, on mesure les résultats dans l’Ouest.
+
+00:01:16.890 --> 00:01:21.077
+Revenir sur le choix du modèle après avoir vu ce test lui ferait perdre son
+
+00:01:21.077 --> 00:01:21.803
+indépendance.
+

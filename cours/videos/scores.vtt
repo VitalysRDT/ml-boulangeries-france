@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.083
+Un score devient une décision quand on choisit un seuil.
+
+00:00:04.083 --> 00:00:06.868
+Dans notre projet, à partir de zéro virgule cinq,
+
+00:00:06.868 --> 00:00:08.232
+on annonce une présence.
+
+00:00:08.832 --> 00:00:12.032
+La Vernelle reçoit zéro virgule cinq trois trois.
+
+00:00:12.032 --> 00:00:15.951
+Le modèle annonce une présence. La base indique une absence.
+
+00:00:15.951 --> 00:00:17.388
+C’est un faux positif.
+
+00:00:17.988 --> 00:00:21.862
+La commune de huit cent un habitants reçoit zéro virgule vingt-deux.
+
+00:00:21.862 --> 00:00:25.052
+Le modèle annonce une absence alors qu’elle est équipée.
+
+00:00:25.052 --> 00:00:26.306
+C’est un faux négatif.
+
+00:00:26.906 --> 00:00:29.289
+Rangeons les communes dans quatre cases.
+
+00:00:29.289 --> 00:00:31.612
+Les lignes donnent la réalité recensée.
+
+00:00:31.612 --> 00:00:34.174
+Les colonnes donnent la décision du modèle.
+
+00:00:34.774 --> 00:00:38.137
+Dans l’Ouest, deux mille six cent quatre présences sont détectées.
+
+00:00:38.137 --> 00:00:42.112
+Il y a aussi six cent quatre-vingt-huit fausses alertes et trois cent quarante
+
+00:00:42.112 --> 00:00:43.080
+présences manquées.
+
+00:00:43.680 --> 00:00:46.917
+Pour la précision, regarde la colonne des présences prédites.
+
+00:00:46.917 --> 00:00:49.783
+Sur trois mille deux cent quatre-vingt-douze annonces,
+
+00:00:49.783 --> 00:00:52.489
+soixante-dix-neuf virgule un pour cent sont justes.
+
+00:00:53.089 --> 00:00:56.013
+Pour le rappel, regarde la ligne des présences réelles.
+
+00:00:56.013 --> 00:00:59.894
+Le modèle en retrouve deux mille six cent quatre sur deux mille neuf cent
+
+00:00:59.894 --> 00:01:00.745
+quarante-quatre.
+
+00:01:01.345 --> 00:01:03.795
+Le score F un combine précision et rappel.
+
+00:01:03.795 --> 00:01:08.113
+Deux fois les vrais positifs, divisés par ce même nombre augmenté des deux
+
+00:01:08.113 --> 00:01:11.439
+types d’erreurs. On obtient zéro virgule huit trois cinq.
+
+00:01:12.039 --> 00:01:16.350
+Par rapport à la population seule, le modèle retrouve trois cent soixante et
+
+00:01:16.350 --> 00:01:18.619
+onze présences de plus. En contrepartie,
+
+00:01:18.619 --> 00:01:22.022
+il déclenche trois cent six fausses alertes supplémentaires.
+
+00:01:22.622 --> 00:01:26.034
+La forêt obtient finalement un score un peu meilleur dans l’Ouest.
+
+00:01:26.034 --> 00:01:29.548
+On le signale, tout en conservant le choix fait sur les validations.
+
