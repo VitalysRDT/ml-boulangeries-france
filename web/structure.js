@@ -24,7 +24,7 @@ export function construire({pages={},after={},noms={},plein=false,navExtra=()=>{
  function go(){
    if(dlg.open)dlg.close();cleaner?.();cleaner=undefined;
    let [r,k,l]=location.hash.slice(1).split('/');
-   if(!nav.some(([key])=>key===r)&&!(r in pages))r=premier;
+   if(!nav.some(([key])=>key===r)&&!Object.hasOwn(pages,r))r=premier;
    let current=r==='cours'?'parcours':r;
    for(let a of $$('.topNav a')){if(current===a.dataset.route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
    document.body.dataset.view=r;document.body.classList.toggle('complet',plein);

@@ -1,0 +1,497 @@
+@@ 01 20 Une ligne, une commune
+> Passer d’une question en français à une prédiction. Savoir désigner une observation, une variable et la cible.
+% 01 23–27 | P 3–4
+## Commence par une devinette
+La Vernelle a **799 habitants**. Mittainvilliers-Vérigny en a **801**. Une seule des deux communes possède une boulangerie-pâtisserie recensée. Si tu ne connaissais que le nombre d’habitants, comment les départagerais-tu ?
+!lab entree
+Il est normal de manquer d’information. C’est précisément la question étudiée. La population suffit-elle ou gagne-t-on à ajouter l’emploi, le logement et la position de la commune dans une aire urbaine ?
+!film commune
+## Ce que contient une observation
+L’**unité statistique** est ce que décrit une ligne. Pour nous, c’est une commune habitée de France métropolitaine. La même importance est donnée à Paris et à La Vernelle dans le calcul des scores. Une personne tirée au hasard aurait une probabilité beaucoup plus forte d’habiter Paris. Ce serait une autre question.
+Une **variable** décrit la même propriété pour toutes les lignes. La population est numérique. Le rôle dans une aire d’attraction est catégoriel. « Couronne » ne vaut ni plus ni moins que « Centre ». Le code Insee sert à rattacher les données à la bonne commune.
+!table Commune | Population | Surface | Rôle | Présence
+!row La Vernelle | 799 | 17,08 km² | Couronne | 0
+!row Mittainvilliers-Vérigny | 801 | 24,76 km² | Couronne | 1
+La dernière colonne est l’**étiquette**, la réponse que nous voulons retrouver. Elle vaut 1 dès que la Base permanente des équipements, ou BPE, recense au moins un établissement de type B207 en 2025. Avec douze établissements, elle vaut encore 1. Un zéro n’exclut pas la vente de pain dans un supermarché.
+!line A04 9 Voir la ligne qui fabrique cette réponse
+## Pourquoi deux lettres, X et y ?
+Écris mentalement les colonnes connues à gauche et la réponse à droite. En mathématiques, **X** désigne toute la grille d’entrées. Sa ligne numéro i est le vecteur des caractéristiques de la commune i. **y** contient une étiquette par commune dans le même ordre.
+!eq X\in\mathbb{R}^{n\times p},\qquad y\in\{0,1\}^{n} | Après encodage, n est le nombre de lignes et p le nombre de colonnes numériques. Avant encodage, X contient aussi du texte.
+En développement, il y a 27 912 lignes, dix colonnes de nombres et deux colonnes de catégories. Après encodage sur tout le développement, le modèle ordinaire voit 21 colonnes. On détaillera le calcul dans la leçon 6.
+!line A09 26 Vérifier la forme du tableau d’entrée
+## Apprendre, prédire, vérifier
+**Apprendre** consiste à donner des exemples avec leur réponse à un algorithme. Il règle ses paramètres afin que les scores correspondent mieux aux étiquettes. C’est l’apprentissage supervisé.
+**Prédire**, c’est demander au modèle déjà réglé un score sur une ligne dont il n’utilise pas la réponse. **Évaluer**, c’est confronter ce score à la réponse conservée à part.
+Une classification choisit une classe. Une régression pourrait par exemple estimer une quantité continue comme un niveau de vie. Un regroupement non supervisé, tel que K-means, peut former des groupes de communes sans jamais regarder la colonne présence.
+!ex Si je donne au modèle le nombre exact de B207, quel problème cela crée-t-il ? | Reviens à la règle qui produit 0 ou 1. | La réponse se lit directement dans ce nombre. Le modèle tricherait sans apprendre à reconnaître une commune à partir de ses caractéristiques. C’est une fuite de cible.
+!oral Je reconstruis un inventaire masqué. Je ne prédis pas une ouverture future ni la rentabilité d’une boulangerie.
+
+@@ 02 40 Lire Python sans deviner
+> Savoir lire une affectation, une fonction, une condition et une boucle. Prévoir ce qui existe en mémoire avant et après une ligne.
+% 01 39 | 02 23–29, 52–53
+## L’ordre réel d’un notebook
+Une cellule de texte explique. Une cellule Python fait exécuter des instructions à un **noyau**, le processus qui garde en mémoire les variables. Les nombres entre crochets donnent l’ordre d’exécution. Une sortie déjà visible peut dater d’une exécution antérieure.
+En Colab, ouvre d’abord une copie de travail. Exécute une cellule avec **Maj + Entrée**. Avant de conclure que tout fonctionne, redémarre la session et exécute depuis le début. Le lecteur de ce site reproduit les lignes et les sorties. Le notebook d’entraînement permet, lui, d’exécuter ton propre Python.
+!line A01 32 Voir la graine et le chronomètre
+## Affecter et comparer
+`population = 799` demande à Python d’évaluer ce qui est à droite, puis d’associer le résultat au nom de gauche. Avec `population == 799` on pose une question qui renvoie `True` ou `False`. L’opérateur `!=` demande si les deux côtés sont différents.
+!table Expression | Type ou valeur | Comment la lire
+!row `799` | entier · int | Un nombre d’habitants
+!row `17.08` | décimal · float | Le point écrit la séparation décimale en Python
+!row `"01001"` | texte · str | Les guillemets préservent le zéro initial
+!row `799 >= 800` | booléen · False | 799 est-il supérieur ou égal à 800 ?
+!row `None` | absence d’objet | Un argument peut être omis, comme la liste de colonnes
+!row `100 * 3 / 4` | 75.0 | Multiplier puis diviser, de gauche à droite
+Une méthode est une fonction rattachée à un objet. Dans `dev.population.mean()`, le point donne accès à la colonne, puis les parenthèses appellent le calcul de moyenne. Dans `X.shape`, aucune parenthèse. La forme est un attribut.
+## Quatre façons de ranger des valeurs
+Une **liste** comme `[1, 10, 100]` est ordonnée et modifiable. Un **tuple** comme `(27912, 12)` est ordonné et ses éléments ne se remplacent pas sur place. Un **dictionnaire** relie une clé à une valeur. Dans `{"24": "Centre-Val de Loire"}` la clé est le texte 24. Un **ensemble** conserve les valeurs distinctes et permet de vérifier qu’aucun code n’est partagé.
+L’indexation commence à zéro. Pour `valeurs = [20, 24, 28]`, `valeurs[1]` vaut 24, `valeurs[-1]` vaut 28 et `valeurs[0:2]` donne les deux premiers nombres. La borne de fin d’une tranche Python est exclue.
+!ex Que produit `len(set(["24", "24", "53"]))` ? | Examine d’abord l’appel le plus intérieur. | L’ensemble élimine la répétition de "24". Il contient deux codes, donc len donne 2.
+## Suivre une boucle pas à pas
+Les deux-points ouvrent un bloc. L’**indentation** dit quelles instructions en font partie. Dans une boucle `for`, le nom change de valeur à chaque passage. Une ligne qui revient à gauche est exécutée une fois la boucle terminée.
+!lab python
+`enumerate` produit un compteur et un élément. `zip` marche sur deux collections en parallèle et s’arrête à la plus courte. `map(lire, EMPREINTES)` applique la fonction à chaque clé au fil de la lecture. Le signe égal peut distribuer plusieurs valeurs dans plusieurs noms.
+!line A03 26 Voir cinq résultats affectés en une instruction
+## Lire les lignes compactes
+La compréhension `[c for c in X if c not in CAT]` veut dire « pour chaque nom de colonne c de X, garder c seulement s’il n’est pas dans CAT ». Elle crée une liste. Avec des accolades et une paire clé-valeur, on construit un dictionnaire.
+`*centre` déplie un couple en deux arguments de position. `**params` déplie un dictionnaire en arguments nommés. Dans `set_params(**{"modele__C": 10})`, les étoiles distribuent les options et le double soulignement vise le paramètre C du composant modele. Ces deux conventions n’ont pas le même rôle.
+!line A21 8 Déplier la ligne du clone et du fit
+## Une fonction ne se lance pas quand on la définit
+`def variables(d):` enregistre un bloc paramétré. Ce bloc s’exécute lors de l’appel `variables(base[...])`. Le paramètre local d désigne alors le tableau fourni. Le mot `return` renvoie un objet et termine l’appel. Une fonction peut renvoyer plusieurs résultats sous forme d’un tuple.
+`assert` vérifie une condition pendant l’exécution normale et interrompt le calcul si elle est fausse. `raise` signale explicitement une erreur. `with` referme proprement une ressource ouverte. Un commentaire commence par `#`. Une chaîne placée juste après `def` peut documenter une fonction.
+!ex Qu’est-ce qui est entraîné lorsque tu exécutes seulement la cellule qui contient `def familles():` ? | Cherche un appel à la fonction en dehors de son propre corps. | Rien. Le noyau connaît maintenant le nom familles. L’appel construit les modèles, et fit leur fait apprendre des paramètres.
+!oral Je lis de droite à gauche pour une affectation, puis de l’intérieur vers l’extérieur dans un appel imbriqué. Je vérifie le type et la forme à chaque étape.
+
+@@ 03 35 Tableaux, masques et index
+> Savoir prédire la forme d’un résultat et distinguer un code de commune de sa position dans le tableau.
+% 02 23–30, 52–58
+## Un tableau, une colonne, une valeur
+Un **DataFrame** pandas a deux axes, les lignes et les colonnes. Une **Series** a un seul axe et conserve des étiquettes. Un **tableau NumPy** manipule ses éléments par positions. Un **scalaire** est une seule valeur, par exemple 799.
+!table Expression | Résultat dans le projet
+!row `X.shape` | Tuple (27 912, 12) avant encodage
+!row `X["population"]` | Une Series de 27 912 nombres
+!row `X[["population"]]` | Un DataFrame de 27 912 lignes et une colonne
+!row `X.to_numpy()` | Une matrice sans les codes d’index ni les noms de colonnes
+!row `y.shape` | Un tableau à un axe, de forme (27 912,)
+À l’intérieur des crochets doubles se trouve une **liste de noms**. Les crochets extérieurs sélectionnent ces colonnes. On peut ainsi retirer ou conserver des variables sans toucher à la population de lignes.
+## Étiquette ou position ?
+`loc` reçoit une étiquette d’index ou un masque booléen. `iloc` reçoit une position entière ou une liste de positions. `at` lit une seule case à partir de ses deux étiquettes. Les trois instructions suivantes sont à essayer sur le petit tableau du laboratoire.
+!lab index
+Le piège dans le vrai code est le passage de pandas à NumPy. Deux Series se combinent en général par **index**. Après `to_numpy()` on perd ces étiquettes. Les deux tableaux doivent alors être dans le même ordre.
+!line A23 17 Comprendre le réalignement avant la mesure
+## Lire un masque de sélection
+Une comparaison comme `base.population > 0` retourne une série de booléens. `base.loc[masque]` garde les lignes vraies. `~masque` inverse la réponse. Avec `&` on impose les deux conditions et avec `|` on en exige au moins une. Entoure chaque comparaison de parenthèses avant de les combiner.
+`and` et `or` relient des tests globaux. Une Series contient de nombreuses réponses, il faut lui demander `.all()` pour exiger que tout soit vrai, ou `.any()` pour savoir si au moins un cas est vrai.
+!line A04 21 Pourquoi deux appels à all ?
+## Comprendre l’axe d’un calcul
+Sur une matrice de deux lignes `[2, 4, 6]` et `[5, 6, 7]`, `mean(axis=0)` donne trois moyennes de colonnes, soit [3,5 ; 5 ; 6,5]. Le calcul consomme la direction des lignes. `mean(axis=1)` donne une moyenne pour chaque ligne, 4 puis 6.
+Dans la grille de boosting, chaque **ligne** est un réglage et chaque **colonne** un pli. Pour obtenir un score par réglage, on résume donc les trois colonnes avec `axis=1`. La transposition `.T` échange les axes sans calculer de moyenne.
+!line A21 10 Retrouver la réduction des colonnes
+!ex Dans `m.predict_proba(x)[:, 1]`, quel est le rôle de chaque indice ? | Imagine le tableau à deux colonnes « absence » et « présence ». | Le deux-points conserve toutes les lignes. La position 1 prend la seconde colonne, celle de la classe positive dans cet ordre [0, 1].
+!oral Les codes Insee me servent à aligner les tables. Les indices entiers des plis me servent à sélectionner des positions. Je vérifie l’ordre avant de comparer aux réponses.
+
+@@ 04 30 Reconstruire la cible sans biais de jointure
+> Suivre une commune depuis les fichiers publiés jusqu’à sa valeur de présence.
+% P 4, 7–8 | 02 23–25, 51–55
+## Pourquoi cinq fichiers ?
+Le référentiel définit **qui doit apparaître**. Le classeur Commerce indique **combien de B207 sont recensés** pour les communes qui y figurent. Le comparateur donne les mesures descriptives. Les deux autres fichiers contrôlent ou illustrent les données.
+!table Extrait | Lignes | À quoi sert-il ?
+!row communes | 34 875 | Liste de départ et zonage
+!row commerces | 20 895 | Comptages B207 par code présent dans l’onglet
+!row departements | 101 | Sommes de contrôle indépendantes du calcul communal
+!row indicateurs | 34 858 | Onze mesures, principalement de 2023
+!row mairies | 34 875 | Position sur la carte, jamais donnée au modèle
+Les données viennent de l’Insee et de l’API Géo. Le jeu utilisé par les notebooks est figé dans GitHub. Un fichier **CSV** est un tableau enregistré en texte. Un fichier **gzip** est une version compressée. Comparer les empreintes des fichiers vérifie qu’on travaille sur les mêmes octets. Cela ne garantit pas que la source soit exempte d’erreurs.
+!line A03 19 Vérifier une copie avant la lecture
+## Une ligne absente n’est pas une réponse
+Imagine une commune sans aucun commerce dans l’onglet. Une jointure **interne** ne garde que les clés visibles des deux côtés. Elle éliminerait cette commune. On risquerait alors d’apprendre sur des territoires déjà mieux équipés. Une jointure **gauche** conserve chaque code de la liste de départ, même sans correspondance.
+!lab jointure
+Le fichier de départ contient 13 980 communes de plus que l’onglet Commerce. La convention de zéro n’est justifiée qu’après avoir contrôlé l’exhaustivité du champ. Les 101 sommes par département correspondent. On retrouve 50 122 établissements en France entière, dont 48 344 en métropole.
+La table de présence en évolution donne aussi les mêmes **12 689 communes positives** en France entière quand on regroupe les arrondissements de Paris, Lyon et Marseille. Ces deux publications viennent de la même BPE. Elles permettent surtout de contrôler la construction du fichier.
+!line X 129 Voir le regroupement des arrondissements
+## Transformer un comptage en étiquette
+!eq y_i=\mathbf{1}\{\text{nombre de B207 dans la commune } i>0\} | La fonction indicatrice vaut 1 si la condition est vraie et 0 sinon. La cible mesure la présence, pas le nombre de commerces.
+La chaîne `pop → fillna → gt → astype` retire le comptage de la table, remplit les absences de comptage justifiées, teste la positivité et transforme les booléens en petits entiers.
+!line A04 9 Décomposer les quatre opérations
+## Choisir le champ d’étude
+On garde ensuite les départements dont le code possède deux caractères, Corse comprise, soit 34 746 communes. Six communes sans habitant sont exclues avant les rapports par habitant. Il en reste **34 740**. Ce sont ces lignes qui seront réparties entre développement et test.
+`validate="1:1"` contrôle l’unicité des clés de chaque côté. Une correspondance manquante reste possible avec une jointure gauche. C’est pourquoi les tests de couverture et d’absence restent utiles en plus.
+!ex Deux lignes de commerce pour la même commune seraient-elles une bonne raison de mettre `validate="m:m"` ? | Demande-toi combien de lignes on veut après la jointure. | Non. Il faut d’abord comprendre le doublon et ramener les observations à la bonne unité, par exemple en agrégeant des établissements distincts si la source est détaillée. Sinon cette commune pèserait plusieurs fois.
+!oral Je pars d’un référentiel complet et contrôle les sommes avant de coder les absences. Un revenu non diffusé reste, lui, manquant.
+
+@@ 05 25 Mettre le test à l’abri
+> Distinguer les données qui servent à apprendre, celles qui servent à choisir et celles qui servent au bilan final.
+% 02 35–44, 70–73 | 03 3, 8, 11 | P 9–10
+## Pourquoi se priver de réponses disponibles ?
+Imagine que tu compares vingt réglages à partir des questions exactes du futur examen. Même sans les apprendre mot pour mot, tu retiendras la préparation la plus adaptée à ces questions. Son score ne mesurera plus honnêtement sa capacité à traiter d’autres questions. En apprentissage, garder un jeu de test intact évite ce problème.
+La **généralisation** est la capacité à réussir sur des exemples nouveaux dans les conditions qui nous intéressent. Ici, on connaît les descriptions des communes partout. On veut prédire l’inventaire d’un territoire dont les labels ont été masqués pour l’entraînement.
+## Les trois rôles
+!table Rôle | Ce qu’on peut faire | Ce qu’on évite
+!row Entraînement | Ajuster les paramètres et le prétraitement | Évaluer la généralisation sur les mêmes lignes
+!row Validation | Comparer les variantes et les réglages | Faire apprendre au modèle les réponses qu’il doit prédire dans ce pli
+!row Test | Dresser le bilan après le choix | Reprendre la recherche en fonction du résultat du test
+Le **développement** rassemble les lignes disponibles pour apprendre et valider à tour de rôle. Les mots « apprentissage » et « développement » ne désignent donc pas toujours le même sous-ensemble.
+!lab carte
+## Un choix propre à ce projet
+Le cours décrit notamment un jeu où les auteurs des chiffres manuscrits diffèrent entre apprentissage et test. Ici, on transpose l’idée de groupes disjoints à des territoires. Les 6 828 communes de l’Ouest représentent environ 19,7 % des observations, sur vingt départements. Les 27 912 autres appartiennent à 76 départements.
+Dans la validation interne au développement, on utilise ensuite des plis stratifiés **par classe**. Deux communes voisines peuvent se retrouver dans des plis différents. La performance de validation et celle sur le bloc géographique ne répondent donc pas exactement à la même question.
+!line A05 3 Sélectionner les régions et inverser un masque
+## Les réponses ne sont pas réparties pareil
+Les communes équipées représentent 34,49 % du développement et 43,12 % du test. Le taux de base change. Cela peut modifier la précision, le rappel observé et le F1, même avec la même règle de décision. La différence de F1 entre développement et test ne s’explique donc pas automatiquement par le surapprentissage.
+!ex Le notebook contrôle les totaux nationaux avant la séparation. Est-ce une fuite ? | Distingue la construction de la vérité de l’apprentissage d’un réglage. | Vérifier les fichiers et définir la cible selon une règle de source est légitime. Les sommes nationales ne sont pas fournies aux modèles. Utiliser les scores de l’Ouest pour choisir la médiane, le seuil ou les variables serait problématique.
+!oral J’ai défini un bloc de test géographique et j’ai fait toutes les comparaisons dans le développement. Le test représente cet Ouest, pas automatiquement tous les futurs territoires.
+@@ 06 45 Transformer les données sans fuite
+> Refaire les douze colonnes de X, puis expliquer l’imputation, la standardisation et l’encodage d’une nouvelle commune.
+% 02 49–65 | P 7–10
+## Partir d’un dénominateur
+Un rapport est une division qui change la question. Un nombre de postes décrit une quantité absolue. Un nombre de postes pour cent habitants dit combien de postes on observe relativement à la population résidente. Les salariés peuvent venir d’ailleurs.
+!eq \mathrm{densit\acute e}=\frac{\mathrm{habitants}}{\mathrm{surface\ en\ km^2}}=\frac{799}{17{,}08}\simeq 46{,}78 | Le résultat est en habitants par kilomètre carré. Les surfaces sont strictement positives dans le périmètre retenu.
+!eq \mathrm{emplois}_{100}=100\times\frac{151{,}16639}{799}\simeq18{,}92 | Pour La Vernelle, le recensement estime environ 151 emplois salariés. Certains effectifs publiés sont fractionnaires.
+## Savoir reconstruire les douze entrées
+!table Nom dans X | Calcul ou provenance | Unité ou type
+!row `population` | Population résidente | Habitants
+!row `surface` | Superficie de la commune | km²
+!row `densite` | Population divisée par la surface | Habitants/km²
+!row `part_15_64` | Habitants de 15 à 64 ans / population | Proportion
+!row `pers_par_menage` | Population des ménages / résidences principales | Personnes par ménage
+!row `part_secondaires` | Résidences secondaires et occasionnelles / logements | Proportion
+!row `part_vacants` | Logements vacants / logements | Proportion
+!row `part_proprietaires` | Propriétaires occupants / résidences principales | Proportion
+!row `emplois_100` | 100 × emplois salariés / population | Emplois pour 100 habitants
+!row `niveau_vie` | Niveau de vie médian / 1 000 | Milliers d’euros par an
+!row `role` | Position dans une aire d’attraction | Cinq modalités
+!row `aire` | Taille de l’aire, population de référence 2017 | Six modalités
+!lab attributs
+!line A09 11 Lire le calcul en Python
+Ces calculs se font commune par commune. Il n’est pas nécessaire de connaître les autres lignes pour diviser une population par une superficie. Pour calculer une médiane en revanche, il faut d’abord décider **quelles lignes ont le droit de participer**.
+## Imputer, centrer, réduire
+!film preparer
+Imputer signifie remplacer une absence selon une règle explicite. Pour la série pédagogique [20, 24, 28, valeur manquante], les trois observations connues donnent une médiane de 24. Après imputation, le tableau contient [20, 24, 28, 24].
+!eq \mu=\frac{20+24+28+24}{4}=24 | La lettre grecque mu désigne ici la moyenne de la colonne d’entraînement une fois complétée.
+!eq \sigma^2=\frac{(-4)^2+0^2+4^2+0^2}{4}=8 | On soustrait la moyenne, on élève les écarts au carré, puis on en prend la moyenne. StandardScaler utilise le diviseur n.
+!eq z=\frac{x-\mu}{\sigma}=\frac{28-24}{\sqrt{8}}\simeq 1{,}41 | L’écart-type sigma est la racine de la variance. Ce nombre dit que 28 se trouve à environ 1,41 écart-type au-dessus de la moyenne.
+Une nouvelle ligne à 32 donnerait environ 2,83 avec la même moyenne et le même écart-type. Une valeur manquante en validation reçoit la médiane apprise sur l’entraînement. Réapprendre ces nombres sur la validation serait une fuite. Standardiser n’efface ni les extrêmes ni les asymétries. Une colonne constante se retrouve à zéro après centrage avec StandardScaler.
+!lab echelle
+## Pourquoi deux catégories donnent onze colonnes
+Encoder « Centre », « Couronne » et « Hors attraction » comme 1, 2 et 3 donnerait l’impression qu’une distance arithmétique les sépare. Avec le **one-hot encoding**, chaque modalité reçoit une colonne binaire. Pour une commune de la couronne, la colonne « Couronne » vaut 1, les quatre autres colonnes de rôle valent 0.
+L’encodage indépendant des cinq rôles et des six tranches d’aire donne onze indicatrices quand elles sont toutes représentées. Les dix colonnes numériques s’ajoutent aux onze indicatrices. Une modalité inconnue à la transformation donne ici des zéros dans le bloc concerné grâce à `handle_unknown="ignore"`.
+!line A17 11 Voir l’encodeur et la gestion des inconnues
+## Le contrat de scikit-learn
+`fit` apprend ce qu’il faut conserver. `transform` applique la transformation apprise. `fit_transform` enchaîne les deux sur les lignes autorisées. Le `ColumnTransformer` travaille en parallèle sur des groupes de colonnes distincts. Le `Pipeline` ordonne ensuite les étapes, préparation puis modèle. Le pipeline complet utilise `fit(X_train, y_train)`, puis `predict_proba(X_val)`.
+Une forêt dépend surtout de l’ordre des valeurs lors de ses découpages. Elle n’a généralement pas besoin d’une standardisation. On conserve ici la même préparation pour rapprocher les conditions de comparaison.
+!ex À Ambléon le revenu est manquant. Recevra-t-il nécessairement 25 800 € dans chacun des cinq plis ? | Regarde quelles données ont déterminé cette médiane. | Non. 25 800 € est la médiane du développement complet avant équilibre. Dans un pli, on recalcule la médiane sur les seuls exemples d’entraînement, après les répétitions éventuelles.
+!oral Les calculs ligne par ligne peuvent être préparés à l’avance. Les transformations qui apprennent des statistiques restent dans le pipeline et sont réajustées dans chaque pli.
+
+@@ 07 40 Lire les distributions et les corrélations
+> Trouver une valeur typique, repérer un extrême et expliquer pourquoi une faible corrélation ne suffit pas pour supprimer une variable.
+% 02 23–34, 42–50 | P 8
+## Moyenne, médiane, quantile
+Pour [2, 4, 6, 8, 80], la moyenne est 20 alors que la médiane est 6. La première tient compte de la grandeur de chaque valeur, la seconde coupe la liste ordonnée en deux. Pour un nombre pair de valeurs, pandas prend la moyenne des deux éléments centraux pour la médiane.
+Un **quantile** indique un seuil dans une série ordonnée. Le 99e percentile se situe vers les plus grandes valeurs. L’interpolation et les égalités peuvent modifier le nombre de points strictement au-dessus. Le notebook tronque l’axe de trois histogrammes pour rendre la partie centrale lisible. Aucune commune n’est retirée de X par ce zoom.
+!fig A10
+Distingue bien un **histogramme**, dont les intervalles regroupent des observations numériques, et un diagramme en barres où chaque hauteur représente une mesure par catégorie. La largeur et les unités de l’axe horizontal précisent l’interprétation à adopter.
+## Une moyenne qui devient un taux
+!eq \bar y=\frac{1}{n}\sum_{i=1}^{n} y_i=\frac{9\,628}{27\,912}\simeq 0{,}3449 | Quand les étiquettes sont 0 ou 1, additionner les réponses revient à compter les présences. Le sigma majuscule signifie « additionner ».
+!lab population
+Un taux de 48,6 % dans la tranche de 801 à 1 000 habitants n’implique pas que chaque commune de cette tranche ait exactement cette probabilité. On rapporte ici un nombre équipé au nombre observé dans le groupe.
+## Repérer les valeurs atypiques
+Dans le développement, la population médiane est de 406 habitants, la moyenne d’environ 1 894 et Paris dépasse deux millions. La moyenne est sensible à cette longue queue à droite. Une valeur extrême mérite une enquête avant toute suppression.
+Roissy-en-France atteint environ 2 508 emplois salariés pour 100 habitants. L’emploi est mesuré sur le lieu de travail. Cette valeur est donc possible. À l’inverse, une part de logements vacants de 1,3 signifierait 130 % et contredirait la définition du rapport.
+!line A13 4 Retrouver les lignes des maxima
+Sur les 3 718 revenus absents, 3 178 concernent des communes de cent habitants au plus. Les supprimer modifierait particulièrement le bas de la distribution. Le remplacement par la médiane conserve ces communes mais rapproche artificiellement leurs revenus de la valeur centrale. Le carnet B mesure l’effet de retirer cette colonne.
+## Comment se calcule une corrélation ?
+Imagine deux mesures x et y. On regarde d’abord si les écarts à leurs moyennes ont le même signe. Deux valeurs au-dessus de leur moyenne donnent un produit positif. Si une est au-dessus et l’autre en dessous, le produit est négatif.
+!eq r=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum_i(x_i-\bar x)^2}\;\sqrt{\sum_i(y_i-\bar y)^2}} | La normalisation élimine les unités. Le résultat varie de −1 à +1 pour deux colonnes non constantes. À dispersion nulle, la corrélation est indéfinie.
+Pour x = [1, 2, 3] et y = [2, 4, 6], les écarts sont [−1, 0, 1] et [−2, 0, 2]. Le numérateur vaut 4. Le dénominateur vaut √2 × √8, donc 4. La corrélation est +1. En remplaçant y par [1, 0, 1], les contributions de gauche et de droite s’annulent. On obtient zéro malgré une relation en U.
+!lab correlation
+Les paires contenant une valeur absente sont écartées pour le coefficient concerné. Dans ce projet, la corrélation de Pearson avec la présence est de 0,13 pour la population alors que la courbe des taux monte très fortement puis plafonne. Une droite sur la population brute décrit mal ce phénomène. Le coefficient de −0,46 de la part de propriétaires ne démontre aucun effet causal du statut de propriétaire.
+!line A12 8 Suivre le calcul de la matrice
+!ex Dans les communes de 701 à 900 habitants, 54,4 % contre 31,7 % sont équipées selon le niveau d’emploi. Que peut-on affirmer ? | Calcule une différence en points et cherche ce que les groupes ont en commun. | L’écart observé est d’environ 22,7 points dans cette tranche. On ne peut pas affirmer que créer des emplois ouvrirait une boulangerie. Les groupes diffèrent aussi par d’autres caractéristiques et l’emploi peut déjà inclure celui d’une boulangerie.
+!oral Je garde les extrêmes plausibles, j’indique mes zooms et je vérifie l’utilité des variables en validation au lieu de décider sur un coefficient isolé.
+
+@@ 08 45 Regrouper avec K-means, voir avec l’ACP
+> Expliquer la différence entre former des groupes de profils et projeter les communes sur deux axes.
+% 01 26–27 | 05 12 | P 8
+!film profils
+## À quoi sert une distance ?
+Chaque commune est représentée par six nombres standardisés. Imagine d’abord seulement deux nombres. Deux points en (1, 1) et (4, 5) diffèrent de 3 sur un axe et de 4 sur l’autre. Leur distance vaut 5. C’est le théorème de Pythagore.
+!eq d(x,c)=\sqrt{\sum_{j=1}^{p}(x_j-c_j)^2} | x représente une commune et c un centre. On soustrait les valeurs d’une même colonne, on élève au carré et on additionne sur les p dimensions.
+Sans standardisation, un écart de plusieurs milliers d’euros prendrait une place disproportionnée par rapport à une part de logement comprise entre 0 et 1.
+## Une itération de K-means
+On choisit k centres de départ. Chaque point rejoint le centre le plus proche. On remplace chaque centre par la moyenne des points qui l’ont rejoint. Puis on répète ces deux opérations jusqu’à la stabilisation ou la limite d’itérations.
+!eq c_g=\frac{1}{n_g}\sum_{i\in g} x_i | Pour recalculer le centre du groupe g, on moyenne séparément chaque colonne des membres de ce groupe. Les points (1, 2) et (3, 6) ont pour centre (2, 4).
+L’objectif est de réduire l’**inertie**, la somme des distances au carré des points au centre qui leur est attribué. Plusieurs initialisations peuvent aboutir à des groupes différents. `n_init=10` demande dix départs et conserve le meilleur du point de vue de cette inertie. Le nombre de groupes reste trois. Le choix de trois vise ici une lecture simple. Il n’est pas démontré optimal.
+!lab kmeans
+!line A14 5 Relire les paramètres réels
+## Pourquoi une projection ?
+Les six coordonnées utilisées pour les groupes ne tiennent pas sur une feuille. L’**analyse en composantes principales**, ou ACP, cherche d’abord la direction où les projections des observations varient le plus. Le deuxième axe est perpendiculaire au premier et récupère autant de variation restante que possible.
+Un axe est une combinaison des mesures de départ. Une coordonnée sur cet axe est un score de projection. Les signes peuvent être inversés sans changer les distances dans le plan. La part de variance indique la fraction de dispersion visible, pas la proportion de communes gardées.
+!eq 36{,}7\,\%+19{,}8\,\%=56{,}5\,\% | Les deux premiers axes restituent un peu plus de la moitié de la variance des six variables du profil. Les 27 912 communes ont toutes été projetées.
+!lab acp
+Les groupes sont formés **avant** de consulter la présence. La lettre A désigne le groupe de plus faible part moyenne de résidences secondaires. Les trois taux équipés sont 33,2 %, 41,1 % et 23,5 %. Le profil B est le plus souvent équipé. Cela ne permet pas de déduire la classe d’une commune avec certitude.
+!fig A15
+## Deux ACP dans deux expériences différentes
+Dans A, les six mesures standardisées, les centres K-means et le plan servent à explorer. Ils ne deviennent pas des entrées supervisées. Dans B, on essaie de remplacer les dix attributs numériques par deux composantes réapprises dans chaque pli. On garde séparément les catégories. Le F1 descend alors de 0,778 à 0,636.
+!line B09 18 Inspecter cette seconde ACP
+!ex Deux points se touchent presque dans le graphique. Peut-on dire qu’ils sont identiques sur les six mesures ? | Pense à deux objets alignés dans ta ligne de vue, mais pas à la même distance. | Non. Les quatre directions absentes du dessin peuvent encore distinguer ces deux observations. L’ACP n’essaie pas non plus de séparer les classes.
+!oral K-means construit les groupes en six dimensions. L’ACP me sert à les regarder. La présence est rapprochée des groupes seulement après le calcul.
+
+@@ 09 55 Quatre cases pour comprendre le F1
+> Savoir retrouver une précision, un rappel, une exactitude et un F1 à la main. Comprendre ce que change le seuil.
+% 03 10–28, 35–38
+!film scores
+## Du score à la décision
+Pour chaque commune, `predict_proba` renvoie les scores des classes 0 et 1. Le projet retient le deuxième. À partir de 0,50 inclus, il annonce une présence. En dessous il annonce une absence. Un score de 0,533 franchit le seuil de seulement 0,033.
+Le seuil ne réentraîne rien. Changer ce nombre revient à modifier une règle de décision sur des scores déjà calculés. Dans le projet, le seuil commun est fixé avant le bilan final. Avec le rééquilibrage, un score de 0,80 ne garantit pas huit présences pour dix communes comparables dans la population réelle.
+!line A16 2 Retrouver la comparaison au seuil
+## Commence par lire les cases en français
+!lab matrice
+Reviens à la question avant de choisir un dénominateur. Pour « parmi mes annonces, combien sont justes ? », entoure la colonne des présences prédites. Pour « parmi les présences, combien ai-je trouvées ? », entoure la ligne des présences observées.
+!eq P=\frac{VP}{VP+FP}=\frac{2\,604}{3\,292}\simeq 79{,}1\,\% | La précision mesure la qualité des annonces positives. Les 688 fausses alertes comptent dans son dénominateur.
+!eq R=\frac{VP}{VP+FN}=\frac{2\,604}{2\,944}\simeq 88{,}5\,\% | Le rappel mesure la part des présences retrouvées. Il dépend des 340 présences manquées.
+!eq \mathrm{exactitude}=\frac{VP+VN}{N}=\frac{2\,604+3\,196}{6\,828}\simeq84{,}9\,\% | Cette fois les deux classes comptent. Ici, 5 800 décisions sur 6 828 sont exactes.
+## D’où vient la formule du F1 ?
+Le F1 est la **moyenne harmonique** de la précision et du rappel. Si les deux valent 0,8, leur moyenne harmonique vaut 0,8. Si l’un des deux est très faible, l’autre ne compense pas facilement. Par exemple, avec une précision de 1 et un rappel de 0,25, le F1 vaut seulement 0,4.
+!eq F_1=\frac{2PR}{P+R} | On multiplie les deux indicateurs, on double le résultat et on divise par leur somme.
+!eq F_1=\frac{2VP}{(VP+FP)+(VP+FN)} | Remplace P et R par leurs fractions, multiplie numérateur et dénominateur par (VP + FP)(VP + FN), puis simplifie par VP quand il est positif.
+!eq F_1=\frac{5\,208}{5\,208+688+340}\simeq0{,}8352 | Les vrais négatifs n’entrent pas directement dans ce F1 de classe positive. S’il n’y a aucun positif retrouvé, le code utilise zéro pour le F1 indéfini ou nul.
+La référence majoritaire peut avoir 65,5 % de bonnes réponses sur le développement tout en ratant chaque présence. Son F1 vaut alors zéro. C’est pourquoi l’exactitude seule est insuffisante pour ce projet.
+## Déplace le seuil, observe les erreurs
+!lab seuil
+En abaissant le seuil, on accepte davantage de présences. Le rappel ne peut pas baisser. Les fausses alertes ne peuvent pas diminuer. La précision peut varier dans les deux sens, selon la vérité des nouvelles lignes acceptées.
+!line A28 2 Vérifier les trois seuils de l’étude
+## Courbes ROC et précision-rappel
+Sur la courbe **précision-rappel**, chaque seuil fournit une paire rappel, précision. Un point haut et à droite combine les deux qualités. La fréquence positive donne un niveau de comparaison pour un classement au hasard.
+La courbe **ROC** utilise aussi le rappel, mais en ordonnée. Son abscisse est le taux de fausses alertes parmi les communes réellement non équipées. Il vaut FP / (FP + VN). La spécificité est son complément, VN / (VN + FP).
+!eq \mathrm{TFP}=\frac{688}{688+3\,196}\simeq17{,}7\,\% | Les 688 fausses alertes sont divisées par 3 884 absences réelles. Un taux de faux positifs n’est pas le complément de la précision.
+L’**AUC ROC** mesure le classement des scores sur l’ensemble des seuils. Une aire de 0,5 correspond à un classement aléatoire en moyenne, une aire de 1 à un classement parfait. Sur le test, le boosting équilibré obtient environ 0,932. Cela ne signifie pas que 93,2 % des décisions au seuil 0,50 sont correctes.
+!fig A28
+!ex Avec 8 vrais positifs, 2 faux positifs, 4 faux négatifs et 16 vrais négatifs, quel est le F1 ? | Calcule d’abord 2 × VP et additionne les deux erreurs. | 16 / (16 + 2 + 4) = 16 / 22, soit 0,727. La précision vaut 8 / 10 et le rappel 8 / 12. Le nombre de vrais négatifs ne modifie pas ce F1.
+!oral Pour expliquer une métrique je commence par son dénominateur. La précision part de mes annonces, le rappel part des présences réelles et le F1 combine les deux.
+
+@@ 10 45 Comment la logistique apprend
+> Retrouver le score de la référence démographique et distinguer un coefficient, une fonction de coût et un hyperparamètre.
+% 04 15–19, 21–28, 32, 38–43, 46–49
+## L’idée d’une somme pondérée
+Prends une entrée numérique x. La logistique calcule d’abord `z = b + w × x`. Le coefficient w règle l’effet d’une unité de x et la constante b fixe la valeur de z quand x vaut zéro. Avec plusieurs colonnes, on additionne un produit par colonne.
+!eq z_i=b+w_1x_{i1}+\cdots+w_px_{ip} | i numérote les communes. j, dans la notation xᵢⱼ, désigne une colonne. La somme peut être négative ou beaucoup plus grande que 1.
+On cherche pourtant un score compris entre zéro et un. La courbe en S appelée **sigmoïde** transforme la somme.
+!eq \hat p_i=\sigma(z_i)=\frac{1}{1+e^{-z_i}} | Si z vaut zéro, l’exponentielle vaut un, donc le score vaut 0,5. Si z augmente, la fraction augmente vers 1.
+## Refaire une prédiction exacte
+Le modèle « Population » standardise le nombre d’habitants, puis applique la régression logistique. Dans le réajustement sur les 27 912 communes, la moyenne vaut environ 1 894,40, l’écart-type 16 184,83, le coefficient 46,0215 et la constante 2,5764. Ces nombres sont extraits du modèle entraîné. L’écart-type élevé vient notamment des très grandes villes.
+!lab logit
+Pour La Vernelle, la valeur standardisée est proche de −0,06768, la somme pondérée de −0,538 et le score de 0,369. Au seuil 0,5, la référence annonce donc une absence. Le boosting équilibré annonce une présence sur la même commune. Un modèle plus performant en moyenne peut se tromper là où un modèle simple a raison.
+!line A18 6 Repérer le modèle à une entrée
+## Pourquoi les coefficients changent-ils ?
+L’apprentissage minimise une fonction de coût. Pour une vraie présence, un petit score doit coûter cher. Pour une vraie absence, c’est un score proche de 1 qui doit coûter cher. La perte logarithmique rassemble les deux cas.
+!eq \ell(y,p)=-y\ln(p)-(1-y)\ln(1-p) | Pour y = 1, seul −ln(p) reste. À p = 0,9 la perte vaut environ 0,105. À p = 0,1 elle vaut environ 2,303.
+Le modèle ajuste ses coefficients pour réduire la perte sur les exemples, avec une pénalité. Le **F1** intervient ensuite pour comparer les réglages. Il ne faut pas confondre la quantité utilisée pour apprendre les poids et celle choisie pour comparer les modèles.
+La descente de gradient explique le principe du réglage. La dérivée indique comment le coût varie localement quand on déplace un coefficient. Le gradient regroupe ces dérivées. Descendre revient à se déplacer dans la direction opposée.
+!eq w_{\mathrm{nouveau}}=w_{\mathrm{ancien}}-\eta\,\frac{\partial J}{\partial w} | η est un pas positif. Si la dérivée vaut 2 et le pas 0,1, on retire 0,2. C’est une illustration du principe. Le carnet confie l’optimisation à LogisticRegression.
+Avec les données toutes ensemble on parle d’apprentissage par lot complet. Avec une observation à chaque pas on parle de gradient stochastique. Avec un petit groupe d’observations, on parle de mini-lot. Le notebook ne programme aucune de ces boucles à la main.
+## Limiter les coefficients
+La **régularisation L2** pénalise les grands coefficients au carré. Elle limite la tentation de coller aux particularités de quelques observations. L’échelle des entrées compte car elle change la taille nécessaire des coefficients.
+!eq J=\text{perte moyenne}+\lambda\sum_j w_j^2 | Écriture de principe. Dans scikit-learn, le paramètre C agit à l’inverse de la force de régularisation. Plus C augmente, moins la pénalité est forte.
+Le **paramètre** w est appris pendant fit. L’**hyperparamètre** C est fourni au modèle et sélectionné par validation. `max_iter=3000` est une limite d’itérations du solveur. Cela ne signifie ni trois mille arbres ni trois mille plis.
+!line A17 20 Lire les arguments de LogisticRegression
+## Passer au degré deux
+Avec deux attributs x et u, les termes [x, u, x², xu, u²] peuvent décrire un effet qui dépend d’une autre variable. Pour dix nombres on obtient dix termes initiaux, dix carrés et 45 produits distincts. Les onze indicatrices sont ajoutées à part. Sur le développement complet, cela donne **76 entrées après transformation**, contre 21 sans les produits.
+!eq \frac{10\times 9}{2}=45 | Pour chaque variable on peut choisir neuf autres variables. On divise par deux car le produit xu est le même que ux.
+!ex Plus de variables signifie-t-il forcément un meilleur F1 ? | Compare les lignes Logistique et Degré 2 du tableau de validation. | Non. Le F1 externe moyen passe ici de 0,7777 à 0,7751. Une représentation plus riche peut aider, mais elle demande un réglage et peut être plus sensible aux extrêmes.
+!oral La logistique transforme une somme pondérée par une sigmoïde. La pénalité L2 agit sur les poids. Le F1 détermine quel réglage je retiens en validation.
+@@ 11 45 Suivre une commune dans les deux boucles
+> Expliquer ce qui se passe dans un pli externe, un pli interne et le réentraînement final. Savoir où se trouve chaque ligne.
+% P 10 | 02 70–79 | 03 11, 21
+!film plis
+## La validation simple
+Réserve un groupe pour mesurer. Entraîne sur le reste et calcule le F1 sur le groupe réservé. Recommence en changeant le groupe. Dans une validation à cinq plis, chaque ligne sert une fois pour la mesure et peut servir quatre fois pour l’apprentissage.
+**Stratifier** veut dire répartir les lignes de façon à préserver approximativement les proportions des classes dans les plis. Si les effectifs ne sont pas divisibles par cinq, on répartit aussi le petit reste. Les deux premières validations ont 5 583 communes et les trois suivantes 5 582.
+## Pourquoi une deuxième boucle ?
+Imagine deux réglages aux performances proches. En évaluant beaucoup de réglages sur les mêmes données, tu risques de choisir celui qui réussit particulièrement bien ces exemples par hasard. Si tu annonces ensuite son score sur ces mêmes données, tu confonds sélection et évaluation.
+Les trois plis **internes** servent à sélectionner les hyperparamètres. Le pli **externe** reste inaccessible pendant ce choix. Il sert ensuite à mesurer le modèle issu de cette procédure complète. Les cinq scores externes permettent de comparer les familles. Le test géographique garde un dernier rôle de contrôle, car même cette comparaison externe guide un choix.
+!lab plis
+## Un tour en chiffres
+Le premier apprentissage externe contient 22 329 lignes. Sa première partition interne en confie 14 886 à l’apprentissage et 7 443 à la validation. Le code de la ligne examinée peut être différent de son numéro de position dans ce sous-tableau.
+!eq 14\,886+7\,443+5\,583+6\,828=34\,740 | À un instant donné, les rôles sont disjoints. Les doublons ajoutés dans un entraînement ne représentent pas de nouvelles communes.
+Le pli interne change trois fois de rôle. On calcule un F1 moyen par configuration. Puis on réentraîne la configuration retenue sur **les 22 329 lignes** de l’apprentissage externe, éventuellement rééquilibrées. Ce modèle peut enfin prédire les 5 583 lignes externes.
+!line A22 3 Lire l’appel qui recrée trois plis locaux
+## Pourquoi écrire a[ia] ?
+Pour comprendre uniquement la traduction des indices, suppose que la table ait cinq positions de 0 à 4. Un apprentissage externe contient `a = [0, 2, 4]`. À l’intérieur de la sous-table, la numérotation repart de zéro. Il utilise donc les positions locales 0, 1, 2.
+Si un apprentissage interne contient `ia = [0, 2]`, les positions réelles sont `a[ia] = [0, 4]` lorsque a est un tableau NumPy. Prendre directement les lignes 0 et 2 de la table complète viserait les mauvaises communes. C’est pourquoi B11 fait la traduction. A21 reçoit déjà la sous-table, donc il peut utiliser directement ses indices locaux.
+!line B11 9 Traduire un indice local dans la table entière
+## Hors pli signifie « sans la ligne »
+Lorsque chaque validation externe est terminée, on colle les cinq blocs de scores. On obtient une prédiction par commune de développement et par famille. Pour que le vecteur y reste exact, on replace les lignes dans l’ordre des codes de X.
+!eq \overline{F_1}=\frac{F_{1,1}+F_{1,2}+F_{1,3}+F_{1,4}+F_{1,5}}{5} | Le classement utilise la moyenne des cinq F1. Refaire une seule matrice sur toutes les prédictions externes donne un F1 regroupé, qui peut différer car la formule est un rapport.
+!line A23 21 Voir le classement par moyenne externe
+!ex Une commune du premier pli de validation externe peut-elle être répétée par le suréchantillonnage interne de ce même tour ? | Quels indices sont transmis à ajuster ? | Non. Elle ne figure pas dans l’apprentissage externe transmis à la recherche. Elle pourra participer à l’apprentissage d’un autre tour, jamais à celui qui fournit sa prédiction hors pli.
+!oral Pour choisir les réglages, je regarde les trois plis internes. Pour comparer les familles, je résume cinq validations externes. Pour le bilan final, je découvre les réponses de l’Ouest.
+
+@@ 12 55 Arbres, forêt, boosting et stacking
+> Suivre le trajet d’une vraie commune dans un arbre et distinguer trois manières de combiner les modèles.
+% 05 6–9, 12–32 | P 10
+!film modeles
+## Comment un arbre pose une question
+Un **nœud** reçoit des observations et peut poser une question binaire. Selon que la valeur d’une variable est inférieure ou égale à un seuil, ou au-dessus, on va dans une branche ou l’autre. Une **feuille** est un nœud où les questions s’arrêtent. En classification, les proportions des classes qui y sont apprises servent au score.
+L’indice de **Gini** quantifie le mélange des classes dans un nœud. Un nœud qui contient uniquement une classe est pur. Avec deux classes représentées à égalité, l’impureté est maximale.
+!eq G=1-p_0^2-p_1^2 | Avec 8 absences et 2 présences de même poids, on obtient 1 − 0,8² − 0,2² = 0,32. Avec 10 présences, on obtient 0.
+Pour évaluer une coupure, on compare l’impureté initiale à la moyenne des impuretés des deux enfants, pondérée par leurs effectifs ou poids. Les arbres du projet font partie d’ensembles. L’arbre ci-dessous est extrait d’une forêt déjà entraînée, conformément à la consigne du projet.
+!lab arbre
+Les seuils affichés sont sur les **variables transformées**. Une densité standardisée négative signifie une densité inférieure à la moyenne du jeu d’apprentissage. Elle ne signifie pas un nombre négatif d’habitants par km². Les proportions d’une feuille tiennent aussi compte de la répétition des lignes lors du tirage des arbres.
+## Forêt aléatoire
+Le **bagging** entraîne plusieurs modèles sur des échantillons tirés avec remise. Une observation peut être répétée ou absente dans l’échantillon d’un arbre. Dans une forêt aléatoire, on restreint aussi aléatoirement les variables candidates aux coupures. Des arbres différents peuvent corriger une partie des erreurs les uns des autres.
+Dans ce notebook, la forêt combine **120 arbres** et impose cinq observations au minimum par feuille. Les scores des arbres sont moyennés. Il ne faut pas transformer ces scores en votes 0 ou 1 avant de les moyenner ici.
+!eq \hat p(x)=\frac{1}{120}\sum_{t=1}^{120}\hat p_t(x) | Exemple à trois arbres pour comprendre la moyenne. Des scores 0,2, 0,7 et 0,9 donnent 0,6. Un vote majoritaire sur trois décisions donnerait une autre information.
+!lab foret
+Le vote **dur** compte des décisions déjà prises. Un vote **souple** combine des scores. Le rééchantillonnage interne à la forêt vise à diversifier les arbres. Le suréchantillonnage de la classe positive a un objectif distinct, étudié dans la leçon suivante.
+## Boosting par histogrammes
+Les nouvelles corrections dépendent de ce que les étapes précédentes ont déjà appris. Pour une perte logistique, une vraie présence dont le score est trop faible pousse la correction vers le haut. Les corrections portent sur le **score interne** avant sigmoïde. On ne doit pas ajouter directement des probabilités.
+!eq F_m(x)=F_{m-1}(x)+\eta\,h_m(x),\qquad \hat p_m(x)=\sigma(F_m(x)) | m indique l’étape, h la correction de l’arbre et η le taux d’apprentissage. F est ici un score interne sans lien avec le nom de la métrique F1.
+Le principe des histogrammes consiste à regrouper les valeurs numériques en intervalles pour chercher les séparations efficacement. Le code désactive l’arrêt anticipé. Les 150 itérations du modèle retenu font partie du réglage validé. Un maximum de sept feuilles ne signifie pas que chaque arbre possède exactement sept feuilles.
+!lab boost
+## Stacking
+La première couche combine ici une logistique classique, une forêt et le boosting de référence. Un nouveau modèle logistique reçoit leurs trois scores. Ce mélangeur peut leur attribuer des coefficients différents et ajouter une constante.
+Pour entraîner le mélangeur, chaque score doit avoir été produit **hors pli**. Sans cette précaution, il apprendrait à faire confiance aux modèles les plus capables de reconnaître leurs propres lignes d’apprentissage. Une fois le mélangeur appris, on dispose de bases réajustées pour de nouvelles observations.
+!lab stack
+!line A18 18 Relier les deux niveaux au constructeur
+!ex Pourquoi le score d’entrée de la logistique du stacking diffère-t-il parfois de la colonne Logistique du classement ? | Compare les lignes fixes de familles avec la grille de C. | Le stacking emploie la base fixe à C = 1. La colonne Logistique est réglée par recherche interne et son C final vaut 10. Les deux probabilités ne sont donc pas interchangeables.
+!oral La forêt moyenne des arbres diversifiés. Le boosting apprend des corrections successives. Le stacking entraîne un autre modèle à partir des scores hors pli des bases.
+
+@@ 13 40 Choisir les réglages et équilibrer les classes
+> Refaire les combinaisons de la grille, compter les duplications et repérer le bon endroit pour rééquilibrer.
+% 02 76–85 | 04 49 | 05 9, 24–26 | P 10
+## Pourquoi un produit de possibilités ?
+Un réglage complet doit choisir une valeur dans chaque liste. Une **recherche sur grille** parcourt toutes les combinaisons choisies. Dans une recherche aléatoire on n’en tirerait qu’un certain nombre. Le notebook utilise la grille.
+!table Paramètre du boosting | Valeurs | Question
+!row `learning_rate` | 0,05 ou 0,12 | Combien de la correction garder ?
+!row `max_iter` | 60 ou 150 | Combien de corrections successives ?
+!row `max_leaf_nodes` | 7 ou 23 | Combien de feuilles au maximum ?
+!row `min_samples_leaf` | 20 ou 75 | Combien d’observations au minimum par feuille ?
+!eq 2^4=16,\qquad 16\times3=48 | Seize configurations sur trois plis font 48 ajustements internes pour une seule grille de boosting. Il faut encore réajuster la meilleure configuration.
+La logistique sur la population compare C dans [1, 10, 100]. Sur les douze variables, elle compare [0,1 ; 1 ; 10]. Au degré 2, elle compare [0,01 ; 0,1 ; 1]. Plus C est petit, plus la pénalité L2 est forte. Les modèles fixes reçoivent une seule configuration.
+!line A19 6 Lire les noms des quatre hyperparamètres
+!lab grille
+Les deux meilleurs F1 internes du boosting équilibré valent environ 0,7977 et 0,7973. Le meilleur résultat est valable dans la grille essayée. Il ne prouve pas qu’un taux de 0,12 serait supérieur pour toutes les données. Le meilleur C au bord d’une grille suggère aussi que l’optimum pourrait être ailleurs.
+## Préserver la vraie validation
+Un déséquilibre de classes peut favoriser le groupe majoritaire. Le **sous-échantillonnage** retire une partie de la majorité sans la répéter. Le **suréchantillonnage** répète des exemples de la minorité, avec remise. Dans le code, la classe minoritaire est bien la classe 1 dans chacun des entraînements concernés.
+!eq \text{ajouts}=n_0-n_1=(n_0+n_1)-2n_1 | Dans le premier apprentissage interne, on a 9 751 négatifs et 5 135 positifs. Il faut ajouter 4 616 positions positives pour obtenir 19 502 positions équilibrées.
+!lab tirage
+L’ordre est décisif. D’abord on sépare, ensuite on tire parmi les seuls indices d’apprentissage, enfin on ajuste le pipeline sur ces lignes. Dupliquer avant la séparation pourrait placer une copie d’une commune en validation et une autre en apprentissage.
+Dans le premier apprentissage externe complet, il y a 14 627 absences et 7 702 présences. Le sous-échantillonnage produit 15 404 positions au total. Le suréchantillonnage en produit 29 254. La validation externe conserve dans les deux cas 3 657 zéros et 1 926 uns.
+!line A20 3 Relier les effectifs à la formule du supplément
+!line B10 20 Voir le contrôle d’intersection
+## Faire une comparaison équitable
+La boucle de A21 tire une seule fois les lignes d’un pli avant de parcourir les configurations. Toutes les valeurs candidates voient donc le même jeu rééquilibré. Dans B11 l’ordre des boucles est différent mais la graine ne dépend pas de C. Les mêmes choix aléatoires sont reproduits. Pour les versions sans rééquilibrage, `GridSearchCV` se charge de la recherche et du réajustement.
+!ex Pourquoi écrire `clone(modele)` dans la boucle interne ? | Qu’est-ce qui a déjà été mémorisé par le dernier fit ? | On veut un estimateur neuf pour chaque essai. Les paramètres de construction sont conservés sans reprendre les transformations ou les arbres déjà appris par un modèle précédent.
+!oral Les seize configurations font varier quatre paramètres. J’équilibre seulement le sous-ensemble qui apprend. Les copies ne changent ni les classes de la validation ni celles du test.
+
+@@ 14 35 Lire le classement sans se laisser tromper
+> Lire les courbes d’apprentissage, distinguer écart moyen et dispersion, expliquer pourquoi on ne garde pas le modèle du meilleur pli.
+% 04 33–38 | 02 70–80 | P 10
+## Ce que mesure chaque courbe
+On fait apprendre le même modèle à partir de 2 232, 6 698, 13 397 et 22 329 lignes. Le nombre varie, les réglages restent fixes. La courbe **entraînement** mesure la réussite sur les exemples vus. La courbe **validation** mesure la réussite sur les exemples laissés à part. Chaque point moyenne les cinq passages.
+!lab courbes
+Le boosting de référence avec 2 232 observations atteint environ 1 en entraînement et 0,779 en validation. Il présente un fort signe de **surapprentissage**. À 22 329 lignes, les deux scores sont 0,834 et 0,794. L’écart tombe à environ 0,040.
+La logistique fixe présente des courbes proches vers 0,763 au dernier point. Un faible écart peut coexister avec des performances trop basses. C’est un indice possible de **sous-apprentissage**, à examiner avec les résultats des modèles concurrents. Le C de cette courbe est fixé à 1, celui de la logistique du classement est réglé.
+Le **biais** d’un modèle traduit ici sa difficulté systématique à représenter certaines relations. Sa **variance** décrit sa sensibilité à un changement d’échantillon d’apprentissage. Ces notions aident à lire les courbes. Un simple écart de F1 ne constitue pas un calcul formel du biais ou de la variance.
+!line A25 4 Comprendre les quatre tailles
+## Une victoire de faible ampleur
+!lab classement
+Les cinq F1 du boosting équilibré vont environ de 0,790 à 0,803. Leur moyenne vaut 0,7978. La logistique équilibrée atteint 0,7950. L’écart est donc approximativement de **0,28 point**. L’écart-type des F1 du boosting vaut environ 0,0048, soit 0,48 point. Des entraînements qui se recoupent ne constituent pas cinq expériences indépendantes.
+!eq s=\sqrt{\frac{\sum_{j=1}^{5}(F_{1,j}-\overline{F_1})^2}{5-1}} | La colonne de dispersion externe utilise le calcul de pandas pour l’écart-type d’échantillon. Le dénominateur vaut quatre. Les dispersions internes des grilles utilisent, elles, le diviseur trois.
+On suit la règle annoncée en retenant le meilleur F1 externe moyen. Une autre priorité, par exemple limiter les fausses alertes, aurait pu conduire à préférer un autre compromis. Cette priorité doit être formulée avant de regarder le test.
+## Pourquoi réentraîner tout le monde ?
+Le dernier modèle d’un pli n’a vu que quatre cinquièmes du développement. Pour produire les prédictions finales, on reprend les recherches internes sur les **27 912 communes** puis on réajuste chaque famille. L’énoncé demande de comparer toutes les familles au test. Leur ordre de présentation est celui de la validation.
+!line A26 1 Repérer le réajustement complet
+!ex Le meilleur F1 interne est de 0,7977 et le F1 externe moyen de 0,7978. D’où vient la différence ? | Demande quelles lignes interviennent et à quoi sert chaque score. | Le premier sert à choisir les réglages sur trois plis du développement entier. Le second résume cinq évaluations externes après cinq recherches internes distinctes. Leur proximité est circonstancielle.
+!oral Je retiens une procédure de modélisation sur cinq validations. Je réapprends ses paramètres sur tout le développement avant le bilan géographique.
+@@ 15 35 Interpréter le test de l’Ouest
+> Lire les résultats avec les bons dénominateurs. Expliquer le changement de classement et les deux erreurs proches de 800 habitants.
+% 02 80–87 | 03 15–28, 35–38 | P 9–10
+## Ce que l’on sait au moment du test
+La règle est écrite et la famille choisie est le boosting équilibré. Les meilleurs réglages internes sur tout le développement sont un taux de 0,12, 150 itérations, sept feuilles au maximum et au moins vingt observations par feuille. Les dix variantes sont prêtes à prédire.
+On vérifie que les entrées ont les mêmes colonnes et le même ordre. Le test doit rester composé de **6 828 communes distinctes**. On appelle `predict_proba` sur les pipelines terminés. On ne réapprend ni l’échelle ni les arbres et on ne rééquilibre pas le test.
+!line A29 5 Voir l’appel de prédiction
+!lab test
+Le boosting équilibré découvre 2 604 présences et en manque 340. La référence fondée sur la population en découvre 2 233 et en manque 711. Le modèle sélectionné trouve donc 371 présences de plus. Mais il produit 688 fausses alertes, contre 382 pour la référence. Le coût supplémentaire est de 306 fausses alertes.
+!eq (711+382)-(340+688)=65 | On passe de 1 093 à 1 028 erreurs. Le gain de 65 décisions correctes cache un déplacement bien plus important entre deux types d’erreurs.
+La forêt atteint un F1 de 0,8388, le boosting équilibré 0,8352. Le premier est plus précis et le second retrouve davantage de présences. Le petit avantage de la forêt au test est à commenter. Changer de famille à ce stade nécessiterait un autre contrôle indépendant pour annoncer proprement la performance de cette nouvelle sélection.
+## Où est-ce difficile ?
+!lab erreurs
+Entre 801 et 1 000 habitants, le boosting équilibré se trompe dans 162 cas sur 434. La proportion est de 37,3 %, contre environ 46,1 % pour la référence. Dans la tranche de 1 001 à 1 500 habitants, on compte **247** erreurs, mais le dénominateur est **772**. Un nombre d’erreurs plus grand peut donc correspondre à un taux plus faible.
+!line A32 9 Lire le calcul du taux dans chaque tranche
+## Revenir à la question de départ
+La Vernelle a 799 habitants et environ 18,9 emplois salariés pour 100 habitants. Son score de 0,533 annonce une présence. La BPE indique zéro. Mittainvilliers-Vérigny a 801 habitants et environ 2,9 emplois salariés pour 100 habitants. Son score de 0,220 annonce une absence. La BPE indique un.
+Ces cas ont été choisis **parmi les erreurs**, en retenant dans chaque classe la population la plus proche de 800. Cette sélection illustre deux erreurs opposées. Elle ne sert pas à estimer le taux d’erreur général. Il faudrait des informations supplémentaires pour attribuer une cause précise à ces deux erreurs.
+!line A34 3 Comprendre le tri stable et le choix d’un cas par classe
+## Que mesure l’importance par permutation ?
+On commence par le F1 initial. On mélange une colonne entre les communes, sans changer l’étiquette ni les autres colonnes, puis on refait les prédictions du modèle déjà appris. Si le score baisse, le modèle utilisait cette information pour les observations considérées.
+!eq I_j=F_1(X,y)-F_1(X_{\mathrm{colonne}\ j\ \mathrm{m\acute elang\acute ee}},y) | On répète cinq mélanges par variable. La figure montre la baisse moyenne en points et la variation entre les cinq expériences.
+!fig A35
+Mélanger la population fait perdre en moyenne 30,55 points de F1. La taille des ménages vient loin derrière à 1,36 point. La population reste donc centrale malgré sa corrélation linéaire de 0,13. Deux variables liées peuvent se remplacer en partie. Mélanger la densité en gardant la superficie et la population peut créer un triplet incohérent. Une petite importance négative ne suffit pas pour décider de supprimer la variable après examen du test.
+!ex Pourquoi un F1 plus haut sur le test qu’en validation ne signifie-t-il pas que le modèle s’améliore en voyageant vers l’Ouest ? | Compare les lignes, les fréquences de classe et l’exactitude. | Les jeux ne contiennent pas les mêmes communes. La proportion équipée passe de 34,5 % à 43,1 %. L’exactitude du boosting équilibré passe même de 85,8 % à 84,9 %. Les populations et les dénominateurs diffèrent.
+!oral Le modèle trouve 371 présences de plus que la population seule et produit 306 fausses alertes supplémentaires. La meilleure décision dépend du coût de chaque erreur.
+
+@@ 16 30 Ce que les neuf essais nous apprennent
+> Savoir défendre les variantes écartées et ne pas transformer un résultat local en règle universelle.
+% P 8–10 | 02 49–55, 70–79 | 04 46–49 | 05 12
+## Une question par expérience
+Dans le notebook B, les modèles sont des régressions logistiques L2 avec les mêmes trois candidats pour C, les mêmes cinq validations externes et le même seuil. Changer les entrées peut changer le meilleur réglage. On compare donc les procédures complètes sous une même règle.
+On examine sept représentations, puis deux versions rééquilibrées de la représentation à douze variables. Ce sont neuf conditions. Chacune donne cinq évaluations externes, donc 45 lignes enregistrées. Les 6 828 communes de l’Ouest n’interviennent dans aucun score de cette annexe.
+!line B12 1 Retrouver la liste des neuf expériences
+!lab essais
+## Lire les différences en points
+!eq \Delta F_1=100\left(F_{1,\mathrm{essai}}-F_{1,\mathrm{r\acute ef\acute erence}}\right) | Un F1 de 0,7950 au lieu de 0,7777 donne un gain voisin de 1,73 point. On n’a pas divisé par le F1 de départ.
+Les **mesures brutes** font perdre environ 0,11 point par rapport aux douze variables préparées. C’est très peu pour la logistique. Leur aire ROC est même légèrement supérieure. On ne peut pas attribuer une grande amélioration aux rapports dans cette comparaison.
+**Sans revenu**, la perte moyenne est inférieure à 0,1 point. L’écart change de sens d’un pli à l’autre. En retirant les emplois, on perd environ 0,33 point. Comme cet indicateur peut inclure des postes de boulangerie déjà présents en 2023, cette expérience aide à évaluer une limite de l’analyse.
+Limiter l’entrée à quatre variables fait perdre 1,69 point. Réduire les dix colonnes numériques à deux axes d’ACP coûte environ 14,19 points. Il serait excessif d’en conclure que toute ACP dégrade les modèles. Ici le nombre d’axes et les autres choix du pipeline sont déterminés.
+!fig B13
+## Ce qui a été repris dans le carnet principal
+La version suréchantillonnée retrouve près de 77,6 % des présences en validation contre 69,4 % pour le modèle naturel. Sa précision baisse en parallèle. Le sous-échantillonnage donne un résultat proche, mais écarte des lignes de la majorité. Le projet retient la piste du suréchantillonnage pour la comparer aux autres modèles.
+Les plis sont communs. L’annexe approfondit une décision et ne constitue pas un second jeu de test. L’étude des variantes peut avoir influencé les familles retenues. Le bilan de l’Ouest est d’autant plus important.
+!ex Un retrait de variable fait perdre seulement 0,06 point en moyenne. Peux-tu dire que cette variable est inutile ? | Regarde les résultats pli par pli et le modèle utilisé. | Non. Le constat vaut pour une logistique et une préparation données. Une variable peut être redondante ici et utile avec d’autres interactions ou d’autres territoires.
+!oral Les essais m’ont servi à écarter une réduction trop forte et à comprendre le compromis du rééquilibrage. Ils réutilisent les validations du développement, pas le test.
+
+@@ 17 25 Rejouer et contrôler le projet
+> Retrouver l’origine d’une donnée, la cellule qui la transforme et le fichier qui permet de contrôler le résultat.
+% 01 39 | 02 52–58, 75, 86–87 | P 6–10
+## Les trois niveaux de lecture
+**Comprendre les résultats** ne demande aucune installation. Les deux notebooks contiennent déjà leurs sorties. Utilise le lecteur de code du cours et ouvre « Sortie de la cellule originale » pour rapprocher une instruction de son résultat.
+**Réexécuter** demande les versions indiquées dans le dépôt. Les cinq extraits sont lus en local ou téléchargés automatiquement. L’annexe et le principal peuvent s’exécuter séparément. Une exécution complète peut prendre plusieurs minutes selon le processeur.
+**Reconstruire les extraits** repart des publications de l’Insee et de l’API Géo. Cette opération est facultative. Une publication peut évoluer et le script est conçu pour s’arrêter si les fichiers ne sont plus ceux attendus.
+!line X 47 Suivre le téléchargement et la vérification des sources
+## Lire une donnée en partant de sa sortie
+Suppose qu’on te demande de prouver les 340 présences manquées. Dans le fichier `predictions_test.csv.gz`, conserve les lignes où `presence == 1` et où la colonne `Boosting équilibré` vaut moins de 0,50. Compte-les. Tu n’as pas besoin de reconstruire les 150 étapes du modèle pour contrôler cet effectif.
+!lab fichiers
+Le script de vérification compte les quatre cases par masques, recalcule les mesures et contrôle les codes communaux. Cinq mesures sur dix modèles et six évaluations, cinq plis plus un test, donnent **300 valeurs**. Deux procédures communes aux deux carnets sont comparées séparément.
+!line V 47 Refaire les nombres à partir des masques
+## Que faire dans Colab ?
+Ouvre une copie depuis les liens du projet. Si tu es en phase de lecture, laisse les résultats visibles. Pour refaire le calcul, vérifie les versions, redémarre le noyau après toute installation et lance les cellules dans l’ordre. Lis la première ligne d’erreur rencontrée et retrouve la cellule où l’objet en cause est construit.
+Une `NameError` indique souvent qu’un nom n’existe pas encore dans la session. Une `KeyError` signale une clé ou une colonne absente. Une `AssertionError` signale une condition de contrôle non satisfaite. Une `ValueError` signifie qu’un argument ou une forme est inadapté. Remonter à la première donnée incorrecte vaut mieux que retirer la vérification.
+!line E 15 Pourquoi effacer les anciennes sorties ?
+Le répertoire `resultats` du dépôt contient la référence. Le répertoire `sorties` reçoit les réexécutions. Les mesures et leurs dénominateurs sont les éléments à comparer. Une différence de temps de calcul entre deux machines est normale.
+!ex Une commune est présente deux fois dans les prédictions de validation. Deux copies identiques seraient-elles acceptables ? | Quel est le rôle du score hors pli ? | Non. Chaque commune doit contribuer une fois aux prédictions de validation de chaque modèle. Une double ligne donnerait plus de poids à cette commune. Le contrôle de l’index doit échouer.
+!oral Les sorties sont vérifiables sans relancer les modèles. Pour reproduire la méthode, je repars des versions figées, dans un noyau neuf, et je compare les prédictions.
+
+@@ 18 30 Défendre les choix à l’oral
+> Construire une réponse avec une définition, un exemple chiffré et une limite. Savoir répondre sans réciter un texte.
+% P 3, 8–12 | 02 80–87 | 03 35–38
+## Raconter la question avant le modèle
+Ouvre avec deux communes. **La Vernelle, 799 habitants, est une fausse alerte. Mittainvilliers-Vérigny, 801 habitants, est une présence manquée.** Pourquoi le modèle se trompe-t-il sur ces deux cas proches alors qu’il retrouve tant de présences au total ?
+Ces exemples ont été choisis parmi les erreurs. Ils montrent que la population ne suffit pas pour chaque commune. Ils ne mesurent pas la fréquence des erreurs. Pour cela, reviens aux 6 828 observations du test.
+## Une réponse courte en quatre mouvements
+**La question.** Je cherche à reconnaître la présence recensée d’une boulangerie-pâtisserie à partir d’informations communales. Je ne prévois ni l’ouverture d’une boutique ni son chiffre d’affaires.
+**Les données.** Je construis une cible binaire, je garde 34 740 communes habitées et je réserve quatre régions. Je sépare la réponse du tableau d’entrées avant d’apprendre.
+**La méthode.** Je compare les familles par F1 moyen sur cinq plis externes. Dans chaque entraînement, trois plis internes servent à choisir les réglages. Les transformations et les répétitions de lignes respectent ces séparations.
+**Le résultat.** Le boosting équilibré atteint 0,835 de F1 dans l’Ouest. Il retrouve davantage de vrais positifs que la référence démographique, avec davantage de fausses alertes. La forêt passe légèrement devant sur ce test. J’en parle sans changer le choix.
+## Montrer plutôt que réciter
+Si l’on te demande d’ouvrir le code, choisis une opération précise. Nomme les entrées, explique le type du résultat et dis ce qui pourrait mal se passer. Pour les seuils, montre une fausse alerte réelle. Pour la validation, dessine les deux découpages. Pour l’ACP, distingue soigneusement les six variables de l’exploration et les dix variables de l’essai.
+!line A04 9 Expliquer pourquoi le nombre de B207 disparaît
+!line A21 8 Expliquer la copie du pipeline et les indices
+!line A23 17 Expliquer l’alignement des prédictions
+!line A31 16 Expliquer l’ordre des quatre cases
+!line B11 9 Expliquer les indices locaux et globaux
+## Ce qu’il faut pouvoir dire honnêtement
+Distingue les faits vérifiés, les interprétations et les hypothèses. Le code de l’étude mentionne une assistance de Codex pour préparer, contrôler et rédiger. Si l’on t’interroge sur cette assistance, décris fidèlement ce qui a été fait, ce que tu as personnellement vérifié et les limites que tu sais expliquer. Il n’est pas nécessaire de prétendre avoir effectué une vérification que tu n’as pas faite.
+La durée d’entraînement proposée ici sert à répéter et ne présume pas du temps de passage officiel.
+!ex Tu as trente secondes pour expliquer pourquoi tu n’as pas choisi la forêt. Que dis-tu ? | Commence par annoncer les rôles distincts de la validation et du test. | J’avais choisi le boosting équilibré sur le F1 moyen des cinq validations externes, 0,7978 contre 0,7943 pour la forêt. La forêt atteint 0,8388 dans l’Ouest, légèrement mieux que 0,8352. Rechoisir après le test rendrait cette évaluation optimiste. L’écart invite à rester prudent.
+!oral Je peux décrire une prédiction, la recalculer à partir des sorties, montrer le code correspondant et dire ce qu’elle ne démontre pas.

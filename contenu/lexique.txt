@@ -1,0 +1,130 @@
+01|Observation|L’unité décrite par une ligne d’un tableau. Dans cette étude, c’est une commune habitée. Les 799 habitants de La Vernelle donnent ensemble une seule observation.|A04/19
+01|Variable explicative|Information dont on dispose pour prédire. La population et le rôle dans l’aire sont deux exemples. Le mot anglais feature désigne ici une colonne d’entrée.|A09/9
+01|Cible ou étiquette|La réponse attendue. La présence recensée vaut 0 ou 1. Les réponses d’un ensemble de communes forment le vecteur y.|A04/9
+01|Classe positive|La classe choisie pour compter comme événement recherché. Ici, 1 signifie au moins un B207. Positif ne signifie pas que la décision est correcte.|A05/5
+01|Classification binaire|Apprentissage pour choisir entre deux classes. Le modèle fournit un score à partir duquel le seuil donne 0 ou 1.|A16/2
+01|Régression|Prédiction d’une quantité numérique, par exemple un revenu. Malgré son nom, la régression logistique sert ici à une classification.|A17/20
+01|Apprentissage supervisé|Les exemples d’entraînement comportent leurs réponses. L’algorithme utilise X et y pour apprendre à produire des prédictions.|A22/9
+01|Apprentissage non supervisé|Recherche de structures sans fournir la réponse cible. K-means rapproche des profils de communes avant de comparer leurs taux d’équipement.|A14/6
+01|BPE et B207|La Base permanente des équipements de l’Insee recense des équipements. Le type B207 désigne les boulangeries-pâtisseries selon la nomenclature du millésime retenu.|X/106
+01|X et y|X désigne la table des entrées. y donne une seule réponse par ligne. Leurs positions doivent correspondre avant de comparer des scores aux étiquettes.|A09/24
+02|Noyau Jupyter|Le processus Python qui conserve variables et fonctions des cellules exécutées. Le redémarrer remet la mémoire à zéro.|E/17
+02|Affectation|L’écriture x = valeur associe un nom à un objet. L’opérateur == sert à comparer deux objets.|A01/32
+02|Chaîne de caractères|Texte Python de type str, délimité par des guillemets. Le code "01001" conserve son zéro initial.|A03/20
+02|Entier, flottant et booléen|int représente un entier. float représente un nombre en virgule flottante, souvent approché. bool vaut True ou False, utilisables comme 1 et 0 dans les comptages.|A04/9
+02|Liste|Suite ordonnée et modifiable entre crochets. Dans [1, 10, 100], la position 1 contient 10.|A19/2
+02|Tuple|Suite dont les éléments ne se remplacent pas sur place. X.shape est un couple, avec le nombre de lignes puis le nombre de colonnes.|A09/26
+02|Dictionnaire|Collection de correspondances entre des clés uniques et des valeurs. Le dictionnaire OUEST traduit les codes des régions.|A05/1
+02|Ensemble|Un set conserve les valeurs distinctes. Les opérateurs d’inclusion, d’intersection et d’union permettent de comparer des groupes de codes.|A05/7
+02|Fonction et argument|Une fonction est un bloc réutilisable défini avec def. Un paramètre reçoit un argument quand la fonction est appelée. return fournit le résultat.|A03/11
+02|Attribut et méthode|Un attribut décrit un objet, comme X.shape. Une méthode appelée avec des parenthèses lui demande d’agir, comme X.copy().|A09/24
+02|Indentation|Le décalage à gauche des lignes de code détermine les blocs d’une fonction, d’une condition et d’une boucle. Revenir au niveau précédent termine le bloc.|A23/17
+02|Compréhension|Une manière de construire une liste ou un dictionnaire avec une boucle écrite dans l’expression, parfois accompagnée d’une condition.|A09/25
+02|enumerate|Produit à chaque tour un compteur et un élément. Le second argument permet de commencer à 1 pour l’affichage.|A23/2
+02|zip et map|zip associe les éléments de plusieurs suites par position. map applique une fonction à chaque élément d’une suite.|A03/26
+02|Déballage * et **|Dans un appel, * fournit plusieurs arguments de position et ** distribue un dictionnaire en arguments nommés. Dans un dictionnaire, ** fusionne des entrées.|A21/8
+02|Graine aléatoire|Nombre de départ d’un générateur pseudo-aléatoire. La même graine dans le même environnement permet de retrouver un tirage. Elle ne garantit pas la qualité du modèle.|A01/32
+02|assert|Vérification qui lève une erreur quand une condition attendue est fausse en exécution normale. On l’utilise pour détecter des incohérences dans les données.|A04/20
+02|Chaîne f et formatage|Une f-string insère les valeurs d’expressions placées entre accolades. Une précision d’affichage ou un format pourcentage ne modifient pas les valeurs calculées.|A05/11
+02|Figure et Axes|Dans Matplotlib, la figure est le support global. Chaque objet Axes est une zone de tracé, avec son titre et ses graduations.|A06/1
+03|DataFrame|Table pandas à deux axes, avec des étiquettes de lignes et des noms de colonnes. Plusieurs types de valeurs peuvent cohabiter dans des colonnes différentes.|A07/3
+03|Series|Suite pandas à un seul axe qui conserve un index. X["population"] associe le code de chaque commune à sa population.|A07/2
+03|NumPy et ndarray|Un ndarray est un tableau de valeurs indexé par positions. to_numpy convertit les données pandas en tableau et laisse de côté les noms des axes.|A05/5
+03|Index|Les étiquettes qui identifient les lignes. Les codes communaux servent à rétablir l’ordre après concaténation.|A23/17
+03|loc, iloc et at|loc sélectionne des étiquettes ou un masque. iloc sélectionne des positions entières. at accède à une seule case à partir de ses étiquettes.|A21/8
+03|Masque booléen|Une suite de vrais et de faux qui permet de choisir des lignes. Le tilde inverse le masque, & exige deux conditions, la barre verticale en accepte au moins une.|A05/3
+03|shape et len|shape donne les dimensions d’un tableau. Pour un DataFrame, len donne seulement le nombre de lignes.|A09/26
+03|Axe d’une réduction|Dans une matrice, mean(axis=0) calcule une moyenne par colonne. mean(axis=1) en calcule une par ligne. L’axe cité est celui qui disparaît.|A21/10
+03|Transposition|La propriété .T échange les axes. Une matrice de 16 lignes et 5 colonnes devient un tableau de 5 lignes et 16 colonnes.|A27/18
+03|groupby et agg|groupby organise les lignes par clé. agg calcule une ou plusieurs mesures dans chaque groupe. On obtient par exemple l’effectif et le taux équipé par tranche.|A08/11
+03|pivot et unstack|pivot reconstruit un tableau large à partir de colonnes identifiant les lignes, les colonnes et les valeurs. unstack déplace un niveau d’index vers les colonnes.|A24/15
+03|concat et assign|concat regroupe plusieurs tables en les empilant par défaut. assign renvoie une table avec les colonnes calculées ou modifiées, comme le numéro du pli.|A23/6
+03|Donnée brute et fichier compressé|Un CSV conserve les valeurs sous forme de texte séparé en champs. Le suffixe .gz signale une compression gzip. Les octets sont décompressés avant l’analyse.|A03/21
+04|Clé de jointure|Colonne commune à deux sources qui permet de rattacher les informations d’une même observation. Ici les communes sont reliées par leur code officiel.|A04/4
+04|Jointure gauche|Avec how="left", chaque ligne de gauche est conservée. Si la clé de droite manque, les colonnes ajoutées sont manquantes.|A04/4
+04|Jointure interne|Avec how="inner", seules les correspondances demeurent. Appliquée au fichier Commerce, elle éliminerait les communes sans ligne correspondante.|A04/4
+04|Cardinalité 1:1 et m:1|En 1:1, la clé est unique dans les deux tables. En m:1, plusieurs lignes de gauche peuvent partager une même clé de droite, comme des communes d’une même aire.|X/69
+04|NaN|Marqueur numérique d’une valeur manquante. Tester avec isna. Le sens à donner à une absence dépend de la source et de la colonne.|A07/4
+04|Fuite de cible|Une entrée contient directement la réponse ou permet de la retrouver de façon artificielle. Le nombre de B207 permettrait de retrouver y sans apprentissage utile.|A04/9
+05|Entraînement|Les observations sur lesquelles un modèle et ses transformations apprennent leurs paramètres. Sa composition change pendant la validation croisée.|A22/9
+05|Développement|Les 27 912 communes utilisées pour les comparaisons, les réglages et le réentraînement avant le test final.|A05/4
+05|Validation|Ensemble temporairement écarté de l’apprentissage afin de mesurer ou comparer des procédures. Son rôle exact dépend de la boucle concernée.|A23/4
+05|Test réservé|Ensemble conservé hors des décisions de réglage et de sélection. Le projet réserve les 6 828 communes de quatre régions de l’Ouest.|A29/2
+05|Généralisation|Capacité d’un modèle à réussir sur des observations qu’il n’a pas utilisées pour apprendre. Elle dépend du territoire et des conditions de mesure.|A29/9
+05|Fréquence de base|Proportion réelle de positifs dans la population étudiée. En développement, 9 628 communes sur 27 912 sont positives.|A05/11
+06|Construction de variables|Combiner des mesures pour créer des entrées interprétables. Le rapport emplois / population compare des rôles économiques à tailles différentes.|A09/17
+06|Densité|Nombre d’habitants divisé par la superficie en kilomètres carrés. Une densité est un rapport avec une unité. Elle n’est pas bornée par 100.|A09/11
+06|Imputation|Règle de remplacement d’une valeur absente. La médiane est estimée sur l’apprentissage puis réutilisée sur les autres lignes.|A17/4
+06|Standardisation|On soustrait la moyenne et divise par l’écart-type appris. StandardScaler calcule cette dispersion avec le diviseur n. La transformation rend les échelles comparables.|A17/5
+06|Encodage one-hot|Une colonne indicatrice par modalité connue. Une seule vaut 1 dans un bloc pour une modalité connue. Avec ignore, une modalité inconnue donne des zéros dans ce bloc.|A17/11
+06|Modalité|Valeur possible d’une variable catégorielle, par exemple « Couronne » pour le rôle urbain.|A09/19
+06|fit et transform|fit estime les paramètres à conserver. transform applique les paramètres déjà appris. fit_transform fait les deux sur les mêmes données d’apprentissage.|A14/4
+06|ColumnTransformer|Applique des traitements distincts à des groupes de colonnes puis joint leurs sorties. Le bloc numérique et celui des catégories sont indépendants.|A17/13
+06|Pipeline|Chaîne ordonnée de composants. Chaque séparation réapprend les transformations nécessaires avant d’ajuster le modèle de la chaîne.|A17/17
+06|Fuite de données|Une information indisponible au moment de la prédiction ou issue des lignes réservées influence l’apprentissage. Un exemple est une médiane calculée sur le test avant l’évaluation.|A21/8
+07|Moyenne|Somme des valeurs divisée par leur nombre. Pour une classe binaire, c’est la proportion d’observations positives.|A05/11
+07|Médiane|Valeur centrale après tri. Pour un nombre pair de valeurs, on retient la moyenne des deux places centrales dans ce projet.|A07/6
+07|Quantile et percentile|Un quantile situe une valeur dans une distribution ordonnée. Le 99e percentile se place près du haut de la distribution. Des ex æquo peuvent modifier l’effectif au-dessus.|A07/7
+07|Variance|Moyenne des carrés des écarts à la moyenne, avec un diviseur adapté à la convention choisie. Elle s’exprime dans l’unité au carré.|A17/5
+07|Écart-type|Racine de la variance. Pour les cinq scores externes, pandas utilise par défaut le diviseur n−1. Pour la standardisation de la colonne, le diviseur est n.|A23/22
+07|Histogramme|Représentation d’une variable numérique en intervalles. La hauteur indique ici le nombre de communes dans l’intervalle dessiné.|A08/3
+07|Valeur atypique|Observation très éloignée du reste. Roissy-en-France possède beaucoup plus d’emplois que d’habitants. Il faut vérifier la définition avant de retirer une ligne.|A13/4
+07|Corrélation de Pearson|Force et sens d’une association linéaire entre deux mesures non constantes. Un coefficient faible n’exclut pas une relation non linéaire.|A12/8
+07|Causalité|Affirmer qu’une modification de x produit une modification de y demande plus qu’une corrélation ou une bonne prédiction. Les résultats du projet restent descriptifs et prédictifs.|A11/5
+08|K-means|Méthode non supervisée qui alterne affectation au centre le plus proche et mise à jour des moyennes des groupes.|A14/5
+08|Centroïde|Point moyen d’un groupe. Chaque coordonnée est la moyenne des valeurs du groupe pour cette dimension.|A14/6
+08|Distance euclidienne|Racine de la somme des écarts au carré, dimension par dimension. Les échelles sont importantes puisqu’un grand écart pèse davantage.|A14/4
+08|Inertie|Somme des distances au carré des points au centre de leur groupe. K-means tente de la réduire pour le nombre de groupes choisi.|A14/5
+08|ACP ou PCA|L’analyse en composantes principales trouve des axes perpendiculaires qui résument la variation des entrées. Elle ne cherche pas à maximiser la séparation de la cible.|A14/7
+08|Variance expliquée|Part de la dispersion d’origine représentée par un axe ou un ensemble d’axes. Le plan du carnet A résume 56,5 % de la variance de six mesures standardisées.|A14/17
+09|Score et seuil|Le score donne une valeur continue. Le seuil le transforme en décision. Le code du projet annonce 1 à partir de 0,50 inclus.|A16/2
+09|predict et predict_proba|predict donne une classe. predict_proba fournit une colonne par classe. Dans ces modèles binaires la seconde colonne correspond à la présence.|A22/27
+09|Matrice de confusion|Table des effectifs observés par classe réelle et classe prédite. Les lignes sont les vérités et les colonnes les prédictions.|A31/6
+09|VP et VN|Les vrais positifs sont les présences correctement annoncées. Les vrais négatifs sont les absences correctement reconnues.|A31/16
+09|FP et FN|Les faux positifs sont des fausses alertes. Les faux négatifs sont des présences manquées. Dans le test du modèle retenu, on en compte 688 et 340.|A31/16
+09|Précision|Parmi les présences annoncées, la part réellement présente. Formule VP / (VP + FP). Au test, 2 604 / 3 292.|A16/4
+09|Rappel ou sensibilité|Parmi les présences recensées, la part retrouvée. Formule VP / (VP + FN). Au test, 2 604 / 2 944.|A16/5
+09|Spécificité|Part des absences correctement reconnues. Formule VN / (VN + FP). Son complément est le taux de faux positifs.|A28/9
+09|Exactitude ou accuracy|Part de toutes les décisions justes, (VP + VN) / N. Un modèle majoritaire peut avoir une exactitude élevée sans détecter aucun positif.|A16/6
+09|F1|Moyenne harmonique de la précision et du rappel. Formule 2VP / (2VP + FP + FN). C’est la mesure de sélection de la classe positive dans le projet.|A31/18
+09|Courbe précision-rappel|Elle suit la précision en fonction du rappel lorsque le seuil varie. Le point de fonctionnement à 0,50 est mis en évidence dans le notebook.|A28/8
+09|ROC et AUC|La ROC trace le rappel en fonction du taux de faux positifs. Son aire, AUC, décrit le classement des scores pour les différents seuils.|A28/11
+10|Régression logistique|Un modèle de classification binaire qui applique une sigmoïde à une somme pondérée des entrées et d’une constante.|A17/20
+10|Sigmoïde|Fonction croissante 1 / (1 + exp(−z)) qui transforme un nombre réel en une valeur entre 0 et 1. Elle vaut 0,5 pour z = 0.|A18/6
+10|Coefficient et constante|Un coefficient multiplie une variable. La constante ou intercept déplace la somme avant la sigmoïde, même si les entrées sont nulles.|A17/20
+10|Perte logarithmique|Coût qui pénalise fortement un score proche de zéro attribué à la vraie classe. L’optimisation de la logistique tient aussi compte de la régularisation.|A17/20
+10|Gradient|Vecteur des dérivées partielles du coût. Un pas dans le sens opposé au gradient vise à diminuer le coût. Le notebook confie le calcul au solveur de la bibliothèque.|A17/20
+10|Régularisation L2 et C|Une pénalité sur le carré des coefficients limite les poids excessifs. Dans LogisticRegression, un C plus grand diminue cette pénalité.|A19/3
+10|Interaction et degré deux|Ajouter un produit entre deux mesures permet de représenter un effet de l’une qui dépend de l’autre. On inclut les dix carrés et les 45 produits distincts du projet.|A17/7
+11|Pli de validation|Partie temporairement réservée à l’évaluation. Au fil des passages, chaque ligne sert à la validation exactement une fois par boucle complète.|A16/13
+11|Stratification|Répartition qui conserve approximativement la proportion des classes dans les plis. Elle ne garantit pas une répartition géographique disjointe.|A16/10
+11|Validation croisée imbriquée|Trois validations internes règlent chaque modèle dans chaque passage. Cinq validations externes évaluent ensuite les procédures réglées.|A23/3
+11|Prédiction hors pli|Score produit pour une ligne qui n’a pas participé à l’apprentissage du modèle ayant prédit ce score. Aussi appelée prédiction OOF.|A23/6
+11|Indice local|Position dans un sous-ensemble. La position 2 du tableau [4, 9, 13] correspond à la position 13 dans la table dont ce tableau est extrait.|B11/9
+12|Nœud et feuille|Un nœud pose une condition ou termine une branche. Une feuille est un nœud terminal dont les observations apprises fournissent le score d’un arbre.|A18/2
+12|Impureté de Gini|Un moins la somme des proportions de classes au carré. Elle vaut zéro pour un nœud pur et au plus 0,5 en binaire.|A18/2
+12|Bagging|Ajustement de modèles sur différents échantillons tirés avec remise puis agrégation. Une ligne peut figurer plusieurs fois dans le tirage d’un arbre.|A18/2
+12|Forêt aléatoire|Ensemble d’arbres diversifiés qui moyenne leurs scores de classe dans ce projet. Une partie des variables est examinée aux coupures de chaque arbre.|A18/9
+12|Boosting|Ensemble séquentiel. À chaque étape, une nouvelle règle corrige le score interne obtenu précédemment. Les prédictions successives dépendent les unes des autres.|A17/24
+12|Histogrammes de boosting|Regroupement des valeurs numériques en intervalles pour chercher plus efficacement les coupures des arbres successifs.|A17/24
+12|Stacking ou empilement|Une logistique finale apprend à combiner trois scores de base obtenus hors pli. Les bases réajustées pourront ensuite prédire de nouvelles lignes.|A18/18
+12|Taux d’apprentissage|Facteur qui pondère chaque correction de boosting. La version sélectionnée utilise 0,12 avec 150 itérations.|A19/6
+12|Arrêt anticipé|Stratégie qui arrête les itérations selon un critère d’amélioration. Ici early_stopping=False laisse la grille décider de la durée du boosting.|A17/24
+13|Hyperparamètre|Réglage choisi hors de l’ajustement des poids, comme C ou le maximum de feuilles. Sa valeur est sélectionnée sur des validations internes.|A19/5
+13|Recherche sur grille|Évaluation de toutes les combinaisons prévues. GridSearchCV gère ici les cas ordinaires. La version équilibrée explicite la boucle.|A22/7
+13|ParameterGrid|Générateur de dictionnaires couvrant toutes les combinaisons du produit des listes de valeurs fourni dans la grille.|A21/2
+13|Réajustement ou refit|Après sélection d’une configuration, on entraîne une nouvelle instance sur toutes les données alors autorisées avec ces paramètres.|A21/14
+13|Suréchantillonnage|Tirage avec remise d’exemples supplémentaires de la minorité dans l’apprentissage uniquement. Il modifie le poids des exemples, sans ajouter de nouvelle commune.|A20/5
+13|Sous-échantillonnage|Retrait d’exemples de la majorité, ici par sélection sans remise. On perd une partie des informations d’origine de ce bloc.|B10/8
+13|Coordonnées parallèles|Représentation d’une combinaison par un trait reliant la valeur choisie sur chaque axe. Chaque axe possède sa propre unité.|A27/13
+14|Courbe d’apprentissage|Scores sur les exemples vus et sur les validations en fonction de la taille d’entraînement. Les trois familles de la figure ont des réglages fixes.|A25/3
+14|Surapprentissage|Le modèle s’adapte trop aux particularités des exemples appris. Un écart marqué entre entraînement et validation en est un indice.|A25/8
+14|Sous-apprentissage|Le modèle ne représente pas suffisamment la relation. Des scores médiocres et proches sur entraînement et validation peuvent le suggérer.|A25/13
+14|Biais et variance|Le biais renvoie à une erreur systématique de représentation. La variance du modèle concerne sa sensibilité à un changement de données d’apprentissage.|A25/3
+15|Importance par permutation|Différence entre le F1 initial et le F1 après mélange d’une variable. On répète cinq fois pour chaque variable, sans nouvel entraînement.|A35/1
+15|Point de pourcentage|Différence de deux taux exprimés sur 100. Passer de 0,80 à 0,83 correspond à trois points et à 3,75 % de variation relative.|A29/9
+16|Comparaison de variantes|On conserve la méthode et les plis en faisant varier un choix tel qu’un groupe d’entrées ou la stratégie de tirage. Cela aide à mesurer ce que ce choix apporte.|B12/6
+17|Reproductibilité|Capacité à rejouer le calcul avec les mêmes entrées, la même procédure et des conditions documentées. Les temps peuvent varier d’une machine à l’autre.|E/19
+17|Empreinte de fichier|Valeur calculée sur les octets pour repérer une copie différente. Les empreintes des archives officielles et celles des cinq extraits ont des rôles distincts.|X/55
+17|Contrôle de cohérence|Une condition qui doit rester vraie, comme l’égalité entre l’effectif du test et la somme de la matrice de confusion.|V/53
+18|Limite du modèle|Condition qui restreint l’interprétation du résultat. Un inventaire de l’Ouest en 2025 n’est pas une estimation de la rentabilité d’une ouverture future.|A33/6
