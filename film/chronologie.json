@@ -1,0 +1,386 @@
+[
+  {
+    "id": "commune",
+    "nom": "Une commune, une ligne",
+    "resume": "Distinguer ce que le modèle voit de ce qu’il doit deviner.",
+    "duree": 67.506,
+    "cues": [
+      {
+        "titre": "Deux communes, deux réponses",
+        "texte": "Voici deux communes de presque huit cents habitants. Dans laquelle trouvera-t-on une boulangerie ?",
+        "debut": 0.9,
+        "fin": 5.734
+      },
+      {
+        "titre": "L’unité d’observation",
+        "texte": "Pour répondre, il faut d’abord décider ce que représente une ligne. Ici, une ligne décrit une commune entière.",
+        "debut": 6.334,
+        "fin": 13.258
+      },
+      {
+        "titre": "799 habitants",
+        "texte": "À La Vernelle, on compte sept cent quatre-vingt-dix-neuf habitants, pour un peu plus de dix-sept kilomètres carrés.",
+        "debut": 13.858,
+        "fin": 19.069
+      },
+      {
+        "titre": "Calculer la densité",
+        "texte": "En divisant la population par la superficie, on obtient environ quarante-sept habitants au kilomètre carré.",
+        "debut": 19.669,
+        "fin": 25.589
+      },
+      {
+        "titre": "Douze informations",
+        "texte": "La population, la densité et les autres caractéristiques forment les colonnes du tableau X. Elles sont connues au moment de prédire.",
+        "debut": 26.189,
+        "fin": 33.895
+      },
+      {
+        "titre": "La cible à masquer",
+        "texte": "La dernière information est différente. C’est la réponse recherchée. Zéro pour une absence recensée, un pour une présence.",
+        "debut": 34.495,
+        "fin": 42.053
+      },
+      {
+        "titre": "Une présence suffit",
+        "texte": "Qu’il y ait une boulangerie ou douze, la réponse vaut un. Garder leur nombre parmi les entrées donnerait la réponse au modèle.",
+        "debut": 42.653,
+        "fin": 49.779
+      },
+      {
+        "titre": "Retour aux deux communes",
+        "texte": "La Vernelle est classée zéro. L’autre commune, de huit cent un habitants, est classée un. Deux habitants de différence ne suffisent pas à expliquer ce contraste.",
+        "debut": 50.379,
+        "fin": 60.447
+      },
+      {
+        "titre": "La question du projet",
+        "texte": "Peut-on faire mieux avec le logement et les emplois ? On va l’évaluer sur des communes que le modèle n’a jamais vues.",
+        "debut": 61.047,
+        "fin": 66.256
+      }
+    ]
+  },
+  {
+    "id": "preparer",
+    "nom": "Que fait le pipeline ?",
+    "resume": "Apprendre une médiane et une échelle sans regarder la validation.",
+    "duree": 63.96,
+    "cues": [
+      {
+        "titre": "Un exemple miniature",
+        "texte": "Prenons une seule colonne, le niveau de vie, en milliers d’euros. Dans cet exemple simplifié, une valeur manque.",
+        "debut": 0.9,
+        "fin": 7.523
+      },
+      {
+        "titre": "Séparer avant de calculer",
+        "texte": "Les trois valeurs connues de l’entraînement sont vingt, vingt-quatre et vingt-huit. Le bloc orange reste à l’écart.",
+        "debut": 8.123,
+        "fin": 14.22
+      },
+      {
+        "titre": "Apprendre la médiane",
+        "texte": "Les nombres sont déjà ordonnés. La valeur du milieu est vingt-quatre. C’est la médiane apprise sur l’entraînement.",
+        "debut": 14.82,
+        "fin": 21.282
+      },
+      {
+        "titre": "Combler une absence",
+        "texte": "On remplace la case vide par vingt-quatre. Si la même colonne est vide en validation, on réutilise exactement ce nombre.",
+        "debut": 21.882,
+        "fin": 29.109
+      },
+      {
+        "titre": "Centrer les valeurs",
+        "texte": "Ensuite, la moyenne de nos quatre valeurs est vingt-quatre. On retire vingt-quatre à chaque valeur. Le centre vient se placer sur zéro.",
+        "debut": 29.709,
+        "fin": 37.997
+      },
+      {
+        "titre": "Réduire l’échelle",
+        "texte": "On divise par l’écart-type, environ deux virgule huit trois. Vingt-huit devient alors un peu plus de un virgule quatre.",
+        "debut": 38.597,
+        "fin": 45.616
+      },
+      {
+        "titre": "Une catégorie par colonne",
+        "texte": "Et si la commune est en couronne ? L’encodage crée une colonne par catégorie. La case couronne vaut un, les autres valent zéro.",
+        "debut": 46.216,
+        "fin": 54.242
+      },
+      {
+        "titre": "Appliquer sans réapprendre",
+        "texte": "Le pipeline enchaîne toutes ces opérations. À chaque nouveau pli, on recommence l’apprentissage, uniquement sur les lignes autorisées.",
+        "debut": 54.842,
+        "fin": 62.71
+      }
+    ]
+  },
+  {
+    "id": "profils",
+    "nom": "Regrouper et projeter",
+    "resume": "Voir pourquoi un dessin en deux dimensions ne suffit pas toujours à prédire.",
+    "duree": 73.534,
+    "cues": [
+      {
+        "titre": "Sans connaître la réponse",
+        "texte": "Voici un petit nuage de points pédagogique. Chaque point représente une commune. On garde pour l’instant sa véritable étiquette cachée.",
+        "debut": 0.9,
+        "fin": 8.714
+      },
+      {
+        "titre": "Comparer sur la même échelle",
+        "texte": "Les coordonnées représentent des caractéristiques standardisées. Ainsi, les grands nombres ne dominent pas simplement à cause de leur unité.",
+        "debut": 9.314,
+        "fin": 17.555
+      },
+      {
+        "titre": "Trois centres de départ",
+        "texte": "On place trois centres. Chaque point rejoint le centre le plus proche. Ce sont les couleurs que tu vois apparaître.",
+        "debut": 18.155,
+        "fin": 24.601
+      },
+      {
+        "titre": "Recalculer les moyennes",
+        "texte": "On déplace ensuite chaque centre vers la moyenne des points de son groupe. Certaines communes peuvent changer de groupe.",
+        "debut": 25.201,
+        "fin": 31.704
+      },
+      {
+        "titre": "Répéter le mouvement",
+        "texte": "On répète les deux opérations jusqu’à ce que les groupes se stabilisent. C’est le principe de K-means.",
+        "debut": 32.304,
+        "fin": 37.888
+      },
+      {
+        "titre": "Trois groupes, six dimensions",
+        "texte": "Dans le notebook, le regroupement utilise six variables. La présence d’une boulangerie ne sert pas à former les groupes.",
+        "debut": 38.488,
+        "fin": 44.949
+      },
+      {
+        "titre": "Projeter sur un plan",
+        "texte": "Pour dessiner le résultat, l’analyse en composantes principales trouve des axes qui conservent le plus de variation possible.",
+        "debut": 45.549,
+        "fin": 52.146
+      },
+      {
+        "titre": "Que perd-on en chemin ?",
+        "texte": "Sur le plan, deux points éloignés en profondeur peuvent se retrouver voisins. Dans notre étude, les deux premiers axes gardent cinquante-six virgule cinq pour cent de la variance.",
+        "debut": 52.746,
+        "fin": 62.612
+      },
+      {
+        "titre": "Comparer après le calcul",
+        "texte": "On dévoile enfin la cible. Dans chacun des trois groupes, certaines communes ont une boulangerie, d’autres non. Un profil n’est pas une prédiction.",
+        "debut": 63.212,
+        "fin": 72.284
+      }
+    ]
+  },
+  {
+    "id": "plis",
+    "nom": "Les deux boucles de validation",
+    "resume": "Suivre une commune dans les cinq plis externes et les trois plis internes.",
+    "duree": 83.053,
+    "cues": [
+      {
+        "titre": "Un test à part",
+        "texte": "Sur trente-quatre mille sept cent quarante communes, on réserve quatre régions de l’Ouest. Leurs étiquettes ne serviront à aucun réglage.",
+        "debut": 0.9,
+        "fin": 8.722
+      },
+      {
+        "titre": "Cinq plis externes",
+        "texte": "Dans le reste de la France, on forme cinq groupes de communes en conservant la proportion de chaque classe. Ce sont les plis externes.",
+        "debut": 9.322,
+        "fin": 16.856
+      },
+      {
+        "titre": "Un pli pour évaluer",
+        "texte": "Gardons le premier pli de côté. Les quatre autres servent à apprendre. On ne connaît pas encore le meilleur réglage du modèle.",
+        "debut": 17.456,
+        "fin": 24.335
+      },
+      {
+        "titre": "Trois plis internes",
+        "texte": "On réunit ces quatre plis, puis on les découpe à nouveau, cette fois en trois. Deux parties servent à entraîner et la troisième à comparer les réglages.",
+        "debut": 24.935,
+        "fin": 33.028
+      },
+      {
+        "titre": "Répéter sans tricher",
+        "texte": "Si on répète des exemples de la classe minoritaire, on le fait ici. Aucune copie ne doit apparaître dans le pli qui servira à évaluer.",
+        "debut": 33.628,
+        "fin": 41.306
+      },
+      {
+        "titre": "Comparer les réglages",
+        "texte": "On fait tourner les rôles trois fois pour chaque configuration. Le réglage choisi est celui qui obtient le meilleur score moyen sur ces trois validations.",
+        "debut": 41.906,
+        "fin": 49.157
+      },
+      {
+        "titre": "Réentraîner, puis mesurer",
+        "texte": "On recommence avec ce réglage sur les quatre plis externes réunis. Le premier pli, resté à l’écart, peut enfin servir à mesurer le résultat.",
+        "debut": 49.757,
+        "fin": 58.001
+      },
+      {
+        "titre": "Cinq passages",
+        "texte": "Chaque pli externe joue ce rôle une fois. Chaque commune reçoit donc une prédiction d’un modèle entraîné sans elle.",
+        "debut": 58.601,
+        "fin": 65.015
+      },
+      {
+        "titre": "Choisir la famille",
+        "texte": "On compare les moyennes des cinq scores. Puis on refait les réglages internes sur tout le développement et on réentraîne les modèles.",
+        "debut": 65.615,
+        "fin": 72.996
+      },
+      {
+        "titre": "Ouvrir le test",
+        "texte": "Maintenant seulement, on mesure les résultats dans l’Ouest. Revenir sur le choix du modèle après avoir vu ce test lui ferait perdre son indépendance.",
+        "debut": 73.596,
+        "fin": 81.803
+      }
+    ]
+  },
+  {
+    "id": "modeles",
+    "nom": "Comment les modèles décident",
+    "resume": "Distinguer régression logistique, forêt, boosting et stacking.",
+    "duree": 81.853,
+    "cues": [
+      {
+        "titre": "Même entrée, plusieurs idées",
+        "texte": "Imaginons qu’on présente exactement la même commune à plusieurs modèles. Tous disposent des mêmes renseignements, mais ils les combinent différemment.",
+        "debut": 0.9,
+        "fin": 8.887
+      },
+      {
+        "titre": "Régression logistique",
+        "texte": "La régression logistique multiplie chaque valeur par un coefficient, additionne les produits et ajoute une constante.",
+        "debut": 9.487,
+        "fin": 15.656
+      },
+      {
+        "titre": "Un score entre zéro et un",
+        "texte": "La fonction sigmoïde transforme cette somme en un score entre zéro et un. Une somme nulle donne exactement zéro virgule cinq.",
+        "debut": 16.256,
+        "fin": 24.04
+      },
+      {
+        "titre": "Changer les entrées",
+        "texte": "Avec le degré deux, on ajoute des carrés et des produits. La pénalité de régularisation limite les coefficients trop grands.",
+        "debut": 24.64,
+        "fin": 31.081
+      },
+      {
+        "titre": "Forêt aléatoire",
+        "texte": "Dans une forêt, les arbres sont différents. Chaque arbre suit une suite de questions, puis propose une proportion de communes équipées.",
+        "debut": 31.681,
+        "fin": 39.411
+      },
+      {
+        "titre": "Moyenner les scores",
+        "texte": "Dans ce petit exemple, les trois arbres donnent zéro virgule deux, zéro virgule sept et zéro virgule neuf. La moyenne vaut zéro virgule six.",
+        "debut": 40.011,
+        "fin": 48.661
+      },
+      {
+        "titre": "Boosting",
+        "texte": "Avec le boosting, les arbres travaillent à la suite. Chaque étape apporte une correction au score interne construit par les précédentes.",
+        "debut": 49.261,
+        "fin": 56.515
+      },
+      {
+        "titre": "Le taux d’apprentissage",
+        "texte": "Le taux d’apprentissage règle l’ampleur de chaque correction. Notre modèle retenu effectue cent cinquante étapes avec un taux de zéro virgule douze.",
+        "debut": 57.115,
+        "fin": 65.411
+      },
+      {
+        "titre": "Stacking",
+        "texte": "Pour le stacking, une nouvelle régression logistique reçoit les scores de trois modèles. Elle apprend comment les combiner.",
+        "debut": 66.011,
+        "fin": 72.047
+      },
+      {
+        "titre": "La précaution décisive",
+        "texte": "Pour entraîner ce dernier modèle, il faut des scores obtenus hors pli. Chaque base doit avoir produit le score d’une commune sans avoir appris sur elle.",
+        "debut": 72.647,
+        "fin": 80.603
+      }
+    ]
+  },
+  {
+    "id": "scores",
+    "nom": "Compter et expliquer les erreurs",
+    "resume": "Retrouver la précision, le rappel et le F1 à partir des quatre cases.",
+    "duree": 90.798,
+    "cues": [
+      {
+        "titre": "La règle de décision",
+        "texte": "Un score devient une décision quand on choisit un seuil. Dans notre projet, à partir de zéro virgule cinq, on annonce une présence.",
+        "debut": 0.9,
+        "fin": 8.232
+      },
+      {
+        "titre": "Une fausse alerte",
+        "texte": "La Vernelle reçoit zéro virgule cinq trois trois. Le modèle annonce une présence. La base indique une absence. C’est un faux positif.",
+        "debut": 8.832,
+        "fin": 17.388
+      },
+      {
+        "titre": "Une présence manquée",
+        "texte": "La commune de huit cent un habitants reçoit zéro virgule vingt-deux. Le modèle annonce une absence alors qu’elle est équipée. C’est un faux négatif.",
+        "debut": 17.988,
+        "fin": 26.306
+      },
+      {
+        "titre": "Croiser réel et prédit",
+        "texte": "Rangeons les communes dans quatre cases. Les lignes donnent la réalité recensée. Les colonnes donnent la décision du modèle.",
+        "debut": 26.906,
+        "fin": 34.174
+      },
+      {
+        "titre": "Les quatre effectifs",
+        "texte": "Dans l’Ouest, deux mille six cent quatre présences sont détectées. Il y a aussi six cent quatre-vingt-huit fausses alertes et trois cent quarante présences manquées.",
+        "debut": 34.774,
+        "fin": 43.08
+      },
+      {
+        "titre": "Précision",
+        "texte": "Pour la précision, regarde la colonne des présences prédites. Sur trois mille deux cent quatre-vingt-douze annonces, soixante-dix-neuf virgule un pour cent sont justes.",
+        "debut": 43.68,
+        "fin": 52.489
+      },
+      {
+        "titre": "Rappel",
+        "texte": "Pour le rappel, regarde la ligne des présences réelles. Le modèle en retrouve deux mille six cent quatre sur deux mille neuf cent quarante-quatre.",
+        "debut": 53.089,
+        "fin": 60.745
+      },
+      {
+        "titre": "F1",
+        "texte": "Le score F un combine précision et rappel. Deux fois les vrais positifs, divisés par ce même nombre augmenté des deux types d’erreurs. On obtient zéro virgule huit trois cinq.",
+        "debut": 61.345,
+        "fin": 71.439
+      },
+      {
+        "titre": "Interpréter le résultat",
+        "texte": "Par rapport à la population seule, le modèle retrouve trois cent soixante et onze présences de plus. En contrepartie, il déclenche trois cent six fausses alertes supplémentaires.",
+        "debut": 72.039,
+        "fin": 82.022
+      },
+      {
+        "titre": "Le rôle du test",
+        "texte": "La forêt obtient finalement un score un peu meilleur dans l’Ouest. On le signale, tout en conservant le choix fait sur les validations.",
+        "debut": 82.622,
+        "fin": 89.548
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name":"atelier-ml-boulangeries",
+  "type":"module",
+  "version":"1.0.0",
+  "private":true,
+  "scripts":{"build":"node scripts/compiler.mjs"},
+  "dependencies":{"three":"0.180.0","katex":"0.16.22","esbuild":"0.28.2","@fontsource-variable/manrope":"5.2.6","@fontsource-variable/source-serif-4":"5.2.6","@fontsource-variable/jetbrains-mono":"5.2.6"}
+}
