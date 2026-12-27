@@ -22,3 +22,21 @@ Les [essais complémentaires](../02_Essais.ipynb) ont motivé l'ajout de deux va
 Sur tout le développement, la grille interne sélectionne pour ce boosting un taux d'apprentissage de 0,12, 150 itérations, au maximum 7 feuilles par arbre et au moins 20 observations par feuille. Les configurations sont comparées sur trois plis. Le F1 interne de 0,7977 sert au réglage, indépendamment du F1 externe de 0,7978.
 
 Le test de 6 828 communes de l'Ouest est réservé à la comparaison finale de toutes les familles. Un classement différent sur ce test ne modifiera pas la sélection.
+
+## Contrôle après le test
+
+La décision ci-dessus a été [enregistrée avant consultation du test](https://github.com/VitalysRDT/ml-boulangeries-france/blob/907b5b55ceeb7defa24560e8f372a922a155a55e/resultats/README.md). La forêt aléatoire obtient ensuite 0,8388 de F1 sur le test, le boosting équilibré 0,8352 et la population seule 0,8034.
+
+| Fichier | Unité de lecture |
+|---|---|
+| [validation.csv](validation.csv) | Une ligne par modèle et pli externe, avec durée en secondes et scores. |
+| [reglages_plis.csv](reglages_plis.csv) | Meilleurs réglages internes sur chaque entraînement externe. Une case vide indique un paramètre sans objet. |
+| [grilles.csv](grilles.csv) | Score moyen et dispersion de chaque configuration sur les trois plis internes du développement complet. |
+| [apprentissage.csv](apprentissage.csv) | F1 des trois bases fixes en fonction du nombre de communes d'apprentissage. |
+| [essais.csv](essais.csv) | Neuf essais, cinq validations par essai. |
+| [test.csv](test.csv) | Résultats finaux des dix variantes et écart de F1 avec la validation. |
+| [importance.csv](importance.csv) | Baisse du F1 après permutation d'une variable. Multiplier par 100 pour obtenir des points de F1. |
+| [predictions_validation.csv.gz](predictions_validation.csv.gz) | Un score hors pli par modèle et par commune de développement, avec le numéro du pli. |
+| [predictions_test.csv.gz](predictions_test.csv.gz) | Un score par modèle pour chacune des 6 828 communes du test. |
+
+Les deux tables de prédictions incluent la cible BPE 2025 et la clé communale. Les scores du modèle rééquilibré se lisent avec le seuil 0,50. Les proportions de classes de l'entraînement modifié ne correspondent plus à celles du territoire. Voir [le script de vérification](../scripts/verifier.py) pour reconstituer les indicateurs.

@@ -1,10 +1,12 @@
-# Environnement de reproduction, Python 3.11
+# Reproduction avec Python 3.11, sur CPU
 numpy==2.2.6
 pandas==2.3.3
 scipy==1.16.3
 scikit-learn==1.7.2
 matplotlib==3.10.8
-ipykernel>=6.29,<8
-nbformat>=5.10,<6
-nbclient>=0.10,<0.12
-threadpoolctl>=3.5,<4
+Jinja2==3.1.6
+ipykernel==7.4.0
+matplotlib-inline==0.2.2
+nbformat==5.11.1
+nbclient==0.11.0
+threadpoolctl==3.8.0

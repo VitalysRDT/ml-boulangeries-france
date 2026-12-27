@@ -1,0 +1,31 @@
+Modèle,Pli,C,learning_rate,max_iter,max_leaf_nodes,min_samples_leaf
+Population,1,100.0,,,,
+Logistique,1,10.0,,,,
+Degré 2,1,1.0,,,,
+Boosting réglé,1,,0.12,60.0,7.0,20.0
+Logit équilibré,1,10.0,,,,
+Boosting équilibré,1,,0.05,60.0,23.0,20.0
+Population,2,100.0,,,,
+Logistique,2,10.0,,,,
+Degré 2,2,1.0,,,,
+Boosting réglé,2,,0.12,60.0,23.0,20.0
+Logit équilibré,2,10.0,,,,
+Boosting équilibré,2,,0.05,150.0,23.0,20.0
+Population,3,100.0,,,,
+Logistique,3,10.0,,,,
+Degré 2,3,1.0,,,,
+Boosting réglé,3,,0.12,60.0,23.0,75.0
+Logit équilibré,3,10.0,,,,
+Boosting équilibré,3,,0.05,60.0,7.0,20.0
+Population,4,100.0,,,,
+Logistique,4,10.0,,,,
+Degré 2,4,1.0,,,,
+Boosting réglé,4,,0.12,150.0,7.0,75.0
+Logit équilibré,4,10.0,,,,
+Boosting équilibré,4,,0.05,150.0,7.0,75.0
+Population,5,100.0,,,,
+Logistique,5,10.0,,,,
+Degré 2,5,1.0,,,,
+Boosting réglé,5,,0.12,60.0,23.0,75.0
+Logit équilibré,5,10.0,,,,
+Boosting équilibré,5,,0.05,150.0,7.0,75.0
