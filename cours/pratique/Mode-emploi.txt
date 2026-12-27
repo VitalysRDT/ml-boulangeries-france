@@ -1,0 +1,30 @@
+COURS INTENSIF • BOULANGERIES
+
+Commencer
+Décompresse entièrement le dossier et ouvre index.html dans un navigateur récent.
+Les vidéos restent dans videos, les deux cahiers et la fiche de révision dans pratique.
+Sur un téléphone, privilégie la version en ligne.
+https://vitalysrdt.github.io/ml-boulangeries-france/cours/
+
+Chemin conseillé
+1. Ouvre la première leçon et fais une tentative avant de lire l’explication.
+2. Rejoue l’exemple avec le film, puis manipule le graphique.
+3. Dans Code, A désigne l’étude et B les essais. Essaie A09:11 ou A21:8.
+4. Appuie sur « Me tester » pour expliquer une instruction avant de révéler le commentaire.
+5. Termine par quatre exercices et une question orale sans tes notes.
+
+Travaux pratiques
+Atelier_ML.ipynb est à compléter. Corrige_ML.ipynb montre les calculs exécutés.
+Dans Colab, enregistre une copie personnelle avant de travailler.
+En local, conserve les sous-dossiers data et resultats à côté des deux carnets.
+Depuis le dossier pratique, avec Python 3.11 et un accès réseau pour la première installation, les commandes macOS ou Linux sont les suivantes.
+
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt jupyterlab
+python -m jupyter lab Atelier_ML.ipynb
+
+Une fois les dépendances disponibles, la lecture du site et le TP local peuvent fonctionner sans réseau. Les liens GitHub, Moodle, Colab et les renvois dans le PDF ouvrent des pages en ligne.
+Le signet en haut du site permet d’exporter les notes et la progression au format JSON. Ce fichier est personnel. Les données ne sont pas synchronisées entre navigateurs.
+
+Ce dossier est un support de préparation distinct du projet à rendre. Le mémento renvoie aux pages des supports officiels accessibles avec le compte de l’école.
