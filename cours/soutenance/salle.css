@@ -234,3 +234,8 @@ footer a{font-weight:700}
  .marque img{width:29px;height:29px}
  .lien-notes{padding:8px}
 }
+
+#pupitre{border-radius:9px;background:#d9ebe5;padding:10px 14px;color:#095f53;gap:8px}
+#pupitre:hover{background:#cee3dc}
+@media(max-width:650px){nav #pupitre{display:inline-flex;padding:9px 11px;font-size:13px} nav .lien-notes{display:none}}
+@media(max-width:370px){#pupitre svg{display:none}nav #pupitre{font-size:12px;padding:7px 8px;white-space:nowrap}}
