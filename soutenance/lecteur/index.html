@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="affiche.jpg">
 <script defer src="deroule.js"></script>
 <script defer src="salle.js"></script>
-</head>
+<link rel="stylesheet" href="association.css"><script defer src="association.js"></script></head>
 <body>
 <svg class="formes" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.65q0-2 1.85-1L21 11q1.45 1 0 2L7.85 20.35Q6 21.4 6 19.35Z" fill="currentColor" stroke="none"/></symbol>
@@ -35,7 +35,7 @@
 <div class="coque">
 <header class="entete">
  <div class="marque"><img width="40" height="40" alt="" src="epi.svg"><div><span class="titre-large">Apprentissage automatique</span><span class="titre-mobile">IMT Atlantique · FIL A3</span><small><span>Projet individuel de </span>Vitalys Rougetet--De Troyane</small></div></div>
- <nav><a href="https://vitalysrdt.github.io/ml-boulangeries-france/" target="_blank" rel="noopener">L’étude <svg><use href="#fleche"/></svg></a><a href="https://vitalysrdt.github.io/ml-boulangeries-france/cours/" target="_blank" rel="noopener">Cours <svg><use href="#fleche"/></svg></a><a href="notions.html" id="notions">Notions du cours</a><a href="scene.html?v=defense" id="pupitre"><svg><use href="#projo"/></svg>Mode scène</a><a href="#supports" class="lien-notes"><svg><use href="#sauver"/></svg> Supports</a></nav>
+ <nav><a href="https://vitalysrdt.github.io/ml-boulangeries-france/" target="_blank" rel="noopener">L’étude <svg><use href="#fleche"/></svg></a><a href="https://vitalysrdt.github.io/ml-boulangeries-france/cours/" target="_blank" rel="noopener">Cours <svg><use href="#fleche"/></svg></a><a href="questions.html" id="notions">60 questions</a><a href="scene.html?v=defense" id="pupitre"><svg><use href="#projo"/></svg>Mode scène</a><a href="#supports" class="lien-notes"><svg><use href="#sauver"/></svg> Supports</a></nav>
 </header>
 <main>
  <section class="bande">
@@ -82,6 +82,7 @@
     <button class="pas" id="suivant" aria-label="Passage suivant"><svg><use href="#avant"/></svg></button>
     <button class="mode" id="exercice" aria-pressed="false"><svg><use href="#parler"/></svg><span>Répéter sans voix</span></button>
    </div>
+   <div class="couple"><button id="tel">Téléphone</button><a id="seul" href="prompteur.html?v=defense" target="_blank" rel="noopener">Prompteur autonome</a><a class="quiz" href="questions.html">60 questions expliquées</a></div>
    <div id="indication" hidden><p id="conseil"></p><label><input type="checkbox" id="pauseAuto"> Pause à la fin de chaque passage</label></div>
   </div>
   <aside class="carnet" id="carnet" aria-label="Carnet d’entraînement">

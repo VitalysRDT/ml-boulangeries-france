@@ -1,5 +1,7 @@
 # Une commune a-t-elle une boulangerie ?
 
+[60 questions expliquées](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/questions.html) · [Prompteur autonome](https://oral-ml.altorbe.com/) · [Jumelage du téléphone](relais/README.md)
+
 [Ouvrir la salle de répétition](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Diaporama](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Projet-et-cours.pdf) · [Conducteur et questions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Notions-et-oral.pdf)
 
 ## Utiliser le film
@@ -50,6 +52,7 @@ Les quatre montages, les PDF et les enregistrements Gemini sont des fichiers de 
 
 ```bash
 npm ci
+npm ci --prefix soutenance/relais
 python -m pip install -r soutenance/requirements.txt
 python soutenance/site.py
 python soutenance/notions.py --verifier

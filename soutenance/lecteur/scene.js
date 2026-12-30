@@ -219,7 +219,7 @@ function initialiser(){
    return {scene:a.scene,chapitre:recit.plans[a.scene][0],debut:a.debut,fin,gel,lignes:textes,rep:prises.map(p=>p.debut)}
  })
  v.src=version+'.mp4';v.muted=true;v.load()
- $('studio').href='index.html?v='+version
+ $('seul').href='prompteur.html?v='+version; $('studio').href='index.html?v='+version
  $('chapitres').replaceChildren()
  montage.chapitres.forEach((ch,i)=>{
    const b=bouton('',()=>aller(etapes.findIndex(e=>e.chapitre===i+1)))
@@ -293,3 +293,16 @@ v.ontimeupdate=()=>{if(!v.seeking&&enCours()&&!fige&&v.currentTime>=etape().gel-
 window.addEventListener('pagehide',()=>{if(ecran&&!ecran.closed)ecran.close()})
 setInterval(()=>{compter();if(relie&&ecran?.closed)contact(false);if(!document.hidden)texteEtat()},175)
 initialiser()
+
+window.liaisonOral={
+ video:v,
+ voir:()=>({t:index<0?0:fini?montage.duree:v.currentTime||0,max:lecture()?etape().gel:montage.duree,rate:v.playbackRate,v:version,play:enCours()&&!fige&&!v.paused&&!v.seeking&&v.readyState>=2,stage:true,hold:fige&&!suspendu||!!reserve}),
+ commande:k=>{
+  if($('resultats').open||$('effacer').open)return
+  if(k==='play'){if(fini)aller(0);else if(suspendu)pause();else if(index<0||fige)avance()}
+  if(k==='pause'&&enCours())pause()
+  if(k==='prev')retour()
+  if(k==='next')avance()
+  if(k==='replay')rejouer()
+ }
+}

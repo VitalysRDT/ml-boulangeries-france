@@ -1,5 +1,7 @@
 # Apprentissage automatique · Le projet des boulangeries
 
+[60 questions expliquées](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/questions.html) · [Prompteur autonome](https://oral-ml.altorbe.com/) · [Jumelage du téléphone](soutenance/relais/README.md)
+
 [Commencer le cours](https://vitalysrdt.github.io/ml-boulangeries-france/cours/) · [Code commenté](https://vitalysrdt.github.io/ml-boulangeries-france/cours/#code/A09/11) · [Vidéos 3D](https://vitalysrdt.github.io/ml-boulangeries-france/cours/#films/commune) · [Fiches et TP](https://vitalysrdt.github.io/ml-boulangeries-france/cours/#ressources)
 
 La branche `cours` contient l’accompagnement pédagogique de l’[étude de référence](https://github.com/VitalysRDT/ml-boulangeries-france/tree/2923fa6c2822fc8d2bc62537b1729719539cbf94). Les sources du projet et le répertoire du cours sont séparés. Les PDF du professeur restent sur Moodle.

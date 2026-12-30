@@ -35,3 +35,5 @@ if (CACHE/'photos-2560'/'affiche-875.jpg').exists():
 construire(site)
 subprocess.run(['node','soutenance/construire-scene.cjs',str(site)],check=True)
 print('Lecteur prêt dans',site)
+subprocess.run(['node','soutenance/relais/compiler.cjs'],check=True)
+subprocess.run(['node','soutenance/oral/compiler.cjs'],check=True)

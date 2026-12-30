@@ -114,7 +114,7 @@ function changer(v,t=0,demarrer=false){
  chap=scene=instant=mot=-1
  $('position').max=partie.duree;$('duree').textContent=heure(partie.duree,true)
  for(const b of versions)active(b,b.dataset.v===v)
- $('pupitre').href='scene.html?v='+v; $('mp4').href=v+'.mp4';$('diapos').href=v==='defense'?'Projet-et-cours.pdf':'Diaporama.pdf'
+ $('seul').href='prompteur.html?v='+v; $('pupitre').href='scene.html?v='+v; $('mp4').href=v+'.mp4';$('diapos').href=v==='defense'?'Projet-et-cours.pdf':'Diaporama.pdf'
  $('infoDiapos').textContent=v==='defense'?'Visuels du film enrichi':'23 vues et 4 en réserve'
  $('notesPDF').href=v==='defense'?'Notions-et-oral.pdf':'Repetition.pdf'
  $('infoNotes').textContent=v==='defense'?'Rappels du cours et texte à dire':'Oral de 7 min 56 et 24 questions'
@@ -320,3 +320,15 @@ document.addEventListener('keydown',e=>{
 })
 let param=lien.searchParams.get('v')
 changer(Object.hasOwn(model.versions,param)?param:'defense',Number(lien.searchParams.get('t'))||0)
+
+window.liaisonOral={
+ video:film,
+ voir:()=>({t:film.currentTime||0,max:partie.duree,rate:film.playbackRate,v:version,play:!film.paused&&!film.seeking&&film.readyState>=2,stage:false,hold:!$('autopause').hidden}),
+ commande:k=>{
+  if(k==='play'&&film.paused)lire()
+  if(k==='pause'&&!film.paused)film.pause()
+  if(k==='prev')passer(-1)
+  if(k==='next'){if(!$('autopause').hidden)continuer();else passer(1)}
+  if(k==='replay')definirPosition(partie.plans[scene].debut,true)
+ }
+}

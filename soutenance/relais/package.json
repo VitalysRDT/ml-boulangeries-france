@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "wrangler": "^4.177.0"
+  },
+  "name": "prompteur-boulangeries",
+  "private": true,
+  "scripts": {
+    "build": "cd ../.. && node soutenance/relais/compiler.cjs",
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  }
+}

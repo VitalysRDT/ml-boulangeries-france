@@ -1,0 +1,12 @@
+{
+ "name": "oral-ml",
+ "main": "worker.mjs",
+ "compatibility_date": "2026-12-30",
+ "workers_dev": false,
+ "preview_urls": false,
+ "routes": [{"pattern":"oral-ml.altorbe.com","custom_domain":true}],
+ "durable_objects":{"bindings":[{"name":"SALLES","class_name":"Seance"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["Seance"]}],
+ "assets":{"directory":"../../work/telephone","binding":"ASSETS","run_worker_first":["/session","/sante"]},
+ "observability":{"enabled":true,"head_sampling_rate":0.05,"traces":{"enabled":true,"head_sampling_rate":0.01}}
+}
