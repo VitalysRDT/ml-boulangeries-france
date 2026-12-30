@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Prompteur · Les boulangeries</title>
+<link rel="icon" href="epi.svg"><link rel="stylesheet" href="prompteur.css">
+<link rel="manifest" href="prompteur.webmanifest">
+<script defer src="deroule.js"></script><script defer src="telephone.js"></script></head>
+<body>
+<div class="fenetre"><div id="texte" class="texte"></div></div><div class="repere" aria-hidden="true"></div>
+<header><p id="origine"></p><p id="temps"></p><p class="silence" id="silence" hidden><i></i><b id="reste"></b></p><p id="alerte" hidden role="status"></p></header>
+<footer id="bas">
+<p id="message" role="status"></p>
+<div id="reglages" class="reglages" hidden>
+ <div><button id="petit">A−</button><button id="grand">A+</button><button id="tot">Plus tôt</button><button id="tard">Plus tard</button></div>
+ <p id="decale"></p>
+ <div id="libre"><label>Vitesse <select id="vitesse"><option value=".65">0,65×</option><option value=".8">0,8×</option><option value=".9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
+ <label>Texte <select id="niveau"><option value="plein">Complet</option><option value="trous">À trous</option><option value="initiales">Initiales</option><option value="memoire">Par cœur</option></select></label></div>
+ <div id="options"><label><input type="checkbox" id="stop"> Pause par prise</label><label><input type="checkbox" id="boucle"> Boucle</label></div>
+ <button id="menu">Versions et passages</button>
+</div>
+<div class="commande" id="commande"><button id="prev" title="Précédent" aria-label="Précédent">←</button><button id="replay" title="Rejouer cette prise" aria-label="Rejouer cette prise">↺</button><button class="fort" id="action">Lancer</button><button id="next" title="Suite" aria-label="Suite">→</button><button id="opts" aria-label="Réglages">Aa</button></div>
+</footer>
+<dialog id="choix"><form method="dialog"><button id="retour">Fermer</button></form><h1>Mes passages</h1><p id="avert"></p><label for="version">Durée de référence</label><select id="version"><option value="court">Synthèse · 5 min</option><option value="oral">Oral · 7 min 56</option><option value="integral">Détaillée · 10 min 40</option><option value="defense">Projet et cours · 12 min 57</option></select><div id="chapitres"></div><button id="detacher" hidden>Continuer sans le Mac</button></dialog>
+</body></html>

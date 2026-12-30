@@ -1,0 +1,12 @@
+#association{width:min(92vw,470px);max-height:90dvh;padding:24px;background:#102b37;color:#fffbee;border:1px solid #647f86;border-radius:18px;text-align:center;box-shadow:0 20px 65px #06121f66}
+#association::backdrop{background:#000a}
+#association h2{font-size:24px;margin:0 0 10px}
+#association canvas{max-width:min(100%,45vh);height:auto;display:block;margin:16px auto;border-radius:9px}
+#association p{font-size:15px;color:#e6f1ef;line-height:1.5}
+#association .boutons,.couple{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#association .boutons{justify-content:center;margin-top:20px}
+#association button,.couple>*{padding:10px 13px;background:#163d4b;border:1px solid #57737f;color:white;font-size:14px;font-weight:730;border-radius:9px}
+#association #montrerTel,.couple a{background:#ffca73;color:#11343d;border-color:transparent}
+#association button:hover,.couple>*:hover{background:#126852;color:white}
+.couple{padding-top:15px}.couple a{text-decoration:none}.couple .quiz{margin-left:auto}
+@media(max-width:720px){.couple{gap:6px}.couple>*{padding:9px;font-size:13px}.couple .quiz{margin-left:0}}
