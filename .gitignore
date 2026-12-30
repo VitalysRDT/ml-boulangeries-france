@@ -6,3 +6,5 @@ dist/
 .contenu/
 .tmp/
 .venv/
+
+/work/

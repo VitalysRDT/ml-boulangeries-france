@@ -1,0 +1,8 @@
+fonttools[woff]>=4.59
+num2words>=0.5.14
+pillow>=11.1
+pyloudnorm>=0.1.1
+pypdf>=5.1
+rapidfuzz>=3.12
+reportlab>=4.3
+soundfile>=0.13

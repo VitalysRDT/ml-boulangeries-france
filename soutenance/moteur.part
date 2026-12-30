@@ -1,0 +1,40 @@
+
+const rendu={essais,courbes,choix,test,matrice,bilan,tranche,regions,importance,final,critere,ensemble,validation,balance,grille,explore,emploi,pipeline,profils,duo,duofin:duo,cible,jointure,carte:geo}
+window.studio=async function({width,height,montage,data,controle}){
+ window.controle=controle
+ let signales=new Set()
+ window.alerte=(...v)=>{const m=JSON.stringify([prise.nom,...v]);if(!signales.has(m)){signales.add(m);console.warn('VERIFIER',m)}}
+ M=montage;D=data
+ s=width/W
+ canvas=document.createElement('canvas');canvas.width=width;canvas.height=height
+ document.body.appendChild(canvas)
+ g=canvas.getContext('2d',{alpha:false})
+ await Promise.all(['600 60px Manrope','780 22px Manrope','500 27px Jet','600 72px Serif','italic 550 74px Serif'].map(f=>document.fonts.load(f,'Été 0 1')));await document.fonts.ready
+ cam=initialiser(s)
+}
+window.tourner=function(nom,frame,q=.968,format='jpeg'){
+ const horsFilm=['couverture','affiche'].includes(nom)
+ prise=M.prises.find(a=>a.nom===(horsFilm?'ouverture':nom))
+ scene=prise.scene;local=frame/M.fps;t=local+prise.planDebut;p=local*M.fps/prise.frames;u=t/prise.planDuree
+ theme=nuitPlans.has(scene)?nuit:jour
+ let fn=rendu[scene];if(!fn)throw new Error('Plan absent '+scene)
+ g.setTransform(s,0,0,s,0,0);g.globalAlpha=1;g.lineJoin='round';g.lineCap='round'
+ fond()
+ g.save()
+ if(horsFilm)couverture(nom==='affiche');else{entete();fn();pied()}
+ g.restore()
+ // Le volet lumineux raccorde les chapitres, sans écran vide pendant le discours.
+ if(!horsFilm&&prise.premier&&nom!=='ouverture'&&local<.55){
+  const f=out(local/.55)
+  avec(()=>{
+   g.translate(-1.1*W+f*1.12*W,0);g.transform(1,0,-.29,1,0,0)
+   g.fillStyle=couleur(theme.gold,.18*(1-f));g.fillRect(W*.68,0,W*.32,H)
+  })
+ }
+ if(nom==='fin'){
+  const x=ev(prise.frames/M.fps-.68,prise.frames/M.fps-.033)
+  alpha(x,()=>{g.fillStyle=nuit.bg;g.fillRect(0,0,W,H);epies(960,540,2.5,nuit.gold)})
+ }
+ if(format==='none')return
+ return canvas.toDataURL('image/'+format,q).split(',')[1]
+}
