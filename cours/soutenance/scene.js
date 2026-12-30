@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),v=$('apercu'),recit=window.RECIT
 const liste=Object.keys(recit.versions)
 const web=location.protocol!=='file:',origine=web?location.origin:'*'
 const versionDemandee=new URLSearchParams(location.search).get('v')
-$('version').value=liste.includes(versionDemandee)?versionDemandee:'oral'
+$('version').value=liste.includes(versionDemandee)?versionDemandee:'defense'
 const reserves={stack:['ensemble','Stacking'],reglage:['grille','Grille de réglages'],regions:['regions','Résultats régionaux'],importance:['importance','Importance des variables']}
 const vue=document.createElement.bind(document)
 const secondes=x=>Math.round(Math.max(0,x))

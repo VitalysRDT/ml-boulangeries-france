@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+ <meta charset="utf-8">
+ <meta name="robots" content="noindex,nofollow">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Notions du cours · Soutenance</title>
+ <link rel="stylesheet" href="salle.css">
+ <link rel="stylesheet" href="notions.css">
+ <link rel="icon" href="epi.svg" type="image/svg+xml">
+ <script src="notions-data.js" defer></script>
+ <script src="notions.js" defer></script>
+</head>
+<body>
+<div class="coque">
+ <header class="entete">
+  <a href="index.html?v=defense" class="marque"><img width="40" height="40" alt="" src="epi.svg"><div>Retour au film<small>Projet et cours · 12 min 57</small></div></a>
+  <nav><a href="scene.html?v=defense" id="pupitre">Mode scène</a><a href="Notions-et-oral.pdf">Les fiches en PDF</a></nav>
+ </header>
+ <main class="table">
+  <div class="garde">
+   <h1>Les notions à défendre</h1>
+   <p>Retrouve une explication dans le film. Pour préparer une question, essaie d’abord d’y répondre à voix haute, puis écoute l’exemple.</p>
+   <div class="recherche"><input type="search" id="chercher" placeholder="Ex. régularisation, F1, K-means…" aria-label="Rechercher une notion"><button id="tirage">Question au hasard</button></div>
+  </div>
+  <div class="colonnes">
+   <aside>
+    <div class="materiel"><strong>Les six chapitres</strong><button id="tous">Tout voir</button></div>
+    <div id="sommaire" aria-label="Chapitres"></div>
+    <div class="barometre"><b id="compteur"></b><progress value="0" max="42" id="jauge"></progress><small>Progression conservée sur cet appareil.</small></div>
+   </aside>
+   <section class="recueil">
+    <div class="choix" aria-label="Format">
+     <button id="film" aria-pressed="true">Dans le film <span>48</span></button>
+     <button id="fiches" aria-pressed="false">S’entraîner <span>42</span></button>
+    </div>
+    <div class="explication" id="intro"></div>
+    <div id="sortie"></div>
+   </section>
+  </div>
+  <section class="portee"><h2>Ce qui relève de l’oral</h2>
+   <p>Le support 02, page 87, insiste sur les hypothèses, les résultats, les échecs et les limites. Les pages 8 à 10 de la consigne détaillent le travail attendu dans les carnets. Les repères utilisent les pages du fichier PDF en comptant la couverture. Plusieurs renvois peuvent pointer vers le même extrait.</p>
+   <p>Les chapitres 01 à 05 sont les cinq supports retrouvés dans le dossier du cours. Le plan du premier PDF, page 36, annonce aussi la réduction de dimension et l’apprentissage non supervisé. Le sixième chapitre s’appuie sur le support 06 du même enseignant retrouvé dans les téléchargements. Les réseaux de neurones et le traitement du langage sont signalés comme approfondissements autonomes dans le support 01, page 35.</p>
+   <p><strong>À retenir pour la standardisation</strong> · La formule du support 02, page 62, donne bien une moyenne de zéro et un écart-type de un sur une colonne d’entraînement non constante. La phrase à côté de la formule inverse ces deux nombres.</p>
+   <p>Les maquettes et les schémas illustrent les mécanismes. Les résultats présentés se retrouvent dans l’<a href="https://github.com/VitalysRDT/ml-boulangeries-france/blob/2923fa6c2822fc8d2bc62537b1729719539cbf94/01_Boulangeries.ipynb">étude</a> et les <a href="https://github.com/VitalysRDT/ml-boulangeries-france/blob/2923fa6c2822fc8d2bc62537b1729719539cbf94/02_Essais.ipynb">essais</a>. Les numéros indiquent les entrées In [n] du carnet exécuté.</p>
+  </section>
+ </main>
+ <footer>Exemples de réponses en français · Gemini 3.8 Flash TTS · Aucun enregistrement du microphone</footer>
+</div>
+</body></html>

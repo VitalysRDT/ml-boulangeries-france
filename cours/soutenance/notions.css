@@ -1,0 +1,51 @@
+.table{max-width:1280px;margin:auto}
+.garde{padding:clamp(28px,4.4vw,62px) 0 38px}
+.garde p{max-width:780px;font-size:clamp(16px,1.4vw,19px);margin:13px 0 24px;color:var(--muet)}
+.recherche,.materiel,.choix,.source,.extrait,.appuis,.notion header,.entrainer{display:flex;align-items:center;gap:15px}
+.recherche input{padding:14px 19px;font-size:16px;border:1px solid #a3bdb9;background:var(--blanc);border-radius:10px;min-width:0;flex:1;max-width:705px}
+#tirage{padding:16px 19px;border-radius:10px;background:var(--barre);color:white;font-size:15px;font-weight:740;white-space:nowrap}
+.colonnes{display:grid;grid-template-columns:282px minmax(0,1fr);gap:clamp(28px,4vw,62px);align-items:start}
+.colonnes aside{position:sticky;top:16px}
+.materiel{justify-content:space-between;border-bottom:1px solid var(--rail);padding-bottom:13px}
+#tous{font-size:14px;color:var(--marque);font-weight:800}
+#sommaire{margin-top:10px;display:grid;gap:4px}
+#sommaire button{padding:13px 7px;display:flex;align-items:center;gap:11px;text-align:left;font-size:14px;font-weight:710;border-radius:8px}
+#sommaire button span{width:28px;text-align:center;font-variant-numeric:tabular-nums;font-weight:800;color:#447370}
+#sommaire button:hover{background:white}
+#sommaire button[aria-pressed=true]{background:var(--ciel);color:var(--marque)}
+.barometre{font-size:14px;display:grid;gap:7px;margin-top:26px;color:var(--marque)}
+.barometre small{color:var(--muet);font-size:12px}
+progress{width:100%;height:9px;accent-color:var(--marque)}
+.choix{border-bottom:1px solid var(--rail);gap:36px}
+.choix button{font-size:18px;font-weight:780;color:var(--muet);padding-bottom:12px;border-bottom:3px solid transparent}
+.choix button[aria-pressed=true]{color:var(--marque);border-color:var(--marque)}
+.choix button span{color:#587074;font-size:14px;margin-left:4px;font-weight:680}
+.explication{margin:18px 0 12px;font-size:14px;color:var(--muet)}
+#sortie h2,.portee h2{margin:32px 0 9px;font:555 clamp(23px,2vw,30px)/1.2 var(--titre);letter-spacing:-.03em}
+.notion{padding:19px 0;border-bottom:1px solid var(--rail)}
+.extrait{align-items:start;gap:20px}
+.extrait time{flex:none;background:#d2e9e1;color:#064f43;font-variant-numeric:tabular-nums;font-weight:800;padding:7px 13px;border-radius:7px;letter-spacing:.01em}
+.extrait time::before{content:"▶";margin-right:8px;font-size:11.5px}
+.extrait:hover time{background:var(--marque);color:white}
+.extrait div{display:flex;flex-direction:column;gap:5px}
+.extrait b{font-size:18px;font-weight:730;letter-spacing:-.014em}
+.extrait span,.notion header{font-size:13px;color:var(--muet)}
+.notion header{justify-content:space-between;margin-bottom:11px;font-weight:640}
+.notion header strong{color:#096351}
+.notion header .plus{color:#934a16}
+.notion h3{font-size:20px;font-weight:740;letter-spacing:-.02em;line-height:1.33;margin:0 0 14px}
+.notion p,.notion details p{font:480 19px/1.56 var(--titre);max-width:780px}
+.notion details{margin-left:105px;padding-top:11px;border:none}
+.notion summary{font-size:13px}
+.notion details p,.reponse{margin-top:11px}
+.entrainer{gap:9px;flex-wrap:wrap}
+.entrainer button{border-radius:8px;padding:9px 13px;background:var(--barre);color:white;font-size:14px;font-weight:720}
+.entrainer .voir{background:var(--ciel);color:var(--marque)}
+.entrainer label{margin-left:auto;font-size:14px;color:var(--marque);font-weight:780;display:flex;align-items:center;gap:9px;cursor:pointer}
+.notion audio{width:100%;display:block;margin:13px 0 0}
+.notion:target,.notion.solo{padding:24px;background:var(--blanc);border:1px solid var(--rail);border-radius:18px}
+.portee{padding:20px 0 32px;color:var(--muet);font-size:14px;max-width:916px}
+.portee p{margin-top:12px}
+.portee a{color:var(--marque);text-decoration:underline}
+@media(max-width:930px){.colonnes{grid-template-columns:1fr}.colonnes aside{position:relative;top:0}#sommaire{display:flex;flex-wrap:wrap;gap:6px}#sommaire button{border:1px solid var(--rail);padding:8px 10px;font-size:13px;gap:3px}.barometre{margin-top:16px}.garde{padding-bottom:24px}}
+@media(max-width:600px){.recherche{align-items:stretch;flex-direction:column;gap:9px}#tirage{padding:12px}#sommaire{display:grid;grid-template-columns:1fr 1fr;gap:4px}#sommaire button{font-size:12.5px;padding:8px 2px}#sommaire button span{width:23px;flex:none}.choix{gap:22px}.choix button{font-size:15px}.choix button span{font-size:11px}.extrait{gap:10px}.extrait b{font-size:16px}.extrait time{padding:7px 9px;font-size:14px}.notion details{margin-left:83px}.notion h3{font-size:18px}.notion p,.notion details p{font-size:17px}.entrainer label{width:100%;margin-top:8px}.notion header{font-size:12px}.notion.solo{padding:15px}}

@@ -239,3 +239,13 @@ footer a{font-weight:700}
 #pupitre:hover{background:#cee3dc}
 @media(max-width:650px){nav #pupitre{display:inline-flex;padding:9px 11px;font-size:13px} nav .lien-notes{display:none}}
 @media(max-width:370px){#pupitre svg{display:none}nav #pupitre{font-size:12px;padding:7px 8px;white-space:nowrap}}
+
+.revue{margin-top:34px;background:#dcece6;padding:23px 28px;display:flex;gap:25px;align-items:center;justify-content:space-between;border-radius:13px}
+.revue h2{font:540 25px/1.2 var(--titre);letter-spacing:-.027em}
+.revue p{margin-top:6px;color:var(--muet);font-size:14px}
+.revue a{font-size:15px;color:#035c4c;font-weight:750;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.revue a:hover{text-decoration:underline}
+.revue svg{width:17px}.ressources{margin-top:35px}
+@media(min-width:941px) and (max-width:1160px){.versions button{font-size:13px;gap:6px;padding:11px 9px}h1{font-size:32px}nav{gap:18px}}
+@media(max-width:940px){.bande{flex-direction:column;align-items:flex-start}.versions{width:100%;min-width:0}.versions button{font-size:13px;padding-inline:5px}.marque small span{display:none}nav{gap:13px}nav a:not(#pupitre):not(#notions){display:none}}
+@media(max-width:650px){.versions time{font-size:12px}.versions{gap:1px;display:grid;grid-template-columns:.92fr .76fr 1fr 1.35fr}.versions button{font-size:clamp(10px,2.95vw,13px);padding:10px 2px}.revue{padding:19px;flex-direction:column;align-items:start;gap:15px}.revue h2{font-size:22px}.ressources{margin-top:25px}}
