@@ -2,8 +2,10 @@
 
 Le [prompteur autonome](https://oral-ml.altorbe.com/) lit le texte des quatre films. Le défilement, le repère de lecture et le calcul du décalage reprennent le fonctionnement de Souffleur. Le relais du projet est indépendant des autres présentations.
 
+Pour une lecture continue, ouvrir [Vidéo + prompteur](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?sync=1&v=defense). La ligne reste au niveau du trait orange. La vidéo commande les positions et les pauses. « Projeter la vidéo seule » ouvre une fenêtre sans texte ni son. Le décalage local et celui du téléphone se règlent séparément. La commande « Répéter sans voix » coupe la narration.
+
 1. Depuis le [studio](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/), choisir le montage. Pour un oral silencieux avec arrêt à chaque étape, passer au mode scène. Pour une répétition continue, rester dans le studio et choisir « Répéter sans voix ».
-2. Sur l’écran privé du Mac, choisir « Téléphone » puis « Afficher le code ». Scanner avec le téléphone. Ne pas projeter ce code. Une personne qui le voit peut piloter la séance. L’écran du jury reste séparé.
+2. Sur l’écran privé du Mac, choisir « Synchroniser le téléphone » puis « Afficher le code ». Scanner avec le téléphone. Ne pas projeter ce code. Une personne qui le voit peut piloter la séance. L’écran du jury reste séparé.
 3. Le téléphone indique « Synchronisé ». Utiliser « Lancer » et « Pause », ou les commandes de navigation. « Aa » change la taille et le décalage par pas de 0,2 seconde.
 4. « Déconnecter » sur le Mac ferme la liaison. Le code de séance change à la prochaine association.
 

@@ -10,7 +10,7 @@ function etat(){
  const nouveau=vu>0&&performance.now()-vu<5500&&enLigne
  if(nouveau&&!lie){masquer();dialog.close()}
  lie=nouveau
- b.textContent=lie?'Téléphone relié':'Téléphone'
+ b.textContent=lie?'Téléphone relié':'Synchroniser le téléphone'
  $('etatTel').textContent=lie?'Le texte suit cette fenêtre. Seuls le minutage et les commandes passent par Altorbe.':!cle?'Affiche un code privé pour relier un téléphone, même sur un autre réseau.':enLigne?'En attente du téléphone. Le QR code disparaît à la connexion.':'Connexion à Altorbe en cours. En cas de coupure, utilise le prompteur autonome.'
  $('montrerTel').hidden=lie||!$('codeTel').hidden
  $('couperTel').hidden=!cle

@@ -39,7 +39,7 @@
 </header>
 <main>
  <section class="bande">
-  <h1>Répéter la soutenance</h1>
+  <div class="titreLecture"><h1>Répéter la soutenance</h1><button id="sync" aria-pressed="false"><svg><use href="#parler"/></svg><span>Vidéo + prompteur</span></button></div>
   <div class="versions" aria-label="Durée de la répétition" role="group">
     <button data-v="court">Synthèse <time>5:00</time></button>
     <button data-v="oral">Oral <time>7:56</time></button>
@@ -82,7 +82,7 @@
     <button class="pas" id="suivant" aria-label="Passage suivant"><svg><use href="#avant"/></svg></button>
     <button class="mode" id="exercice" aria-pressed="false"><svg><use href="#parler"/></svg><span>Répéter sans voix</span></button>
    </div>
-   <div class="couple"><button id="tel">Téléphone</button><a id="seul" href="prompteur.html?v=defense" target="_blank" rel="noopener">Prompteur autonome</a><a class="quiz" href="questions.html">60 questions expliquées</a></div>
+   <div class="couple"><button id="tel">Synchroniser le téléphone</button><button id="projectionContinue" hidden>Projeter la vidéo seule ↗</button><a id="seul" href="prompteur.html?v=defense" target="_blank" rel="noopener">Prompteur autonome</a><a class="quiz" href="questions.html">60 questions expliquées</a></div>
    <div id="indication" hidden><p id="conseil"></p><label><input type="checkbox" id="pauseAuto"> Pause à la fin de chaque passage</label></div>
   </div>
   <aside class="carnet" id="carnet" aria-label="Carnet d’entraînement">
@@ -94,7 +94,7 @@
    <section id="plan" role="tabpanel" aria-labelledby="t-plan"><div id="chapitres"></div></section>
    <section id="texte" role="tabpanel" aria-labelledby="t-texte" hidden>
     <div class="suivi"><label><input type="checkbox" id="defile" checked> Suivre la voix</label><button id="taille" title="Agrandir le texte" aria-pressed="false">A<sup>+</sup></button></div>
-    <div id="paroles" tabindex="0"></div>
+    <div class="commandesSync" hidden id="cmdSync"><button id="moins" aria-label="Réduire le texte">A−</button><button id="plus" aria-label="Agrandir le texte">A+</button><button id="avanceTexte">Plus tôt</button><output id="delta">0 s</output><button id="retardTexte">Plus tard</button></div><div id="guideSync" hidden></div><div id="paroles" tabindex="0"></div>
    </section>
    <section id="jury" role="tabpanel" aria-labelledby="t-jury" hidden>
     <div class="relance">

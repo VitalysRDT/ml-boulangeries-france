@@ -249,3 +249,27 @@ footer a{font-weight:700}
 @media(min-width:941px) and (max-width:1160px){.versions button{font-size:13px;gap:6px;padding:11px 9px}h1{font-size:32px}nav{gap:18px}}
 @media(max-width:940px){.bande{flex-direction:column;align-items:flex-start}.versions{width:100%;min-width:0}.versions button{font-size:13px;padding-inline:5px}.marque small span{display:none}nav{gap:13px}nav a:not(#pupitre):not(#notions){display:none}}
 @media(max-width:650px){.versions time{font-size:12px}.versions{gap:1px;display:grid;grid-template-columns:.92fr .76fr 1fr 1.35fr}.versions button{font-size:clamp(10px,2.95vw,13px);padding:10px 2px}.revue{padding:19px;flex-direction:column;align-items:start;gap:15px}.revue h2{font-size:22px}.ressources{margin-top:25px}}
+.titreLecture{display:flex;gap:10px;align-items:flex-start;flex-direction:column}
+#sync{display:flex;align-items:center;gap:9px;font-weight:760;color:#0a5c4d;font-size:15px;background:#d4eae2;border-radius:10px;padding:9px 14px}
+#sync:hover,#sync[aria-pressed=true]{background:var(--encre);color:var(--blanc)}
+#cmdSync{display:flex;justify-content:space-evenly;align-items:center;flex-wrap:wrap;padding:8px;gap:4px;border-bottom:1px solid #333;color:#fff;flex:none}
+#cmdSync button{background:#182531;border-radius:9px;min-height:37px;padding:5px 10px;font-size:14px;font-weight:700}
+#cmdSync button:hover{background:#324859}
+#delta{color:#ffb454;font-size:14px;font-variant-numeric:tabular-nums;min-width:46px;text-align:center}
+#guideSync{position:absolute;left:0;width:15px;height:4px;transform:translateY(-50%);background:#ffb454;z-index:1}
+.synchro .carnet{background:black;border-color:#243741;color:white}
+.synchro .onglets,.synchro .suivi{display:none}
+.synchro .carnet #texte{inset:0;overflow:hidden}
+.synchro #paroles{scrollbar-width:none;padding:0 18px 0;mask-image:linear-gradient(transparent,#000 16%,#000 76%,transparent)}
+.synchro #paroles:after{content:"";display:block;height:80%}
+.synchro #paroles h3{display:none}
+.synchro #paroles .paragraphe{background:none;font:500 var(--lecture,30px)/1.4 var(--titre);color:#bbb;padding:0 9px;margin-bottom:.55em;overflow-wrap:anywhere}
+.synchro #paroles .paragraphe[aria-current=true]{color:#fffaf2}
+.synchro #paroles mark.actif{background:none;color:#ffb454}
+.synchro #paroles .paragraphe:has(~ [aria-current=true]){color:#777}
+.synchro .salle{--panneau:clamp(368px,35vw,540px)}
+.synchro .entete,.synchro .titreLecture h1{display:none}
+.synchro .bande{margin:16px 0}
+.synchro .couple .quiz,.synchro .couple #seul{display:none}
+.synchro .couple #tel{background:var(--sable);color:var(--encre);border:none}
+@media(max-width:940px){.synchro .salle{display:flex;flex-direction:column;gap:12px}.synchro .gauche{display:contents}.synchro .carnet{order:1;height:clamp(285px,45dvh,470px)}.synchro .scene-actuelle,.synchro .couple,.synchro #indication{order:2}.synchro .bande{gap:8px;margin:9px 0}.synchro #paroles .paragraphe{font-size:var(--lecture,24px)}}

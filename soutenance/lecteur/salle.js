@@ -8,6 +8,7 @@ const heure=(s,arrondi=false)=>{let n=arrondi?Math.round(s):Math.floor(s);return
 const active=(el,b)=>el.setAttribute('aria-pressed',String(b))
 const icone=(id,nom)=>$(id).querySelector('use').setAttribute('href','#'+nom)
 const lien=new URL(location.href)
+let synchronise=false,deltaTexte=0
 let version,partie,chap=-1,scene=-1,instant=-1,mot=-1,question=0,mode='plan',repetition=false,cc=false,ancienSon=false
 let prochain=0,masque,decompte,raf=0
 const nomVersion={court:'Synthèse',oral:'Oral',integral:'Version détaillée',defense:'Projet et cours'}
@@ -50,6 +51,7 @@ function definirPosition(t,demarrer=false){
  if(demarrer&&film.paused)lire()
 }
 function onglet(nom){
+ if(synchronise&&nom!=='texte')syncActiver(false)
  mode=nom
  if(mode==='jury'){
    film.pause()
@@ -68,6 +70,12 @@ function centrer(force=false){
  const el=$('ligne'+instant),P=$('paroles'),w=el?.querySelector('.actif')||el
  if(!w)return
  const pos=w.getBoundingClientRect(),cad=P.getBoundingClientRect()
+ if(synchronise){
+   const point=pos.top-cad.top+(w===el?Math.min(28,pos.height/2):pos.height/2)
+   const cible=point-cad.height*.34
+   P.scrollBy({top:cible,behavior:'instant'})
+   return
+ }
  if(force||pos.top<cad.top+15||pos.bottom>cad.bottom-28){
    const delta=pos.top-cad.top-(w===el?8:P.clientHeight*.32)
    P.scrollBy({top:delta,behavior:force||mouvement.matches?'instant':'smooth'})
@@ -131,6 +139,7 @@ function changer(v,t=0,demarrer=false){
  film.load()
  if(demarrer)lire()
  if(mode==='jury')onglet('plan')
+ if(synchronise)requestAnimationFrame(()=>centrer(true))
  if(location.protocol!=='file:'){
    const u=new URL(location.href);u.searchParams.set('v',v);if(t)u.searchParams.set('t',t);else u.searchParams.delete('t')
    history.replaceState(null,'',u)
@@ -165,15 +174,17 @@ function maj(t){
    $('suivant').disabled=p===partie.plans.length-1
    $('precedent').disabled=p===0&&t<.25
  }else $('precedent').disabled=p===0&&t<.25
- if(i!==instant){
+ const tempsTexte=synchronise?Math.max(0,t+deltaTexte):t
+ const ix=synchronise?get(tempsTexte,partie.prises):i
+ if(ix!==instant){
    $('m'+instant+'-'+mot)?.classList.remove('actif')
    $('ligne'+instant)?.removeAttribute('aria-current')
-   instant=i;mot=-1
+   instant=ix;mot=-1
    $('ligne'+instant).setAttribute('aria-current','true')
    centrer()
  }
- let mots=model.cues[a.nom].mots,q=t-a.voix
- let j=mots.findLastIndex(m=>m[1]<=q)
+ let mots=model.cues[partie.prises[ix].nom].mots,q=t-a.voix
+ let j=mots.findLastIndex(m=>m[1]<=tempsTexte-partie.prises[ix].voix)
  if(mot!==j){
    $('m'+instant+'-'+mot)?.classList.remove('actif')
    mot=j;$('m'+instant+'-'+mot)?.classList.add('actif')
@@ -312,6 +323,7 @@ onglets.forEach((b,i)=>{
 })
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&ecran.classList.contains('agrandi')){plein();return}
+ if($('association')?.open)return
  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,summary,textarea')||e.defaultPrevented)return
  if(e.key===' '&&e.target.closest('button,a'))return
  const agir={' ':lire,'k':lire,'f':plein,'m':()=>$('audio').click(),'c':sousTitres,'arrowright':()=>definirPosition(film.currentTime+5),'arrowleft':()=>definirPosition(film.currentTime-5)}
@@ -332,3 +344,82 @@ window.liaisonOral={
   if(k==='replay')definirPosition(partie.plans[scene].debut,true)
  }
 }
+
+// L'horloge du lecteur reste la seule référence pour le texte et la projection.
+let projecteur=null,voile=false,dernierEtat=0,tailleSync=innerWidth<=940?24:30
+const origineProjection=location.protocol==='file:'?'*':location.origin
+function syncActiver(on){
+ synchronise=on
+ document.body.classList.toggle('synchro',on)
+ active($('sync'),on)
+ $('sync').querySelector('span').textContent=on?'Quitter le prompteur':'Vidéo + prompteur'
+ $('cmdSync').hidden=$('guideSync').hidden=$('projectionContinue').hidden=!on
+ if(on){
+   $('defile').checked=true
+   onglet('texte')
+   maj(film.currentTime)
+   requestAnimationFrame(()=>centrer(true))
+ }else{
+   $('paroles').style.removeProperty('padding-top')
+   if(projecteur&&!projecteur.closed)projecteur.close()
+   projecteur=null;voile=false
+   maj(film.currentTime);centrer(true)
+ }
+ if(location.protocol!=='file:'){
+  const url=new URL(location.href)
+  if(on)url.searchParams.set('sync','1');else url.searchParams.delete('sync')
+  history.replaceState(null,'',url)
+ }
+}
+function caler(){
+ const p=$('paroles')
+ if(!synchronise||!p.clientHeight)return
+ p.style.paddingTop=(p.clientHeight*.34)+'px'
+ $('guideSync').style.top=(p.offsetTop+p.clientHeight*.34)+'px'
+ centrer(true)
+}
+function reglageSync(taille,decalage){
+ tailleSync=Math.max(19,Math.min(62,tailleSync+taille))
+ deltaTexte=Math.max(-3,Math.min(3,Math.round((deltaTexte+decalage)*10)/10))
+ $('paroles').style.setProperty('--lecture',tailleSync+'px')
+ $('delta').textContent=(deltaTexte>0?'+':'')+deltaTexte.toFixed(1).replace('.',',')+' s'
+ maj(film.currentTime);caler()
+}
+$('moins').onclick=()=>reglageSync(-3,0)
+$('plus').onclick=()=>reglageSync(3,0)
+$('avanceTexte').onclick=()=>reglageSync(0,.2)
+$('retardTexte').onclick=()=>reglageSync(0,-.2)
+$('sync').onclick=()=>{syncActiver(!synchronise);caler();$('sync').blur()}
+new ResizeObserver(caler).observe($('paroles'))
+document.fonts.ready.then(caler)
+function suivreFilm(saut=false){
+ if(!projecteur||projecteur.closed)return
+ const s=window.liaisonOral.voir()
+ const type=film.ended?'questions':!$('couverture').hidden?'intro':'film'
+ projecteur.postMessage({canal:'bpe-scene',acte:'etat',donnee:{version,type,masque:voile,temps:s.t,fin:s.max,joue:s.play,vitesse:s.rate,envoi:Date.now(),saut}},origineProjection)
+ dernierEtat=performance.now()
+}
+$('projectionContinue').onclick=()=>{
+ if(projecteur&&!projecteur.closed){projecteur.focus();suivreFilm(true);return}
+ // La voix est coupée sur le lecteur et le projecteur pendant la présentation.
+ film.muted=true;son();voile=false
+ projecteur=window.open('projecteur.html','_blank','popup,width=1280,height=780')
+ if(!projecteur)informer('Autorise l’ouverture de la fenêtre du jury dans ton navigateur.')
+}
+addEventListener('message',e=>{
+ if(!projecteur||e.source!==projecteur||origineProjection!=='*'&&e.origin!==origineProjection||e.data?.canal!=='bpe-scene')return
+ let {acte,donnee}=e.data
+ if(acte==='pret'){suivreFilm(true);return}
+ if(acte==='erreur')informer('Le projecteur ne parvient pas à lire le film.')
+ if(acte==='fin'){projecteur=null;return}
+ if(acte!=='touche')return
+ if([' ','p'].includes(donnee))lire()
+ if(['arrowright','pagedown'].includes(donnee))passer(1)
+ if(['arrowleft','pageup'].includes(donnee))passer(-1)
+ if(donnee==='r')window.liaisonOral.commande('replay')
+ if(donnee==='b'){voile=!voile;suivreFilm()}
+})
+for(const ev of ['play','playing','pause','waiting','seeked','loadedmetadata','ratechange','ended','emptied'])film.addEventListener(ev,()=>suivreFilm(ev==='seeked'))
+film.addEventListener('timeupdate',()=>{if(performance.now()-dernierEtat>650)suivreFilm()})
+window.addEventListener('pagehide',()=>{if(projecteur&&!projecteur.closed)projecteur.close()})
+if(lien.searchParams.get('sync')==='1'){syncActiver(true);caler()}

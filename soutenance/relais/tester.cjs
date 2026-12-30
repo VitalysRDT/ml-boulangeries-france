@@ -29,7 +29,7 @@ async function essai(){
   for(let type of ['scene','index']){
    await pc.goto(base+type+'.html?v=defense',{waitUntil:'domcontentloaded'})
    await pc.waitForFunction(()=>document.querySelector('video').readyState>=1)
-   if(type==='index')await pc.click('#exercice')
+   if(type==='index'){await pc.click('#sync');await pc.click('#exercice')}
    await pc.click('#tel');await pc.click('#montrerTel')
    await pc.waitForFunction(()=>document.querySelector('#codeTel canvas').width>200)
    await pc.addScriptTag({path:jsqr})
@@ -60,6 +60,19 @@ async function essai(){
     await tel.context().setOffline(false)
     await tel.waitForFunction(()=>document.getElementById('origine').textContent.includes('Synchronisé'))
     console.log('Coupure et reprise automatiques OK')
+   }
+   if(type==='index'){
+    await tap('action')
+    await pc.waitForFunction(()=>document.querySelector('video').paused)
+    await pc.locator('#vitesse').selectOption('1.25')
+    await pc.evaluate(()=>{const a=document.getElementById('position');a.value=752.32;a.dispatchEvent(new Event('input'))})
+    await pc.waitForFunction(()=>!document.querySelector('video').seeking)
+    await tel.waitForFunction(()=>Math.abs(window.lectureML.temps()-752.32)<.12)
+    await tap('action')
+    await pc.waitForFunction(()=>document.querySelector('video').currentTime>754.3)
+    const av=await pc.locator('video').evaluate(v=>v.currentTime),ph=await tel.evaluate(()=>window.lectureML.temps()),ap=await pc.locator('video').evaluate(v=>v.currentTime)
+    assert(Math.abs((av+ap)/2-ph)<.5)
+    console.log('Téléphone synchronisé après un saut à 12:32 et une reprise à 1,25×')
    }
    await pc.click('#tel');await pc.click('#couperTel')
    await tel.waitForFunction(()=>document.getElementById('origine').textContent.includes('Autonome'))
