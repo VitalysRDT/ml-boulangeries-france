@@ -4,7 +4,10 @@ const dossier=path.resolve(process.env.ORAL_CACHE||'../cache')
 const web=path.resolve(process.argv[2]||path.join(dossier,'web'))
 fs.mkdirSync(web,{recursive:true})
 for(const [id,nom] of Object.entries({couverture:'couverture-875',fin:'fin-821',stack:'stack-897',reglage:'reglage-961',regions:'regions-920',importance:'importance-930'})){
- fs.copyFileSync(path.join(dossier,'photos-2560',nom+'.jpg'),path.join(web,id+'.jpg'))
+ const src=path.join(dossier,'photos-2560',nom+'.jpg')
+ const sortie=path.join(web,id+'.jpg')
+ if(fs.existsSync(src))fs.copyFileSync(src,sortie)
+ if(!fs.existsSync(sortie))throw new Error('Illustration absente '+id)
 }
 for(const nom of fs.readdirSync('soutenance/lecteur')){
  if(/\.(js|html|css|svg)$/.test(nom))fs.copyFileSync(path.join('soutenance/lecteur',nom),path.join(web,nom))

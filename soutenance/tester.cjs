@@ -12,7 +12,7 @@ async function tester(){
    p.on('pageerror',e=>{erreurs.push(String(e));console.log('JS',e.message)})
    p.on('response',r=>{if(r.status()>=400)erreurs.push(r.status()+' '+r.url())})
    p.setDefaultTimeout(18000)
-   await p.goto(url,{waitUntil:'domcontentloaded'})
+   await p.goto(url.split('?')[0]+'?v=oral',{waitUntil:'domcontentloaded'})
    const wait=fn=>p.waitForFunction(fn)
    await wait(()=>document.getElementById('film').readyState>=1)
    await p.evaluate(()=>document.fonts.ready)
@@ -45,7 +45,7 @@ async function tester(){
    await cli('#reponse > summary')
    await snap('jury')
    assert(await p.locator('#voixJury').evaluate(el=>el.paused))
-   for(let j=0;j<24;j++){
+   for(let j=0;j<40;j++){
     assert((await p.locator('#question').innerText()).endsWith('?'))
     assert((await p.locator('#corrige').textContent()).length>70)
     await p.locator('#apresQ').evaluate(el=>el.click())

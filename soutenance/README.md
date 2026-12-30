@@ -1,6 +1,6 @@
 # Une commune a-t-elle une boulangerie ?
 
-[Ouvrir la salle de répétition](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Diaporama](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Diaporama.pdf) · [Conducteur et questions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Repetition.pdf)
+[Ouvrir la salle de répétition](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Diaporama](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Projet-et-cours.pdf) · [Conducteur et questions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Notions-et-oral.pdf)
 
 ## Utiliser le film
 
@@ -9,22 +9,31 @@ La simulation part des deux erreurs étudiées dans la [section 7 du carnet prin
 | Version | Durée | Contenu |
 | --- | --- | --- |
 | [Synthèse](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=court) | 5 min | Question, hypothèse, comparaison, échec, test et limites |
-| [Oral](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=oral) | 7 min 56 | Version de référence du conducteur et du diaporama |
+| [Oral](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=oral) | 7 min 56 | Version courte du conducteur et du diaporama |
 | [Détaillée](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=integral) | 10 min 40 | Contrôles, profils, réglages, résultats régionaux et importance par permutation |
+| [Projet et cours](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=defense) | 12 min 57 | Notions mobilisées, seuils, courbes, réglages et dix variantes comparées |
 
 - Le plan permet de rejoindre un chapitre. Les flèches sous le lecteur changent de passage.
 - Dans le prompteur, un clic sur un mot repositionne le film. Le réglage de vitesse conserve la synchronisation.
 - « Répéter sans voix » coupe la narration. Il est possible de marquer une pause à la fin de chaque passage.
-- L’onglet « Jury » propose 24 questions fictives. Le chronomètre démarre après la voix. Le site ne sollicite pas le microphone et ne fait aucune évaluation automatisée.
+- L’onglet « Jury » propose 40 questions fictives. Le chronomètre démarre après la voix. Le site ne sollicite pas le microphone et ne fait aucune évaluation automatisée.
 - Les touches K, C, M et F pilotent la lecture, les sous-titres, le son et le plein écran. Les flèches gauche et droite déplacent la vidéo de cinq secondes.
-- Pour une projection, les pages 1 à 23 du diaporama couvrent l’oral et les pages 24 à 27 servent de réserve.
+- Le diaporama de la version enrichie comporte 43 vues. Dans celui de 7 min 56, les pages 24 à 27 sont en réserve.
+
+## Vérifier les notions du cours
+
+Le lecteur démarre sur [Projet et cours](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=defense). Les 65 prises du montage enrichi incluent 18 passages créés pour expliquer la démarche, les hypothèses et les limites. Le texte et les temps de référence sont conservés dans `complements.txt` et `conducteur.json`. Les 48 renvois de `couverture.txt` associent chaque point à une prise, aux pages du support et aux cellules du carnet.
+
+L’[index des notions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/notions.html) donne accès à 42 exemples de réponses audio pour réviser les six chapitres. Il distingue les outils effectivement employés des notions utiles pour la discussion. Les méthodes sans essai mesuré, comme KNN ou DBSCAN, ne sont pas ajoutées au tableau des résultats.
+
+La page 87 du support 02 donne les objectifs de présentation. La consigne, pages 8 à 10, précise les éléments à traiter dans les carnets. Le chapitre 06 est annoncé dans le plan du support 01. Les réseaux de neurones et le traitement du langage sont proposés en travail autonome.
 
 ## Présenter les animations à son rythme
 
 [Ouvrir le pupitre](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/scene.html?v=oral). Sur un écran unique, le pupitre affiche le texte, les visuels et les temps. Pour une projection, choisir un bureau étendu, ouvrir l’écran du jury et déplacer cette seconde fenêtre sur le vidéoprojecteur. La fenêtre de projection reçoit les positions vidéo et les commandes d’affichage. Les annotations du pupitre restent privées.
 
 - La page d’accueil et les remerciements montrent une maquette en WebGL. Un glissement sur la boutique modifie le point de vue. Une image de secours est prévue en l’absence de WebGL.
-- Le montage principal permet d’avancer par 43 prises de parole ou par 21 passages. Chaque animation se maintient sur sa dernière image utile. La narration est désactivée.
+- Le montage de 7 min 56 permet d’avancer par 43 prises de parole ou par 21 passages. Chaque animation se maintient sur sa dernière image utile. La narration est désactivée.
 - La barre d’espace et la flèche droite lancent la suite. La flèche gauche revient en arrière. R rejoue la prise, P suspend le chrono, B masque la projection et F active le plein écran dans la fenêtre concernée.
 - Les quatre visuels de réserve et les pauses sont exclus des temps. Le bilan par chapitre s’exporte en CSV sur le poste de la personne qui répète. Le chrono mesure la durée active des étapes, sans microphone.
 - Les commandes du projecteur utilisent la communication entre deux fenêtres du même navigateur. Elles ne nécessitent ni compte, ni envoi de notes, ni serveur lorsque le dossier entier est extrait localement.
@@ -35,7 +44,23 @@ Les chiffres proviennent des [données communales](https://github.com/VitalysRDT
 
 Le scénario, les animations et le lecteur ont été préparés avec l’aide de Codex. Gemini 3.8 Flash TTS produit la voix de présentation Orus et la voix de questionnement Kore. Le film n’utilise aucun enregistrement du candidat ou de son enseignant. Les repères de parole ont été vérifiés par transcription locale et par écoute. Les questions et leurs réponses servent à l’entraînement.
 
-## Reconstruire les supports
+## Reproduire le lecteur et contrôler la publication
+
+Les quatre montages, les PDF et les enregistrements Gemini sont des fichiers de publication. Avec les branches `cours` et `gh-pages` dans des dossiers voisins, lancer depuis la racine de la branche `cours` les commandes suivantes. La variable `ORAL_PUBLICATION` permet de préciser un autre chemin vers le dossier de publication complet. Les fichiers médias sont réutilisés sans appel de synthèse vocale.
+
+```bash
+npm ci
+python -m pip install -r soutenance/requirements.txt
+python soutenance/site.py
+python soutenance/notions.py --verifier
+node soutenance/tester.cjs
+node soutenance/tester-scene.cjs
+node soutenance/tester-notions.cjs
+```
+
+Le contrôle compare les 65 passages, les 242 sous-titres du montage enrichi, les liens PDF et les 42 réponses. Il vérifie aussi les chapitres, les formats, les minutages et les fichiers des questions. Les trois tests du lecteur couvrent les quatre versions et le fonctionnement hors ligne.
+
+## Reproduire les trois premières versions
 
 Suivre d’abord la préparation des dépôts voisins, de Python et de Node dans le [guide du cours](../README.md). Les fichiers prêts à lire sont disponibles dans le répertoire `cours/soutenance` de la branche `gh-pages`. Pour travailler hors ligne, garder ce dossier intact et ouvrir son fichier `index.html`.
 
@@ -81,4 +106,4 @@ node soutenance/tester.cjs
 node soutenance/tester-scene.cjs
 ```
 
-La vérification des exports contrôle le nombre d’images, les horodatages, la durée de la voix, les huit chapitres et les pistes de sous-titres. Les trois versions partagent les mêmes plans encodés. Le lecteur est testé sur quatre largeurs, avec le prompteur, les changements de durée, les questions et la pause de répétition. Les seuls fichiers web à publier sont dans `../cache/web`.
+La vérification des exports contrôle le nombre d’images, les horodatages, la durée de la voix, les huit chapitres et les pistes de sous-titres. Les trois versions partagent les mêmes plans encodés. Le lecteur est testé sur quatre largeurs, avec le prompteur, les changements de durée, les questions et la pause de répétition. Pour cette reconstruction, conserver les médias supplémentaires de la version Projet et cours dans `ORAL_PUBLICATION`. Les seuls fichiers web à publier sont dans `../cache/web`.

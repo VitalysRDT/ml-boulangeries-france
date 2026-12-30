@@ -1,0 +1,49 @@
+# support | pages | prise | notion | preuve dans le carnet
+1|12-25|binaire|Apprentissage supervisé, unité d’observation, classification binaire et étiquette|01 · 4 et 9
+1|26-27|centres|Apprentissage sans cible, regroupement et inertie|01 · 14
+1|32-33|question|Question de départ et comparaison à la population seule|01 · ` 1
+1|18-20|limite|Limites de l’inventaire et transfert à une nouvelle zone|01 · ` 8
+2|13-18|question|Hypothèse, problème à résoudre et référence simple|01 · ` 1
+2|22-27 et 53-55|sources|Jointure, vérification des zéros et fuite de cible|01 · 4
+2|35-44|ouest|Échantillon de test indépendant et séparation géographique|01 · 5-6
+2|23-34|atypique|Distribution, médiane et contrôle des valeurs extrêmes|01 · 7 et 13
+2|42-48|pearson|Corrélation de Pearson et effet non linéaire de la population|01 · 8 et 12
+2|49-50|emploi|Construction du ratio d’emploi et limites de l’interprétation causale|01 · 9 et 11
+2|23-27 et 54-55|missing|Variables numériques et catégorielles, revenus non diffusés et imputation|01 · 7 et 17
+2|56-65|transform|Apprentissage du pipeline dans le pli et réutilisation en validation|01 · 17
+2|59-65|echelle|Centrage, réduction et encodage one-hot des catégories|01 · 17
+2|70-74|plis|Validation croisée imbriquée et plis communs aux familles|01 · 16 et 21-23
+2|76-85|optimiser|Recherche sur grille, coordonnées parallèles et réglage de quatre paramètres|01 · 19 et 26-27
+2|80-82|importance|Importance d’une variable par permutation dans ce modèle|01 · 35
+2|86-87|foret|Épreuve géographique, interprétation et maintien du choix initial|01 · 29-30
+3|7-14|dummy|Déséquilibre, classe majoritaire et limite de l’exactitude|01 · 7 et 16
+3|15-18|f1|Classe positive, précision, rappel et moyenne harmonique|01 · 16 et 28
+3|19-24|seuils|Seuil de décision et compromis précision-rappel hors pli|01 · 28
+3|25-28|aire|Courbe ROC, taux de faux positifs et aire sous la courbe|01 · 28
+3|15-18 et 35-38|matrice|Matrice de confusion et lecture des erreurs sur le test|01 · 31
+3|35-38|tranche|Analyse par taille de population et par région|01 · 32-33
+3|35-38|retour|Fausse alerte et présence manquée sur deux cas choisis|01 · 34
+4|32|modeles|Logistique à une variable, enrichissement et degré deux|01 · 17-19
+4|38-43 et 46-49|penalite|Sigmoïde, perte logarithmique, effet du coefficient de régularisation et de C|01 · 17 et 26
+4|33-36|courbes|Courbes d’apprentissage, taille des données et surapprentissage|01 · 25
+4|36-37|biais|Sous-apprentissage, biais et variance|01 · 25
+5|6-13 et 17-21|bagging|Décisions des arbres, tirage avec remise et diversité de la forêt|01 · 18
+5|14-26|gradient|Corrections successives par gradient, taux et histogrammes|01 · 17-19
+5|27-29|stack|Empilement, prédictions hors pli et méta-modèle|01 · 18
+5|9 et 24-26|regle|Étapes, feuilles, effectifs minimaux et réentraînement complet|01 · 26-27
+5|30-32|comparatif|Dix variantes sur les mêmes données et les mêmes indicateurs|01 · 23 et 29
+6|12-22|centres|K-means, centres, distance, initialisations et inertie|01 · 14
+6|8-10|axes|ACP descriptive, orthogonalité et variance expliquée|01 · 14-15
+6|14-26|profils|Comparaison des profils et de la présence après regroupement|01 · 14-15
+6|8-10|echec|ACP avant la classification et perte de signal prédictif|02 · 9 et 12-13
+P|8|colonnes|Dix entrées numériques et deux catégories, valeurs manquantes|01 · 7 et 9
+P|8|retrait|Sélection de variables, comparaison par retrait et hypothèses|02 · 9-13
+P|8|clusters|Exploration non supervisée et relation des groupes avec la cible|01 · 14-15
+P|9-10|interne|Validation imbriquée, stratification et réentraînement|01 · 16 et 21-23
+P|10|echantillons|Sous-échantillonnage et suréchantillonnage dans l’apprentissage|02 · 10-13
+P|10|echec|Essai écarté et rôle du second carnet|02 · 9-13
+P|10|choix|Sélection avant le test et prudence sur l’avance observée|01 · 23-24 et 26
+P|10|optimiser|Graphe en coordonnées parallèles et réajustement|01 · 26-27
+P|9-10|comparatif|Comparaison de tous les modèles sur le test indépendant|01 · 29-30
+P|3 et 9|bilan|Bénéfice, fausses alertes et limites du résultat|01 · 29 et 31-34
+P|3|limite|Ce que j’ai appris et ce qui reste à vérifier|01 · ` 8

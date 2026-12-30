@@ -11,7 +11,7 @@ async function test(){
  let p=await b.newPage({viewport:{width:1500,height:920}})
  for(let pg of [p])pg.on('pageerror',e=>{console.error(e);erreurs.push(e.message)})
  try{
-  await p.goto(site,{waitUntil:'domcontentloaded'})
+  await p.goto(site.split('?')[0]+'?v=oral',{waitUntil:'domcontentloaded'})
   await p.locator('#pupitre').click()
   await p.waitForFunction(()=>document.querySelector('#apercu').readyState>=1)
   await p.evaluate(()=>document.fonts.ready)
