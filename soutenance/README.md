@@ -19,6 +19,16 @@ La simulation part des deux erreurs étudiées dans la [section 7 du carnet prin
 - Les touches K, C, M et F pilotent la lecture, les sous-titres, le son et le plein écran. Les flèches gauche et droite déplacent la vidéo de cinq secondes.
 - Pour une projection, les pages 1 à 23 du diaporama couvrent l’oral et les pages 24 à 27 servent de réserve.
 
+## Présenter les animations à son rythme
+
+[Ouvrir le pupitre](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/scene.html?v=oral). Sur un écran unique, le pupitre affiche le texte, les visuels et les temps. Pour une projection, choisir un bureau étendu, ouvrir l’écran du jury et déplacer cette seconde fenêtre sur le vidéoprojecteur. La fenêtre de projection reçoit les positions vidéo et les commandes d’affichage. Les annotations du pupitre restent privées.
+
+- La page d’accueil et les remerciements montrent une maquette en WebGL. Un glissement sur la boutique modifie le point de vue. Une image de secours est prévue en l’absence de WebGL.
+- Le montage principal permet d’avancer par 43 prises de parole ou par 21 passages. Chaque animation se maintient sur sa dernière image utile. La narration est désactivée.
+- La barre d’espace et la flèche droite lancent la suite. La flèche gauche revient en arrière. R rejoue la prise, P suspend le chrono, B masque la projection et F active le plein écran dans la fenêtre concernée.
+- Les quatre visuels de réserve et les pauses sont exclus des temps. Le bilan par chapitre s’exporte en CSV sur le poste de la personne qui répète. Le chrono mesure la durée active des étapes, sans microphone.
+- Les commandes du projecteur utilisent la communication entre deux fenêtres du même navigateur. Elles ne nécessitent ni compte, ni envoi de notes, ni serveur lorsque le dossier entier est extrait localement.
+
 ## Sources et montage
 
 Les chiffres proviennent des [données communales](https://github.com/VitalysRDT/ml-boulangeries-france/tree/2923fa6c2822fc8d2bc62537b1729719539cbf94/data) et des [résultats enregistrés](https://github.com/VitalysRDT/ml-boulangeries-france/tree/2923fa6c2822fc8d2bc62537b1729719539cbf94/resultats). Le film conserve la [décision prise avant l’ouverture du test](https://github.com/VitalysRDT/ml-boulangeries-france/blob/907b5b55ceeb7defa24560e8f372a922a155a55e/resultats/README.md). La carte utilise les positions des mairies. Les villages et la boutique sont des maquettes illustratives originales. Le nuage montre 2 400 communes échantillonnées parmi les 27 912 communes du développement.
@@ -68,6 +78,7 @@ node soutenance/capture.cjs photos 2560 couverture affiche ouverture:0.966 enigm
 python soutenance/supports.py
 python soutenance/site.py
 node soutenance/tester.cjs
+node soutenance/tester-scene.cjs
 ```
 
 La vérification des exports contrôle le nombre d’images, les horodatages, la durée de la voix, les huit chapitres et les pistes de sous-titres. Les trois versions partagent les mêmes plans encodés. Le lecteur est testé sur quatre largeurs, avec le prompteur, les changements de durée, les questions et la pause de répétition. Les seuls fichiers web à publier sont dans `../cache/web`.

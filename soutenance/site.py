@@ -1,7 +1,7 @@
 """Construire un lecteur statique. Les sous-titres fonctionnent aussi en ouvrant l'index sans serveur."""
 from voix import R,CACHE
 from pathlib import Path
-import os,json,shutil
+import os,json,shutil,subprocess
 site=CACHE/'web';site.mkdir(exist_ok=True)
 D=json.loads((CACHE/'montage.json').read_text())
 d={'plans':D['plans'],'titres':D['chapitres'],'cues':{},'versions':D['versions']}
@@ -21,4 +21,5 @@ for police,dest in [('manrope','manrope'),('source-serif-4','serif')]:
 (site/'polices.txt').write_text('\n\n'.join(lic))
 shutil.copyfile(CACHE/'photos-2560'/'affiche-875.jpg',site/'affiche.jpg')
 assert len(list((site/'jury').glob('*.mp3')))==len(D['plans'])==24
+subprocess.run(['node','soutenance/construire-scene.cjs',str(site)],check=True)
 print('Lecteur prêt dans',site)

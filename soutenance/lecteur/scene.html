@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b212d">
+<title>Pupitre · Une commune a-t-elle une boulangerie ?</title>
+<link rel="icon" href="epi.svg" type="image/svg+xml">
+<link rel="stylesheet" href="scene.css">
+<script src="deroule.js" defer></script>
+<script src="scene.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+ <a class="marque" href="index.html" id="studio"><span aria-hidden="true">‹</span> Retour au studio</a>
+ <div class="titre"><img alt="" src="epi.svg" width="32" height="32">Pupitre de soutenance</div>
+ <div class="ouverture"><i id="connexion"></i><button id="projeter">Ouvrir l’écran du jury ↗</button></div>
+</header>
+<div id="alerte" hidden role="alert"></div>
+<section class="configuration" aria-label="Configuration">
+ <label>Durée de référence<select id="version"><option value="court">Synthèse · 5 min</option><option value="oral" selected>Oral · 7 min 56</option><option value="integral">Détaillée · 10 min 40</option></select></label>
+ <label>Avancer par<select id="pas"><option value="prises">Prise de parole</option><option value="plans">Passage</option></select></label>
+ <label>Animation<select id="vitesse"><option value=".7">0,7×</option><option value=".85">0,85×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option></select></label>
+ <div class="options"><button id="pause" disabled>Pause</button><button id="masque" aria-pressed="false">Écran noir</button><button id="bilan" disabled>Bilan</button></div>
+</section>
+<div class="corps">
+ <div class="films">
+  <div class="image" id="image">
+   <video id="apercu" preload="metadata" playsinline muted aria-label="Aperçu silencieux du visuel projeté"></video>
+   <img alt="Visuel de la soutenance" id="fixe" src="couverture.jpg">
+   <div id="noir" hidden>Écran du jury masqué</div>
+   <button id="agrandir" title="Agrandir le visuel sur cet écran" aria-label="Plein écran local"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+   <div id="progres"></div>
+  </div>
+  <div class="etat"><span id="etat">En attente</span><span id="detail"></span></div>
+  <div class="commandes">
+   <button id="arriere" aria-label="Précédent" title="Précédent (flèche gauche)" disabled>←</button>
+   <button id="rejouer" title="Rejouer l’animation (R)" disabled>Rejouer</button>
+   <button id="next">Commencer <span>→</span></button>
+  </div>
+ </div>
+ <section id="notes">
+  <div class="temps"><div><small>Temps de parole</small><time id="chrono">0:00</time></div><div><small id="repere">Objectif indicatif</small><time id="cible">7:56</time></div></div>
+  <div id="feuille">
+    <div class="numero" id="numero">Avant de commencer</div>
+    <h1 id="sujet">Les notes restent ici.</h1>
+    <div id="discours" tabindex="0"></div>
+  </div>
+  <div id="futur"></div>
+ </section>
+</div>
+<div class="raccourcis"><span><kbd>→</kbd> ou <kbd>Espace</kbd> Avancer</span><span><kbd>←</kbd> Revenir</span><span><kbd>R</kbd> Rejouer</span><span><kbd>P</kbd> Pause</span><span><kbd>B</kbd> Écran noir</span><span><kbd>F</kbd> Plein écran</span></div>
+<section class="programme">
+ <div class="rubrique"><h2>Rejoindre un chapitre</h2><button id="reset">Nouvel essai</button></div>
+ <div id="chapitres"></div>
+</section>
+<section class="reserve">
+ <h2>Visuels en réserve</h2>
+ <p>En cas de question, affiche le graphique demandé. Le chronomètre s’arrête pendant la consultation.</p>
+ <div id="reserves"></div>
+</section>
+<footer>Affichage silencieux. Les durées servent de repères pour les répétitions. Le temps de passage officiel reste à confirmer.</footer>
+</main>
+<dialog id="resultats">
+ <form method="dialog"><button class="fermer" aria-label="Fermer">×</button></form>
+ <h2>Bilan de la répétition</h2>
+ <p id="total"></p>
+ <div class="leg"><strong>Temps passé</strong><span>Film de référence</span></div>
+ <div id="barres"></div>
+ <p id="analyse"></p>
+ <small>Les pauses et les visuels de réserve sont exclus. Les reprises s’ajoutent au temps du chapitre concerné. Aucun son n’est enregistré.</small>
+ <div class="actions"><button id="export">Exporter les temps</button><button id="reprendre">Retour au pupitre</button></div>
+</dialog>
+<dialog id="effacer">
+ <h2>Repartir de l’ouverture ?</h2>
+ <p>Le temps de cet essai sera remis à zéro.</p>
+ <div class="actions"><button id="annuler">Garder l’essai</button><button id="valider">Nouvel essai</button></div>
+</dialog>
+</body></html>

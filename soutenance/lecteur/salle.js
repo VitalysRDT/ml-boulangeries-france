@@ -114,7 +114,7 @@ function changer(v,t=0,demarrer=false){
  chap=scene=instant=mot=-1
  $('position').max=partie.duree;$('duree').textContent=heure(partie.duree,true)
  for(const b of versions)active(b,b.dataset.v===v)
- $('mp4').href=v+'.mp4';$('mp4').download='Soutenance-'+v+'-HD.mp4'
+ $('pupitre').href='scene.html?v='+v; $('mp4').href=v+'.mp4';$('mp4').download='Soutenance-'+v+'-HD.mp4'
  $('srt').href=v+'.srt';$('srt').download='Soutenance-'+v+'.fr.srt'
  $('infoFilm').textContent=nomVersion[v]+' · '+heure(partie.duree,true)+' · MP4'
  $('infoCC').textContent=nomVersion[v]+' · SRT'
