@@ -1,0 +1,418 @@
+1
+00:00:00,900 --> 00:00:04,235
+Bonjour. Je vais commencer
+par vous présenter deux communes.
+
+2
+00:00:04,260 --> 00:00:09,115
+À gauche, La Vernelle,
+dans l’Indre, avec 799 habitants.
+
+3
+00:00:09,140 --> 00:00:13,955
+À droite, Mittainvilliers-Vérigny,
+en Eure-et-Loir. 801 habitants.
+
+4
+00:00:14,233 --> 00:00:19,030
+Deux habitants d’écart. Pourtant,
+dans une seule de ces deux communes,
+
+5
+00:00:19,055 --> 00:00:20,817
+l’Insee recense une boulangerie.
+
+6
+00:00:20,842 --> 00:00:23,608
+Si vous deviez choisir,
+laquelle prendriez-vous ?
+
+7
+00:00:24,733 --> 00:00:26,308
+Mon projet part de là.
+
+8
+00:00:26,333 --> 00:00:29,908
+La population suffit-elle pour repérer
+les communes qui ont une boulangerie ?
+
+9
+00:00:29,933 --> 00:00:32,778
+Que gagne-t-on à tenir compte
+des logements et des emplois ?
+
+10
+00:00:33,067 --> 00:00:37,842
+Je suis parti de la Base permanente des
+équipements de l’Insee, pour l’année 2025.
+
+11
+00:00:37,867 --> 00:00:39,682
+Chaque ligne de mon tableau représente
+
+12
+00:00:39,707 --> 00:00:42,052
+une commune habitée
+de France métropolitaine.
+
+13
+00:00:42,333 --> 00:00:46,308
+Une fois le champ limité à la métropole
+et les communes sans habitant écartées,
+
+14
+00:00:46,333 --> 00:00:49,178
+j’obtiens 34 740 communes.
+
+15
+00:00:49,367 --> 00:00:52,302
+Pour le test, j’ai réservé
+quatre régions de l’Ouest.
+
+16
+00:00:52,327 --> 00:00:56,222
+Ça fait 6 828 communes
+dans des départements
+
+17
+00:00:56,247 --> 00:00:58,572
+que le modèle ne verra jamais
+pendant son entraînement.
+
+18
+00:00:58,867 --> 00:01:00,402
+Regardez la part des communes équipées.
+
+19
+00:01:00,427 --> 00:01:04,602
+Elle dépasse à peine deux pour cent dans
+les communes de cent habitants ou moins.
+
+20
+00:01:04,627 --> 00:01:07,182
+Au-delà de cinq mille habitants,
+on approche les cent pour cent.
+
+21
+00:01:07,367 --> 00:01:10,142
+Entre 801 et 1 000 habitants, en revanche,
+
+22
+00:01:10,167 --> 00:01:12,222
+presque une commune sur deux est équipée.
+
+23
+00:01:12,247 --> 00:01:13,852
+Comment les départager ?
+
+24
+00:01:14,133 --> 00:01:17,148
+Mon hypothèse, c’est qu’un bourg
+où l’on vient travailler peut avoir
+
+25
+00:01:17,173 --> 00:01:19,788
+une clientèle plus large
+que ses seuls habitants.
+
+26
+00:01:19,813 --> 00:01:23,318
+J’ai donc calculé le nombre d’emplois
+salariés pour cent habitants.
+
+27
+00:01:23,500 --> 00:01:27,955
+Entre 701 et 900 habitants,
+je compare deux groupes.
+
+28
+00:01:27,980 --> 00:01:30,675
+En dessous de dix emplois
+salariés pour cent habitants,
+
+29
+00:01:30,700 --> 00:01:32,835
+32 % des communes sont équipées.
+
+30
+00:01:32,860 --> 00:01:35,985
+À partir de dix, on passe à 54 %.
+
+31
+00:01:36,167 --> 00:01:38,542
+C’est un indice utile pour prédire.
+
+32
+00:01:38,567 --> 00:01:42,222
+Ça ne prouve pas qu’ajouter des emplois
+ferait ouvrir une boulangerie.
+
+33
+00:01:42,247 --> 00:01:44,932
+Parmi les salariés, il peut
+même y avoir des boulangers.
+
+34
+00:01:45,133 --> 00:01:47,268
+J’ai choisi le F1.
+
+35
+00:01:47,293 --> 00:01:49,668
+Il combine la précision et le rappel.
+
+36
+00:01:49,693 --> 00:01:53,188
+La précision, c’est la part de mes annonces
+de présence qui sont justes.
+
+37
+00:01:53,213 --> 00:01:56,078
+Le rappel, c’est la part
+des présences réelles que je retrouve.
+
+38
+00:01:56,367 --> 00:02:01,782
+Ma référence est une régression logistique
+régularisée, avec la population seule.
+
+39
+00:02:01,807 --> 00:02:05,142
+J’essaie ensuite la même méthode
+avec les douze variables.
+
+40
+00:02:05,167 --> 00:02:09,012
+Enfin, le degré deux ajoute
+des carrés et des interactions.
+
+41
+00:02:09,200 --> 00:02:12,055
+J’ai aussi testé trois manières
+de combiner des modèles.
+
+42
+00:02:12,080 --> 00:02:15,335
+La forêt fait la moyenne
+des scores de cent vingt arbres.
+
+43
+00:02:15,360 --> 00:02:18,455
+Le boosting ajoute
+des corrections successives.
+
+44
+00:02:18,480 --> 00:02:21,995
+Et le stacking apprend à combiner
+les scores de trois modèles.
+
+45
+00:02:22,300 --> 00:02:26,515
+Pour éviter de juger un réglage
+sur les données qui ont servi à le choisir,
+
+46
+00:02:26,540 --> 00:02:29,235
+j’utilise une validation
+croisée imbriquée.
+
+47
+00:02:29,260 --> 00:02:32,945
+À l’extérieur, j’ai cinq plis,
+les mêmes pour tous les modèles.
+
+48
+00:02:33,133 --> 00:02:36,228
+Je réserve un pli pour évaluer.
+Dans les quatre autres,
+
+49
+00:02:36,253 --> 00:02:39,348
+je compare les réglages
+par validation croisée à trois plis.
+
+50
+00:02:39,373 --> 00:02:41,908
+Je réentraîne ensuite le modèle
+sur les quatre plis,
+
+51
+00:02:41,933 --> 00:02:43,578
+avant de le noter sur le cinquième.
+
+52
+00:02:43,867 --> 00:02:47,875
+J’ai testé le suréchantillonnage.
+Le principe est de répéter des exemples
+
+53
+00:02:47,900 --> 00:02:52,278
+de communes équipées jusqu’à obtenir
+autant d’exemples dans les deux classes.
+
+54
+00:02:52,303 --> 00:02:55,922
+Je tire les copies uniquement dans
+l’apprentissage, après chaque séparation.
+
+55
+00:02:56,200 --> 00:02:58,575
+Un essai a clairement moins bien marché.
+
+56
+00:02:58,600 --> 00:03:02,015
+J’ai remplacé les dix variables numériques
+par deux composantes principales,
+
+57
+00:03:02,040 --> 00:03:05,615
+en gardant les catégories.
+Le F1 de la logistique chute
+
+58
+00:03:05,640 --> 00:03:09,565
+de 0,778 à 0,636.
+
+59
+00:03:09,867 --> 00:03:14,722
+En validation,
+la population seule atteint 0,753.
+
+60
+00:03:14,747 --> 00:03:19,042
+La logistique enrichie monte à 0,778.
+
+61
+00:03:19,067 --> 00:03:22,962
+Le meilleur F1 moyen est
+celui du boosting équilibré,
+
+62
+00:03:22,987 --> 00:03:25,122
+à 0,798.
+
+63
+00:03:25,633 --> 00:03:28,408
+J’ouvre maintenant le test dans l’Ouest.
+
+64
+00:03:28,433 --> 00:03:32,408
+Le F1 passe de 0,803
+
+65
+00:03:32,433 --> 00:03:38,008
+avec la population seule à 0,824
+avec la logistique enrichie.
+
+66
+00:03:38,033 --> 00:03:41,958
+Le boosting équilibré atteint 0,835.
+
+67
+00:03:42,133 --> 00:03:43,548
+Le classement change aussi.
+
+68
+00:03:43,573 --> 00:03:47,388
+La forêt arrive cette fois
+en tête, à 0,839.
+
+69
+00:03:47,413 --> 00:03:49,548
+Je garde le modèle choisi en validation.
+
+70
+00:03:49,573 --> 00:03:52,498
+Si j’en changeais à ce stade,
+le test ne serait plus indépendant.
+
+71
+00:03:52,800 --> 00:03:55,175
+Pour voir ce que le score
+signifie concrètement,
+
+72
+00:03:55,200 --> 00:03:57,335
+on peut lire la matrice de confusion.
+
+73
+00:03:57,360 --> 00:04:02,295
+Sur 2 944 communes équipées,
+le modèle en retrouve 2 604.
+
+74
+00:04:02,320 --> 00:04:03,935
+Il en manque 340.
+
+75
+00:04:04,233 --> 00:04:06,688
+Par rapport à la population seule,
+
+76
+00:04:06,713 --> 00:04:10,208
+je retrouve donc 371 présences de plus.
+
+77
+00:04:10,233 --> 00:04:14,718
+En contrepartie, je produis 306
+fausses alertes supplémentaires.
+
+78
+00:04:14,900 --> 00:04:17,835
+Au total, ça fait 65 erreurs en moins.
+
+79
+00:04:17,860 --> 00:04:21,465
+Ce qui change le plus, finalement,
+c’est la nature des erreurs.
+
+80
+00:04:22,033 --> 00:04:23,528
+Revenons à nos deux communes.
+
+81
+00:04:23,553 --> 00:04:27,208
+À La Vernelle, le modèle
+annonce une présence, à tort.
+
+82
+00:04:27,233 --> 00:04:29,848
+À Mittainvilliers-Vérigny,
+c’est l’inverse.
+
+83
+00:04:29,873 --> 00:04:32,658
+La boulangerie est bien là,
+et le modèle la manque.
+
+84
+00:04:33,233 --> 00:04:37,048
+Ce que je retiens, c’est que la population
+donne une première indication.
+
+85
+00:04:37,073 --> 00:04:42,008
+L’emploi et le logement aident à départager
+les bourgs de taille intermédiaire.
+
+86
+00:04:42,033 --> 00:04:44,488
+Je décris un inventaire de 2025.
+
+87
+00:04:44,513 --> 00:04:47,438
+Je ne peux pas en déduire
+où ouvrir une boulangerie rentable.
+
+88
+00:04:47,633 --> 00:04:51,768
+Pour prolonger ce travail, je referais
+la même expérience sur un autre territoire,
+
+89
+00:04:51,793 --> 00:04:54,568
+en gardant la même règle de sélection.
+
+90
+00:04:54,593 --> 00:04:57,938
+Merci pour votre attention.
+Je suis prêt à répondre à vos questions.
