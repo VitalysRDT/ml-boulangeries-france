@@ -23,7 +23,7 @@ function arreter(){
 function recoit(p){
  if(!p||!typeValide(p.type)||!['integral','oral','court','defense'].includes(p.version))return
  if(p.type==='reserve'&&!reserves.includes(p.fiche))return
- if(p.type==='film'&&(!Number.isFinite(p.temps)||!Number.isFinite(p.fin)||p.fin<=0||p.fin>700))return
+ if(p.type==='film'&&(!Number.isFinite(p.temps)||!Number.isFinite(p.fin)||p.fin<=0||p.fin>800))return
  plan=p
  const marque=++code
  $('noir').hidden=!p.masque
