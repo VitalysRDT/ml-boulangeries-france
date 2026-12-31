@@ -67,3 +67,9 @@ body.lecture #bas{opacity:0;visibility:hidden}
 #bas:has(#reglages:not([hidden])){background:linear-gradient(transparent,#000d 8%,#000 100%)}
 #texte .mot{overflow-wrap:anywhere}
 @media(orientation:landscape) and (max-height:520px){#bas{padding-top:.5rem;gap:3px}#message:not(:empty){padding:.25rem .7rem}#reglages{max-height:48svh}}
+
+#studio{display:none}
+@media(min-width:850px) and (min-height:560px){
+ #studio:not([hidden]){display:block;position:fixed;right:24px;bottom:23px;background:#113738;color:var(--menthe);font-size:15px;font-weight:600;padding:12px 17px;border-radius:10px;text-decoration:none}
+ #studio:hover{background:#1c4e50}
+}

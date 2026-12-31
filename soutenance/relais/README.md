@@ -1,6 +1,6 @@
 # Lire le texte depuis le téléphone
 
-Le [prompteur autonome](https://oral-ml.altorbe.com/) lit le texte des six films. Le défilement, le repère de lecture et le calcul du décalage reprennent le fonctionnement de Souffleur. Le relais du projet est indépendant des autres présentations.
+Le [prompteur Mac](https://oral-ml.altorbe.com/studio/) affiche le texte en grand et détache la vidéo. Le [prompteur autonome](https://oral-ml.altorbe.com/) lit le texte des six films. Le défilement, le repère de lecture et le calcul du décalage reprennent le fonctionnement de Souffleur. Le relais du projet est indépendant des autres présentations.
 
 Pour une lecture continue, ouvrir [Vidéo + prompteur](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?sync=1&v=quatorze). La ligne reste au niveau du trait orange. La vidéo commande les positions et les pauses. « Projeter la vidéo seule » ouvre une fenêtre sans texte ni son. Le décalage local et celui du téléphone se règlent séparément. La commande « Répéter sans voix » coupe la narration.
 

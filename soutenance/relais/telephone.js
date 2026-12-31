@@ -37,6 +37,10 @@ function texte(){
 function choisir(v){
  version=Object.hasOwn(D.versions,v)?v:'quatorze';montage=D.versions[version]
  $('version').value=version;save('v14',version)
+ if($('studio')){
+  const base=location.hostname==='oral-ml.altorbe.com'?'https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/':'index.html'
+  $('studio').href=base+'?mac=1&v='+version
+ }
  $('texte').replaceChildren();$('chapitres').replaceChildren()
  prises=[];mots=[];blocs=[];spans=[];affiche=null;aller(0,false)
  for(const [i,a] of montage.prises.entries()){
@@ -87,6 +91,7 @@ function rafraichir(){
  maj('temps',heure(t>=montage.duree-.05?Math.round(montage.duree):t)+' / '+heure(Math.round(montage.duree)))
  maj('origine',(lie?'Synchronisé':'Autonome')+' · '+(i+1)+' / '+prises.length)
  maj('action',play?'Pause':(lie&&remote.hold||invite)?'Suite':t>=montage.duree-.02?'Repartir':t<.02?'Lancer':'Reprendre')
+ if($('studio'))$('studio').hidden=!!cle||play||!$('reglages').hidden
  maj('message',play?'':lie?(remote.hold?'Image maintenue · à toi de continuer':'Le Mac pilote le film'):(invite?'Fin du passage. Rejoue-le ou passe à la suite.':D.plans[montage.prises[i].scene][1]))
  $('libre').hidden=lie;$('options').hidden=lie
  $('alerte').hidden=!cle||lie

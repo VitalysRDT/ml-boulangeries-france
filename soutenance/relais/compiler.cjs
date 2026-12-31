@@ -8,6 +8,9 @@ fs.copyFileSync(require.resolve('qrcode/LICENSE',{paths:[__dirname,path.join(pro
 const licence=path.join(web,'qrcode-license.txt')
 fs.writeFileSync(licence, fs.readFileSync(licence,'utf8').trimEnd()+'\n')
 for(const f of ['prompteur.html','telephone.js','prompteur.webmanifest','epi.svg','deroule.js','prompteur.css'])fs.copyFileSync(path.join(web,f),path.join(mobile,f==='prompteur.html'?'index.html':f))
+// L'entrée du studio reste distincte de la lecture autonome et du QR de séance.
+fs.writeFileSync(path.join(mobile,'_redirects'),
+  ['/studio', '/studio/'].map(p=>p+' https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?mac=1&v=quatorze 302').join('\n')+'\n')
 const empreinte=require('node:crypto').createHash('sha256')
 for(const f of ['index.html','deroule.js','telephone.js','prompteur.css','epi.svg','prompteur.webmanifest'])empreinte.update(fs.readFileSync(path.join(mobile,f)))
 const version=empreinte.digest('hex').slice(0,14)

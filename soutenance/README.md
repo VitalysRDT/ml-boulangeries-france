@@ -4,6 +4,20 @@
 
 [Ouvrir la salle de répétition](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Diaporama](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Projet-et-cours.pdf) · [Conducteur et questions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Oral-14-min.pdf)
 
+## [Prompteur Mac et vidéo détachée](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?mac=1&v=quatorze)
+
+Le lien ouvre la soutenance de 14 minutes. Pour les autres durées, choisis d’abord le montage dans le lecteur.
+
+Sur le Mac, choisis **Prompteur Mac**. Le film se détache dans une fenêtre muette. Déplace-la vers l’écran du jury en bureau étendu et appuie sur **F** dans cette fenêtre. Si tu ouvres le lien direct, choisis **Détacher la vidéo**. Tu peux rouvrir la fenêtre sans perdre le passage.
+
+Sur l’écran privé, la ligne se cale entre les deux flèches et le mot en cours passe en orange. Clique sur un mot pour le rejoindre. A− et A+ changent la taille. Les boutons autour du décalage déplacent le texte par pas de 0,2 s et un clic sur la valeur le recale. Après un défilement manuel, choisis **Reprendre le suivi**. La taille et le décalage du Mac sont indépendants du téléphone.
+
+**Espace** lance ou suspend la vidéo. Les flèches gauche et droite la déplacent de cinq secondes. **R** reprend le passage. **B** masque la projection et met la lecture en pause. **M** commande la voix sur le Mac. **Échap** revient au lecteur et referme la projection.
+
+Pour ajouter le téléphone, choisis **Téléphone** puis **Afficher le code**. Scanne le QR sur l’écran privé. Le Mac et le téléphone doivent tous les deux avoir Internet et peuvent utiliser des réseaux différents.
+
+`node soutenance/relais/tester-mac.cjs ../cache/web/index.html` vérifie chaque montage et la projection. La variable `MAC_WEBKIT=1` permet de refaire le test sous WebKit.
+
 ## Utiliser le film
 
 La simulation part des deux erreurs étudiées dans la [section 7 du carnet principal](https://github.com/VitalysRDT/ml-boulangeries-france/blob/2923fa6c2822fc8d2bc62537b1729719539cbf94/01_Boulangeries.ipynb). Le passage sur l’ACP et les essais s’appuie aussi sur le [second carnet](https://github.com/VitalysRDT/ml-boulangeries-france/blob/2923fa6c2822fc8d2bc62537b1729719539cbf94/02_Essais.ipynb). Les durées sont des propositions de répétition. Elles ne valent pas consigne de passage.
