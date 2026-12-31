@@ -35,8 +35,8 @@ function texte(){
  actuel=-1;precedente=-1;mesurer()
 }
 function choisir(v){
- version=Object.hasOwn(D.versions,v)?v:'calme';montage=D.versions[version]
- $('version').value=version;save('v',version)
+ version=Object.hasOwn(D.versions,v)?v:'quatorze';montage=D.versions[version]
+ $('version').value=version;save('v14',version)
  $('texte').replaceChildren();$('chapitres').replaceChildren()
  prises=[];mots=[];blocs=[];spans=[];affiche=null;aller(0,false)
  for(const [i,a] of montage.prises.entries()){
@@ -192,7 +192,7 @@ document.onkeydown=e=>{
 addEventListener('resize',mesurer)
 window.addEventListener('offline',debrancher)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){mesurer();allumer();essais=[]}})
-choisir(h.get('v')||params.get('v')||get('v','calme'));recalculer()
+choisir(h.get('v')||params.get('v')||get('v14','quatorze'));recalculer()
 document.fonts.ready.then(mesurer)
 connecter();rafraichir();requestAnimationFrame(boucle);setInterval(rafraichir,170)
 setInterval(()=>{if(lie||joue())allumer()},7000)

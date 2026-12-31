@@ -21,7 +21,7 @@ function arreter(){
  if(!v.paused)animation=requestAnimationFrame(arreter)
 }
 function recoit(p){
- if(!p||!typeValide(p.type)||!['integral','oral','court','defense','calme'].includes(p.version))return
+ if(!p||!typeValide(p.type)||!['integral','oral','court','defense','calme','quatorze'].includes(p.version))return
  if(p.type==='reserve'&&!reserves.includes(p.fiche))return
  if(p.type==='film'&&(!Number.isFinite(p.temps)||!Number.isFinite(p.fin)||p.fin<=0||p.fin>1100))return
  plan=p

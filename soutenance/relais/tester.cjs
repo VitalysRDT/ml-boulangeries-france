@@ -26,7 +26,7 @@ async function essai(){
   await tel.waitForFunction(()=>document.querySelectorAll('.mot').length>300)
   await tel.context().setOffline(false);await tel.setViewportSize({width:390,height:844})
   console.log('Lecture autonome, affichage et réouverture sans réseau OK')
-  for(let [type,film] of [['scene','defense'],['index','defense'],['index','calme']]){
+  for(let [type,film] of [['scene','defense'],['index','defense'],['index','calme'],['index','quatorze']]){
    await pc.goto(base+type+'.html?v='+film,{waitUntil:'domcontentloaded'})
    await pc.waitForFunction(()=>document.querySelector('video').readyState>=1)
    if(type==='index'){await pc.click('#sync');await pc.click('#exercice')}
@@ -65,7 +65,7 @@ async function essai(){
     await tap('action')
     await pc.waitForFunction(()=>document.querySelector('video').paused)
     await pc.locator('#vitesse').selectOption('1.25')
-    const saut=film==='calme'?1053.5:752.32
+    const saut=film==='calme'?1053.5:film==='quatorze'?830.8:752.32
     await pc.evaluate(x=>{const a=document.getElementById('position');a.value=x;a.dispatchEvent(new Event('input'))},saut)
     await pc.waitForFunction(()=>!document.querySelector('video').seeking)
     await tel.waitForFunction(x=>Math.abs(window.lectureML.temps()-x)<.12,saut)

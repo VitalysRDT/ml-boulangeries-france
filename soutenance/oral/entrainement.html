@@ -24,7 +24,7 @@ small,.head,.indic{font-size:14px;color:var(--muted);font-weight:650}.head b{col
  article a{font-size:9.1pt;font-weight:685}.pied a{color:var(--teal);text-decoration:none}
 }
 </style></head><body>
-<main><header><a href="index.html?v=calme">‹ Studio de soutenance</a><nav><a href="prompteur.html">Prompteur</a><a href="Questions-expliquees.pdf">Les 60 questions en PDF</a></nav></header>
+<main><header><a href="index.html?v=quatorze">‹ Studio de soutenance</a><nav><a href="prompteur.html">Prompteur</a><a href="Questions-expliquees.pdf">Les 60 questions en PDF</a></nav></header>
 <h1>Face au jury</h1><p class="intro">Essaie de répondre en vingt secondes avec tes mots. Compare ensuite ta réponse à la proposition et explique pourquoi elle tient.</p>
 <div class="tools"><select aria-label="Thème" id="theme"><option value="">Les six thèmes</option></select><input id="filtre" type="search" aria-label="Chercher une question" placeholder="Ex. F1, degré deux, mélange…"><button id="revoir" aria-pressed="false">À revoir</button><button id="hasard">Au hasard</button></div>
 <div id="barre" class="progres"></div>
@@ -43,7 +43,7 @@ try{choix=JSON.parse(localStorage.getItem(stockage))||{}}catch{}
 const themes=[...new Set(questions.map(q=>q.theme))]
 themes.forEach((x,i)=>$('theme').add(new Option((i+1)+' · '+x,x)))
 const normaliser=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\d]/gu,'')
-const html=(q,print=false)=>`<h2>${print?q.n+'. ':''}${q.q}</h2><div class="rep"><div class="replique"><h3>Réponse à dire</h3><p>${q.r}</p></div><div class="sens"><h3>Pour comprendre</h3><p>${q.e}</p></div><p class="attention">${q.a}</p><a href="${print?base:'index.html'}?v=calme&t=${q.t}" target="_blank" rel="noopener">Revoir le film à ${q.min} ↗</a></div>`
+const html=(q,print=false)=>`<h2>${print?q.n+'. ':''}${q.q}</h2><div class="rep"><div class="replique"><h3>Réponse à dire</h3><p>${q.r}</p></div><div class="sens"><h3>Pour comprendre</h3><p>${q.e}</p></div><p class="attention">${q.a}</p><a href="${print?base:'index.html'}?v=quatorze&t=${q.t}" target="_blank" rel="noopener">Revoir le film à ${q.min} ↗</a></div>`
 function filtrer(){return questions.filter(q=>(!restriction||choix[q.n]==='tour')&&(!$('theme').value||q.theme===$('theme').value)&&normaliser(q.q+q.r+q.e+q.a).includes(normaliser($('filtre').value)))}
 function afficher(){
  const l=filtrer();if(!l.some(q=>q.n===num)&&l.length)num=l[0].n

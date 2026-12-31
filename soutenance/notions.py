@@ -46,11 +46,20 @@ def relier(d):
         assert nouveau['nom']=='lent_'+ancien['nom'] and nouveau['texte']==ancien['texte']
         assert ancien['f']==nouveau['f'] and ancien['scene']==nouveau['scene']
         reperes[ancien['nom']]=nouveau['debut']
+    edition14=json.loads((R/'quatorze.json').read_text())
+    d['versions']['quatorze']=edition14['version']
+    d['cues'].update(edition14['cues'])
+    v14=edition14['version']['prises']
+    assert len(v14)==65 and edition14['version']['duree']==840
+    for ancien,nouveau in zip(v['prises'],v14):
+        assert 'q14_'+ancien['nom']==nouveau['nom']
+        assert ancien['scene']==nouveau['scene'] and ancien['f']==nouveau['f']
+    t14={p['nom'][4:]:p for p in v14}
     li=[]
     for c,p,k,nom,preuve in lignes('couverture.txt'):
         assert 0<min(map(int,re.findall(r'\d+',p)))<=max(map(int,re.findall(r'\d+',p)))<=MAX_PAGES[c]
-        a=t[k]
-        li.append(dict(c=c,p=p,k=k,titre=nom,preuve=preuve,t=reperes[k],citation=a['texte']))
+        a=t14[k]
+        li.append(dict(c=c,p=p,k=k,titre=nom,preuve=preuve,t=a['debut'],citation=a['texte']))
     questions=[]
     for c,p,code,statut,q,reponse in lignes('revisions.txt'):
         assert statut in {'projet','repere'} and int(p.split('-')[-1])<=MAX_PAGES[c]
@@ -89,11 +98,18 @@ def controle(base,d,audit):
         assert any(l.endswith('?v=defense&t='+str(origine)) for l in liens),ref['titre']
     assert len(PdfReader(base/'Projet-et-cours.pdf').pages)==43
     for ref in audit['liens']:
-        assert ref['t']==next(p['debut'] for p in d['versions']['calme']['prises'] if p['nom']=='lent_'+ref['k'])
+        assert ref['t']==next(p['debut'] for p in d['versions']['quatorze']['prises'] if p['nom']=='q14_'+ref['k'])
     lent=PdfReader(base/'Notions-et-oral-lent.pdf')
     assert len(lent.pages)==31
     liens_lents={a.get_object()['/A']['/URI'] for p in lent.pages for a in p.get('/Annots',[]) if '/A' in a.get_object() and '/URI' in a.get_object()['/A']}
     assert all(any(l.endswith('?v=calme&t='+str(p['debut'])) for l in liens_lents) for p in d['versions']['calme']['prises'])
+    oral=PdfReader(base/'Oral-14-min.pdf')
+    texte14=compact(' '.join(p.extract_text() for p in oral.pages[1:14]))
+    assert len(oral.pages)==31
+    liens14={a.get_object()['/A']['/URI'] for p in oral.pages for a in p.get('/Annots',[]) if '/A' in a.get_object() and '/URI' in a.get_object()['/A']}
+    for p in d['versions']['quatorze']['prises']:
+        assert compact(p['texte']) in texte14
+        assert any(l.endswith('?v=quatorze&t='+str(p['debut'])) for l in liens14)
     print('48 repères, 42 réponses et 40 questions. Pages et liens conformes.')
 
 def construire(base,verifier=False):

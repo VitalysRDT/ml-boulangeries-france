@@ -35,7 +35,7 @@
 <div class="coque">
 <header class="entete">
  <div class="marque"><img width="40" height="40" alt="" src="epi.svg"><div><span class="titre-large">Apprentissage automatique</span><span class="titre-mobile">IMT Atlantique · FIL A3</span><small><span>Projet individuel de </span>Vitalys Rougetet--De Troyane</small></div></div>
- <nav><a href="https://vitalysrdt.github.io/ml-boulangeries-france/" target="_blank" rel="noopener">L’étude <svg><use href="#fleche"/></svg></a><a href="https://vitalysrdt.github.io/ml-boulangeries-france/cours/" target="_blank" rel="noopener">Cours <svg><use href="#fleche"/></svg></a><a href="questions.html" id="notions">60 questions</a><a href="scene.html?v=calme" id="pupitre"><svg><use href="#projo"/></svg>Mode scène</a><a href="#supports" class="lien-notes"><svg><use href="#sauver"/></svg> Supports</a></nav>
+ <nav><a href="https://vitalysrdt.github.io/ml-boulangeries-france/" target="_blank" rel="noopener">L’étude <svg><use href="#fleche"/></svg></a><a href="https://vitalysrdt.github.io/ml-boulangeries-france/cours/" target="_blank" rel="noopener">Cours <svg><use href="#fleche"/></svg></a><a href="questions.html" id="notions">60 questions</a><a href="scene.html?v=quatorze" id="pupitre"><svg><use href="#projo"/></svg>Mode scène</a><a href="#supports" class="lien-notes"><svg><use href="#sauver"/></svg> Supports</a></nav>
 </header>
 <main>
  <section class="bande">
@@ -45,7 +45,8 @@
     <button data-v="oral">Oral <time>7:56</time></button>
     <button data-v="integral">Détaillée <time>10:40</time></button>
     <button data-v="defense">Projet et cours <time>12:57</time></button>
-    <button data-v="calme" aria-pressed="true">Débit lent <time>17:48</time></button>
+    <button data-v="calme">Révision <time>17:48</time></button>
+    <button data-v="quatorze" aria-pressed="true">Soutenance <time>14:00</time></button>
   </div>
  </section>
  <div class="salle">
@@ -53,7 +54,7 @@
    <section class="cinema" id="cinema" aria-label="Film de soutenance" tabindex="0">
     <div class="cadre">
      <video id="film" playsinline preload="metadata" poster="affiche.jpg" aria-label="Une commune a-t-elle une boulangerie ?">
-      <a href="calme.mp4">Lire la version principale en MP4</a>
+      <a href="quatorze.mp4">Lire la version principale en MP4</a>
      </video>
      <div id="couverture"><img src="affiche.jpg" alt="Une commune a-t-elle une boulangerie ? Maquette en trois dimensions.">
       <button id="lancer"><svg><use href="#play"/></svg><span>Voir la soutenance</span></button>
@@ -62,11 +63,11 @@
     </div>
     <div id="legende" hidden></div>
     <div class="navigation">
-     <div class="chrono"><div id="graduation"></div><input type="range" min="0" max="1068.419" value="0" step="0.01" aria-label="Position dans le film" id="position"></div>
+     <div class="chrono"><div id="graduation"></div><input type="range" min="0" max="840" value="0" step="0.01" aria-label="Position dans le film" id="position"></div>
      <div class="transport">
       <button id="lecture" aria-label="Lire" title="Lire ou mettre en pause (espace)"><svg><use href="#play"/></svg></button>
       <button id="audio" aria-label="Couper le son" title="Son (M)"><svg><use href="#son"/></svg></button>
-      <div class="temps"><time id="temps">0:00</time><span> / </span><time id="duree">17:48</time></div>
+      <div class="temps"><time id="temps">0:00</time><span> / </span><time id="duree">14:00</time></div>
       <div class="expanse"></div>
       <button id="sousTitres" aria-label="Sous-titres en français" title="Sous-titres en français (C)" aria-pressed="false"><span>CC</span></button>
       <label class="vitesse"><select id="vitesse" aria-label="Vitesse de lecture">
@@ -83,7 +84,7 @@
     <button class="pas" id="suivant" aria-label="Passage suivant"><svg><use href="#avant"/></svg></button>
     <button class="mode" id="exercice" aria-pressed="false"><svg><use href="#parler"/></svg><span>Répéter sans voix</span></button>
    </div>
-   <div class="couple"><button id="tel">Synchroniser le téléphone</button><button id="projectionContinue" hidden>Projeter la vidéo seule ↗</button><a id="seul" href="prompteur.html?v=calme" target="_blank" rel="noopener">Prompteur autonome</a><a class="quiz" href="questions.html">60 questions expliquées</a></div>
+   <div class="couple"><button id="tel">Synchroniser le téléphone</button><button id="projectionContinue" hidden>Projeter la vidéo seule ↗</button><a id="seul" href="prompteur.html?v=quatorze" target="_blank" rel="noopener">Prompteur autonome</a><a class="quiz" href="questions.html">60 questions expliquées</a></div>
    <div id="indication" hidden><p id="conseil"></p><label><input type="checkbox" id="pauseAuto"> Pause à la fin de chaque passage</label></div>
   </div>
   <aside class="carnet" id="carnet" aria-label="Carnet d’entraînement">
@@ -114,10 +115,10 @@
  <section class="ressources" id="supports">
   <h2>Les supports</h2>
   <div class="fichiers">
-   <a id="mp4" href="calme.mp4" download><svg><use href="#play"/></svg><div><b>Film HD</b><small id="infoFilm">MP4 de 17 min 48</small></div><svg><use href="#sauver"/></svg></a>
+   <a id="mp4" href="quatorze.mp4" download><svg><use href="#play"/></svg><div><b>Film HD</b><small id="infoFilm">MP4 de 14 min</small></div><svg><use href="#sauver"/></svg></a>
    <a id="diapos" href="Projet-et-cours.pdf" target="_blank" rel="noopener"><svg><use href="#projo"/></svg><div><b>Diaporama</b><small id="infoDiapos">Visuels du film enrichi</small></div><svg><use href="#fleche"/></svg></a>
-   <a id="notesPDF" href="Notions-et-oral-lent.pdf" target="_blank" rel="noopener"><svg><use href="#feuille"/></svg><div><b>Carnet de répétition</b><small id="infoNotes">Rappels du cours et texte à dire</small></div><svg><use href="#fleche"/></svg></a>
-   <a id="srt" href="calme.srt" download><svg><use href="#carte"/></svg><div><b>Sous-titres français</b><small id="infoCC">SRT du film sélectionné</small></div><svg><use href="#sauver"/></svg></a>
+   <a id="notesPDF" href="Oral-14-min.pdf" target="_blank" rel="noopener"><svg><use href="#feuille"/></svg><div><b>Carnet de répétition</b><small id="infoNotes">Rappels du cours et texte à dire</small></div><svg><use href="#fleche"/></svg></a>
+   <a id="srt" href="quatorze.srt" download><svg><use href="#carte"/></svg><div><b>Sous-titres français</b><small id="infoCC">SRT du film sélectionné</small></div><svg><use href="#sauver"/></svg></a>
   </div>
   <p>Les durées proposées servent à s’entraîner. Le temps de passage individuel reste à confirmer. Les questions du jury sont simulées.</p>
  </section>

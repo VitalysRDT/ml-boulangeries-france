@@ -1,5 +1,5 @@
 import {DurableObject} from 'cloudflare:workers'
-const versions=['court','oral','integral','defense','calme']
+const versions=['court','oral','integral','defense','calme','quatorze']
 const refus=(status=403)=>new Response(null,{status})
 export default {
  async fetch(req,env){

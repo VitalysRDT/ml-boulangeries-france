@@ -20,7 +20,7 @@
 </header>
 <div id="alerte" hidden role="alert"></div>
 <section class="configuration" aria-label="Configuration">
- <label>Durée de référence<select id="version"><option value="court">Synthèse · 5 min</option><option value="oral">Oral · 7 min 56</option><option value="integral">Détaillée · 10 min 40</option><option value="defense">Projet et cours · 12 min 57</option><option value="calme" selected>Projet et cours · Débit lent · 17 min 48</option></select></label>
+ <label>Durée de référence<select id="version"><option value="court">Synthèse · 5 min</option><option value="oral">Oral · 7 min 56</option><option value="integral">Détaillée · 10 min 40</option><option value="defense">Projet et cours · 12 min 57</option><option value="calme">Révision · 17 min 48</option><option value="quatorze" selected>Soutenance · 14 min</option></select></label>
  <label>Avancer par<select id="pas"><option value="prises">Prise de parole</option><option value="plans">Passage</option></select></label>
  <label>Animation<select id="vitesse"><option value=".7">0,7×</option><option value=".85">0,85×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option></select></label>
  <div class="options"><button id="pause" disabled>Pause</button><button id="masque" aria-pressed="false">Écran noir</button><button id="bilan" disabled>Bilan</button></div>
@@ -42,7 +42,7 @@
   </div>
  </div>
  <section id="notes">
-  <div class="temps"><div><small>Temps de parole</small><time id="chrono">0:00</time></div><div><small id="repere">Objectif indicatif</small><time id="cible">17:48</time></div></div>
+  <div class="temps"><div><small>Temps de parole</small><time id="chrono">0:00</time></div><div><small id="repere">Objectif indicatif</small><time id="cible">14:00</time></div></div>
   <div id="feuille">
     <div class="numero" id="numero">Avant de commencer</div>
     <h1 id="sujet">Les notes restent ici.</h1>
@@ -51,7 +51,7 @@
   <div id="futur"></div>
  </section>
 </div>
-<div class="couple"><button id="tel">Téléphone</button><a id="seul" href="prompteur.html?v=calme" target="_blank" rel="noopener">Prompteur autonome</a><a class="quiz" href="questions.html">60 questions expliquées</a></div>
+<div class="couple"><button id="tel">Téléphone</button><a id="seul" href="prompteur.html?v=quatorze" target="_blank" rel="noopener">Prompteur autonome</a><a class="quiz" href="questions.html">60 questions expliquées</a></div>
 <div class="raccourcis"><span><kbd>→</kbd> ou <kbd>Espace</kbd> Avancer</span><span><kbd>←</kbd> Revenir</span><span><kbd>R</kbd> Rejouer</span><span><kbd>P</kbd> Pause</span><span><kbd>B</kbd> Écran noir</span><span><kbd>F</kbd> Plein écran</span></div>
 <section class="programme">
  <div class="rubrique"><h2>Rejoindre un chapitre</h2><button id="reset">Nouvel essai</button></div>

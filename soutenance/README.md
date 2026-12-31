@@ -2,7 +2,7 @@
 
 [60 questions expliquées](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/questions.html) · [Prompteur autonome](https://oral-ml.altorbe.com/) · [Jumelage du téléphone](relais/README.md)
 
-[Ouvrir la salle de répétition](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Diaporama](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Projet-et-cours.pdf) · [Conducteur et questions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Notions-et-oral-lent.pdf)
+[Ouvrir la salle de répétition](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Diaporama](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Projet-et-cours.pdf) · [Conducteur et questions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/Oral-14-min.pdf)
 
 ## Utiliser le film
 
@@ -10,6 +10,7 @@ La simulation part des deux erreurs étudiées dans la [section 7 du carnet prin
 
 | Version | Durée | Contenu |
 | --- | --- | --- |
+| [Soutenance](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=quatorze) | 14 min 00 | Lecture par défaut, texte resserré, 65 passages à débit posé |
 | [Débit lent](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=calme) | 17 min 48 | Même texte et mêmes images que Projet et cours, avec un débit réduit et des pauses plus longues |
 | [Synthèse](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=court) | 5 min | Question, hypothèse, comparaison, échec, test et limites |
 | [Oral](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=oral) | 7 min 56 | Version courte du conducteur et du diaporama |
@@ -25,7 +26,7 @@ La simulation part des deux erreurs étudiées dans la [section 7 du carnet prin
 
 ## Vérifier les notions du cours
 
-Le lecteur démarre sur [Projet et cours, débit lent](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=calme). Les 65 prises du montage enrichi incluent 18 passages créés pour expliquer la démarche, les hypothèses et les limites. Le texte et les temps de référence sont conservés dans `complements.txt` et `conducteur.json`. Les 48 renvois de `couverture.txt` associent chaque point à une prise, aux pages du support et aux cellules du carnet.
+La version de révision longue est [Projet et cours, débit lent](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=calme). Les 65 prises du montage enrichi incluent 18 passages créés pour expliquer la démarche, les hypothèses et les limites. Le texte et les temps de référence sont conservés dans `complements.txt` et `conducteur.json`. Les 48 renvois de `couverture.txt` associent chaque point à une prise, aux pages du support et aux cellules du carnet.
 
 L’[index des notions](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/notions.html) donne accès à 42 exemples de réponses audio pour réviser les six chapitres. Il distingue les outils effectivement employés des notions utiles pour la discussion. Les méthodes sans essai mesuré, comme KNN ou DBSCAN, ne sont pas ajoutées au tableau des résultats.
 
@@ -33,7 +34,7 @@ La page 87 du support 02 donne les objectifs de présentation. La consigne, page
 
 ## Présenter les animations à son rythme
 
-[Ouvrir le pupitre](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/scene.html?v=calme). Sur un écran unique, le pupitre affiche le texte, les visuels et les temps. Pour une projection, choisir un bureau étendu, ouvrir l’écran du jury et déplacer cette seconde fenêtre sur le vidéoprojecteur. La fenêtre de projection reçoit les positions vidéo et les commandes d’affichage. Les annotations du pupitre restent privées.
+[Ouvrir le pupitre](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/scene.html?v=quatorze). Sur un écran unique, le pupitre affiche le texte, les visuels et les temps. Pour une projection, choisir un bureau étendu, ouvrir l’écran du jury et déplacer cette seconde fenêtre sur le vidéoprojecteur. La fenêtre de projection reçoit les positions vidéo et les commandes d’affichage. Les annotations du pupitre restent privées.
 
 - La page d’accueil et les remerciements montrent une maquette en WebGL. Un glissement sur la boutique modifie le point de vue. Une image de secours est prévue en l’absence de WebGL.
 - Le montage de 7 min 56 permet d’avancer par 43 prises de parole ou par 21 passages. Chaque animation se maintient sur sa dernière image utile. La narration est désactivée.
@@ -49,7 +50,7 @@ Le scénario, les animations et le lecteur ont été préparés avec l’aide de
 
 ## Reproduire le lecteur et contrôler la publication
 
-Les cinq montages, les PDF et les enregistrements Gemini sont des fichiers de publication. Avec les branches `cours` et `gh-pages` dans des dossiers voisins, lancer depuis la racine de la branche `cours` les commandes suivantes. La variable `ORAL_PUBLICATION` permet de préciser un autre chemin vers le dossier de publication complet. Les fichiers médias sont réutilisés sans appel de synthèse vocale.
+Les six montages, les PDF et les enregistrements Gemini sont des fichiers de publication. Avec les branches `cours` et `gh-pages` dans des dossiers voisins, lancer depuis la racine de la branche `cours` les commandes suivantes. La variable `ORAL_PUBLICATION` permet de préciser un autre chemin vers le dossier de publication complet. Les fichiers médias sont réutilisés sans appel de synthèse vocale.
 
 ```bash
 npm ci
@@ -62,7 +63,7 @@ node soutenance/tester-scene.cjs
 node soutenance/tester-notions.cjs
 ```
 
-Le contrôle compare les 65 passages, les 242 sous-titres du montage enrichi, les liens PDF et les 42 réponses. Il vérifie aussi les chapitres, les formats, les minutages et les fichiers des questions. Les trois tests du lecteur couvrent les cinq versions et le fonctionnement hors ligne.
+Le contrôle compare les 65 passages, les 242 sous-titres du montage enrichi, les liens PDF et les 42 réponses. Il vérifie aussi les chapitres, les formats, les minutages et les fichiers des questions. Les trois tests du lecteur couvrent les six versions et le fonctionnement hors ligne.
 
 ## Reproduire les trois premières versions
 
@@ -127,3 +128,16 @@ node soutenance/relais/tester-video.cjs
 ```
 
 Le script carnet_lent.py produit une copie du carnet en conservant les pages de l’original. Les 121 liens temporels, les 48 renvois du cours et les 60 questions utilisent le nouveau minutage.
+
+## Soutenance de quatorze minutes
+
+Le montage par défaut conserve les 65 prises et les 43 vues. Pour la diction, les 46 textes réécrits dans quatorze.txt remplacent les passages correspondants du film initial. Les 19 autres gardent leur narration d’origine. La durée totale, pauses comprises, est de 840 secondes. La piste vidéo reprend les images originales et recale les horodatages de chaque plan. Le lecteur et les deux prompteurs utilisent le conducteur quatorze.json. La version de 17 min 48 reste disponible pour les révisions.
+
+Pour le même montage, réutiliser les médias et les repères publiés. Une nouvelle synthèse vocale peut changer les durées de chaque prise. Après avoir vérifié la diction, ajuster les repères manuels de monter14.py pour ces nouvelles prises avant de refaire le rendu et le carnet.
+
+```bash
+python soutenance/voix14.py voix ecoute
+python soutenance/monter14.py voix hd 4k
+python soutenance/carnet14.py
+python soutenance/site.py
+```

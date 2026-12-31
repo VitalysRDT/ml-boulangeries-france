@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await p.goto('file://'+require('path').resolve(process.env.ORAL_CACHE||'../cache','web')+'/prompteur.html?v=defense')
  await p.waitForFunction(()=>document.querySelectorAll('.mot').length>1000)
  await click('opts');await click('menu')
- for(let [v,n] of [['court',27],['oral',43],['integral',58],['calme',65],['defense',65]]){
+ for(let [v,n] of [['court',27],['oral',43],['integral',58],['calme',65],['quatorze',65],['defense',65]]){
  await p.selectOption('#version',v);assert.equal(await p.locator('#chapitres button').count(),n)
  }
  await p.locator('#chapitres button').nth(1).tap()
@@ -23,6 +23,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await click('action');await click('opts');await click('boucle');await click('action')
  await p.waitForFunction(()=>window.lectureML.temps()>31)
  await p.waitForFunction(()=>window.lectureML.temps()<26,null,{timeout:5000})
- console.log('Cinq durées et quatre modes de mémoire, pause, reprise, boucle OK')
+ console.log('Six durées et quatre modes de mémoire, pause, reprise, boucle OK')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

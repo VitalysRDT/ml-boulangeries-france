@@ -6,7 +6,7 @@
 
 La branche `cours` contient l’accompagnement pédagogique de l’[étude de référence](https://github.com/VitalysRDT/ml-boulangeries-france/tree/2923fa6c2822fc8d2bc62537b1729719539cbf94). Les sources du projet et le répertoire du cours sont séparés. Les PDF du professeur restent sur Moodle.
 
-[Répéter la soutenance en vidéo](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Cinq montages, 40 questions et 42 réponses de révision](soutenance/README.md)
+[Répéter la soutenance en vidéo](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/) · [Six montages, 40 questions et 42 réponses de révision](soutenance/README.md)
 
 ## Comment avancer
 

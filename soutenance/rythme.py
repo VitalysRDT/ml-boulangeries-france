@@ -117,11 +117,11 @@ def adapter():
         meta+=f"[CHAPTER]\nTIMEBASE=1/1000\nSTART={round(c['debut']*1000)}\nEND={round(fin*1000)}\ntitle={c['titre']}\n"
     (TEMP/'chapitres.ffmeta').write_text(meta)
     print('Durée',minute(dur),'sous-titres',len(rec),'chapitres',[(minute(c['debut']),c['titre']) for c in v['chapitres']])
-def rendre(large):
-    caler=horloge();dur=sf.info(TEMP/'voix.wav').duration
+def rendre(large,version='calme',titre='Projet-et-cours-lent-4K.mp4',racine=TEMP,calage=None):
+    caler=horloge() if calage is None else calage;dur=sf.info(racine/'voix.wav').duration
     entree=Path(os.environ.get('ORAL_MASTER',CACHE/'Soutenance-defense.mp4')) if large else W/'defense.mp4'
-    sortie=CACHE/'Projet-et-cours-lent-4K.mp4' if large else W/'calme.mp4'
-    tmp=TEMP/('images-4k.mp4' if large else 'images-hd.mp4')
+    sortie=CACHE/titre if large else W/(version+'.mp4')
+    tmp=racine/('images-4k.mp4' if large else 'images-hd.mp4')
     tb=Fraction(1,90000)
     ticks={i:round(caler(i/30)*90000) for i in range(-4,N+1)}
     # Compenser les deux images B de décalage en fin de flux.
@@ -136,9 +136,9 @@ def rendre(large):
             packet.duration=ticks[i+1]-ticks[i];packet.time_base=tb
             packet.stream=dest;out.mux(packet);n+=1
     assert n==N
-    subtitles=['-i',W/'calme.srt'] if large else []
+    subtitles=['-i',W/(version+'.srt')] if large else []
     smap=['-map','3:s:0','-c:s','mov_text','-metadata:s:s:0','language=fra','-disposition:s:0','0'] if large else []
-    sp.run(ff+['-i',tmp,'-i',TEMP/'voix.wav','-f','ffmetadata','-i',TEMP/'chapitres.ffmeta',*subtitles,'-map','0:v:0','-map','1:a:0',*smap,'-map_metadata','2','-map_chapters','2','-c:v','copy','-video_track_timescale','90000','-movie_timescale','1000','-c:a','aac','-ar','48000','-b:a','128k' if large else '96k','-metadata:s:a:0','language=fra','-movflags','+faststart',sortie],check=True)
+    sp.run(ff+['-i',tmp,'-i',racine/'voix.wav','-f','ffmetadata','-i',racine/'chapitres.ffmeta',*subtitles,'-map','0:v:0','-map','1:a:0',*smap,'-map_metadata','2','-map_chapters','2','-c:v','copy','-video_track_timescale','90000','-movie_timescale','1000','-c:a','aac','-ar','48000','-b:a','128k' if large else '96k','-metadata:s:a:0','language=fra','-movflags','+faststart',sortie],check=True)
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_chapters','-show_streams','-of','json',sortie]))
     pts=sorted(float(z.split(',')[0]) for z in sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','packet=pts_time','-of','csv=p=0',sortie]).decode().splitlines() if z)
     ecart=max(abs(x-ticks[i]/90000) for i,x in enumerate(pts))
