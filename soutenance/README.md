@@ -10,7 +10,7 @@ La simulation part des deux erreurs étudiées dans la [section 7 du carnet prin
 
 | Version | Durée | Contenu |
 | --- | --- | --- |
-| [Soutenance](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=quatorze) | 14 min 00 | Lecture par défaut, texte resserré, 65 passages à débit posé |
+| [Soutenance](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=quatorze) | 14 min 00 | Lecture par défaut, texte resserré, 65 passages à débit naturel |
 | [Débit lent](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=calme) | 17 min 48 | Même texte et mêmes images que Projet et cours, avec un débit réduit et des pauses plus longues |
 | [Synthèse](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=court) | 5 min | Question, hypothèse, comparaison, échec, test et limites |
 | [Oral](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/?v=oral) | 7 min 56 | Version courte du conducteur et du diaporama |
@@ -131,7 +131,7 @@ Le script carnet_lent.py produit une copie du carnet en conservant les pages de 
 
 ## Soutenance de quatorze minutes
 
-Le montage par défaut conserve les 65 prises et les 43 vues. Pour la diction, les 46 textes réécrits dans quatorze.txt remplacent les passages correspondants du film initial. Les 19 autres gardent leur narration d’origine. La durée totale, pauses comprises, est de 840 secondes. La piste vidéo reprend les images originales et recale les horodatages de chaque plan. Le lecteur et les deux prompteurs utilisent le conducteur quatorze.json. La version de 17 min 48 reste disponible pour les révisions.
+Le montage par défaut conserve les 65 prises et les 43 vues. Pour la diction, les 20 textes réécrits dans quatorze.txt remplacent les passages correspondants du film initial. Les 45 autres gardent leur narration d’origine. La durée totale, pauses comprises, est de 840 secondes et le texte contient 1 858 mots, soit environ 133 mots par minute. La piste vidéo reprend les images originales et recale les horodatages de chaque plan. Le lecteur et les deux prompteurs utilisent le conducteur quatorze.json. La version de 17 min 48 reste disponible pour les révisions.
 
 Pour le même montage, réutiliser les médias et les repères publiés. Une nouvelle synthèse vocale peut changer les durées de chaque prise. Après avoir vérifié la diction, ajuster les repères manuels de monter14.py pour ces nouvelles prises avant de refaire le rendu et le carnet.
 

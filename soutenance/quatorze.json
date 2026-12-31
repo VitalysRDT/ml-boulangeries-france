@@ -5,7 +5,7 @@
    {
     "nom": "q14_ouverture",
     "scene": "duo",
-    "voix": 1.038,
+    "voix": 0.949,
     "debut": 0.0,
     "f": 0,
     "texte": "Bonjour. Je vais commencer par vous présenter deux communes. À gauche, La Vernelle, dans l’Indre, avec 799 habitants. À droite, Mittainvilliers-Vérigny, en Eure-et-Loir. 801 habitants."
@@ -13,512 +13,512 @@
    {
     "nom": "q14_enigme",
     "scene": "duo",
-    "voix": 17.515,
-    "debut": 17.393,
+    "voix": 15.487,
+    "debut": 15.379,
     "f": 424,
     "texte": "Deux habitants d’écart. Pourtant, dans une seule de ces deux communes, l’Insee recense une boulangerie. Si vous deviez choisir, laquelle prendriez-vous ?"
    },
    {
     "nom": "q14_question",
     "scene": "duo",
-    "voix": 30.828,
-    "debut": 30.628,
+    "voix": 26.971,
+    "debut": 26.841,
     "f": 739,
     "texte": "La population suffit-elle à prédire cette présence ? Que nous apprennent l’emploi et le logement ?"
    },
    {
     "nom": "q14_binaire",
     "scene": "binaire",
-    "voix": 39.064,
-    "debut": 38.864,
+    "voix": 34.095,
+    "debut": 33.848,
     "f": 986,
-    "texte": "C’est une classification binaire supervisée. La cible vaut un si l’Insee recense au moins une boulangerie-pâtisserie en 2025, zéro sinon."
+    "texte": "Je fais de la classification binaire supervisée. Pour chaque commune, l’Insee me donne la réponse dans sa base des équipements de 2025. La cible vaut un dès la première boulangerie-pâtisserie recensée, et zéro sinon."
    },
    {
     "nom": "q14_sources",
     "scene": "sources",
-    "voix": 51.844,
-    "debut": 51.644,
+    "voix": 49.827,
+    "debut": 49.697,
     "f": 1407,
     "texte": "La jointure à gauche conserve toutes les communes. Je vérifie les totaux départementaux avant de compléter les absences par zéro. Puis je retire le comptage pour éviter une fuite de cible."
    },
    {
     "nom": "q14_champ",
     "scene": "carte",
-    "voix": 68.246,
-    "debut": 67.996,
+    "voix": 64.114,
+    "debut": 63.891,
     "f": 1780,
     "texte": "Une fois le champ limité à la métropole et les communes sans habitant écartées, j’obtiens 34 740 communes."
    },
    {
     "nom": "q14_ouest",
     "scene": "carte",
-    "voix": 77.42,
-    "debut": 77.292,
+    "voix": 72.095,
+    "debut": 71.98,
     "f": 1994,
     "texte": "Pour le test, j’ai réservé quatre régions de l’Ouest. Ça fait 6 828 communes dans des départements que le modèle ne verra jamais pendant son entraînement."
    },
    {
     "nom": "q14_dev",
     "scene": "carte",
-    "voix": 90.089,
-    "debut": 89.889,
+    "voix": 83.094,
+    "debut": 82.98,
     "f": 2276,
-    "texte": "Les 27 912 autres communes servent au développement. Les coordonnées des mairies servent uniquement à tracer la carte."
+    "texte": "Il reste 27 912 communes pour explorer les données et choisir le modèle. Les coordonnées des mairies servent à tracer cette carte. Elles ne font pas partie des variables prédictives."
    },
    {
     "nom": "q14_atypique",
     "scene": "atypique",
-    "voix": 100.819,
-    "debut": 100.619,
+    "voix": 96.248,
+    "debut": 95.989,
     "f": 2601,
-    "texte": "La médiane est de 406 habitants. Certains cas extrêmes s’expliquent. À Roissy, les emplois dépassent la population car des salariés viennent d’ailleurs."
+    "texte": "La population est très asymétrique. La médiane est de 406 habitants, alors que Paris dépasse deux millions. J’ai aussi vérifié les valeurs atypiques. À Roissy-en-France, les emplois dépassent largement la population, car des salariés viennent travailler d’ailleurs. J’ai conservé ce cas."
    },
    {
     "nom": "q14_taille",
     "scene": "explore",
-    "voix": 113.258,
-    "debut": 113.058,
+    "voix": 113.728,
+    "debut": 113.597,
     "f": 3048,
     "texte": "La part équipée passe d’environ 2 % dans les plus petites communes à presque 100 % au-delà de 5 000 habitants."
    },
    {
     "nom": "q14_milieu",
     "scene": "explore",
-    "voix": 124.138,
-    "debut": 124.009,
+    "voix": 123.24,
+    "debut": 123.125,
     "f": 3306,
     "texte": "Entre 801 et 1 000 habitants, en revanche, presque une commune sur deux est équipée. Comment les départager ?"
    },
    {
     "nom": "q14_pearson",
     "scene": "explore",
-    "voix": 133.375,
-    "debut": 133.175,
+    "voix": 131.178,
+    "debut": 131.067,
     "f": 3506,
-    "texte": "La corrélation de Pearson vaut seulement 0,13. Une droite résume mal cette progression qui finit par plafonner."
+    "texte": "La corrélation de Pearson entre population et présence n’est pourtant que de 0,13. La proportion monte, puis plafonne. Une droite sur les populations brutes résume mal cette relation."
    },
    {
     "nom": "q14_emploi",
     "scene": "emploi",
-    "voix": 144.065,
-    "debut": 143.865,
+    "voix": 144.435,
+    "debut": 144.195,
     "f": 3853,
-    "texte": "Mon hypothèse est qu’un pôle d’emploi attire aussi des clients extérieurs. Je rapporte les emplois salariés à cent habitants."
+    "texte": "Mon hypothèse, c’est qu’un bourg où l’on vient travailler peut avoir une clientèle plus large que ses seuls habitants. J’ai donc calculé le nombre d’emplois salariés pour cent habitants."
    },
    {
     "nom": "q14_compare",
     "scene": "emploi",
-    "voix": 154.429,
-    "debut": 154.304,
+    "voix": 155.779,
+    "debut": 155.666,
     "f": 4137,
     "texte": "Entre 701 et 900 habitants, je compare deux groupes. En dessous de dix emplois salariés pour cent habitants, 32 % des communes sont équipées. À partir de dix, on passe à 54 %."
    },
    {
     "nom": "q14_causal",
     "scene": "emploi",
-    "voix": 171.165,
-    "debut": 170.965,
+    "voix": 170.343,
+    "debut": 170.225,
     "f": 4517,
-    "texte": "Cette association ne prouve aucune causalité. Les emplois comptés peuvent même inclure des boulangers."
+    "texte": "C’est un indice utile pour prédire. Ça ne prouve pas qu’ajouter des emplois ferait ouvrir une boulangerie. Parmi les salariés, il peut même y avoir des boulangers."
    },
    {
     "nom": "q14_colonnes",
     "scene": "pipeline",
-    "voix": 179.053,
-    "debut": 178.789,
+    "voix": 181.632,
+    "debut": 181.396,
     "f": 4786,
     "texte": "Au total, j’utilise dix variables numériques, comme la densité ou la part de résidences secondaires, et deux catégories qui situent la commune dans son aire d’attraction."
    },
    {
     "nom": "q14_missing",
     "scene": "pipeline",
-    "voix": 190.757,
-    "debut": 190.557,
+    "voix": 191.857,
+    "debut": 191.727,
     "f": 5045,
     "texte": "Le niveau de vie manque dans 13 % des cas, surtout dans les petites communes. Les supprimer biaiserait l’échantillon."
    },
    {
     "nom": "q14_transform",
     "scene": "pipeline",
-    "voix": 200.443,
-    "debut": 200.243,
+    "voix": 200.218,
+    "debut": 200.088,
     "f": 5331,
     "texte": "Dans chaque pli, le pipeline apprend sur l’entraînement la médiane des revenus, les échelles et les catégories. Je les réutilise en validation."
    },
    {
     "nom": "q14_echelle",
     "scene": "echelle",
-    "voix": 212.486,
-    "debut": 212.286,
+    "voix": 210.738,
+    "debut": 210.486,
     "f": 5685,
-    "texte": "Pour standardiser, je retire la moyenne et je divise par l’écart-type. Pour chaque catégorie, je crée une colonne binaire."
+    "texte": "Concrètement, je centre chaque variable numérique sur sa moyenne et je divise par son écart-type. Les grandes unités pèsent ainsi moins sur les distances. Pour les catégories, l’encodage one-hot évite de créer un ordre artificiel."
    },
    {
     "nom": "q14_clusters",
     "scene": "profils",
-    "voix": 222.429,
-    "debut": 222.229,
+    "voix": 226.274,
+    "debut": 226.144,
     "f": 6094,
     "texte": "Pour explorer les profils, j’applique K-means à six mesures des ménages et du logement, sans la cible."
    },
    {
     "nom": "q14_centres",
     "scene": "centres",
-    "voix": 231.703,
-    "debut": 231.503,
+    "voix": 234.386,
+    "debut": 234.129,
     "f": 6346,
-    "texte": "En non supervisé, on alterne attribution au centre le plus proche et recalcul des centres. Sur dix départs, je garde la plus faible inertie."
+    "texte": "C’est un apprentissage non supervisé. Chaque commune rejoint le centre le plus proche. On recalcule ensuite chaque centre par une moyenne, puis on recommence. Sur dix initialisations, je conserve le résultat de plus faible inertie."
    },
    {
     "nom": "q14_projection",
     "scene": "profils",
-    "voix": 243.753,
-    "debut": 243.553,
+    "voix": 249.413,
+    "debut": 249.298,
     "f": 6733,
-    "texte": "Je représente les trois groupes sur deux axes grâce à l’analyse en composantes principales. Ils restituent environ 56 % de la variance."
+    "texte": "J’ai choisi trois groupes pour faciliter la lecture. Ici, l’analyse en composantes principales permet de les visualiser sur deux axes. Ensemble, ils restituent un peu plus de la moitié de la variance."
    },
    {
     "nom": "q14_axes",
     "scene": "axes",
-    "voix": 255.251,
-    "debut": 255.052,
+    "voix": 263.404,
+    "debut": 263.127,
     "f": 7087,
-    "texte": "Le premier axe maximise la variance. Le second fait de même perpendiculairement au premier. Je compare ensuite les groupes à la cible."
+    "texte": "Le premier axe garde le plus de variance possible. Le second fait de même dans une direction perpendiculaire. Je compare ensuite les profils à la cible, qui n’a servi ni à former ces groupes ni à calculer ces axes."
    },
    {
     "nom": "q14_profils",
     "scene": "profils",
-    "voix": 267.446,
-    "debut": 267.246,
+    "voix": 277.972,
+    "debut": 277.842,
     "f": 7436,
     "texte": "Le groupe B est le plus souvent équipé, malgré une population médiane inférieure au groupe A. Chaque groupe contient les deux réponses."
    },
    {
     "nom": "q14_dummy",
     "scene": "critere",
-    "voix": 279.216,
-    "debut": 279.016,
+    "voix": 288.133,
+    "debut": 288.003,
     "f": 7748,
     "texte": "Prédire toujours l’absence donnerait environ deux tiers de bonnes réponses, en manquant toutes les présences."
    },
    {
     "nom": "q14_f1",
     "scene": "critere",
-    "voix": 288.214,
-    "debut": 288.014,
+    "voix": 295.888,
+    "debut": 295.767,
     "f": 8042,
-    "texte": "Le F1 combine précision et rappel. Parmi mes présences annoncées, combien sont justes ? C’est la précision. Parmi les présences réelles, combien ai-je retrouvées ? C’est le rappel."
+    "texte": "J’ai choisi le F1. Il combine la précision et le rappel. La précision, c’est la part de mes annonces de présence qui sont justes. Le rappel, c’est la part des présences réelles que je retrouve."
    },
    {
     "nom": "q14_harmonique",
     "scene": "critere",
-    "voix": 305.174,
-    "debut": 304.974,
+    "voix": 309.648,
+    "debut": 309.518,
     "f": 8376,
     "texte": "Cette moyenne harmonique pénalise le critère le plus faible. Je fixe le même seuil de 0,50 pour tous."
    },
    {
     "nom": "q14_modeles",
     "scene": "ensemble",
-    "voix": 315.325,
-    "debut": 315.081,
+    "voix": 318.408,
+    "debut": 318.19,
     "f": 8630,
     "texte": "Ma référence est une régression logistique régularisée, avec la population seule. J’essaie ensuite la même méthode avec les douze variables. Enfin, le degré deux ajoute des carrés et des interactions."
    },
    {
     "nom": "q14_penalite",
     "scene": "penalite",
-    "voix": 331.928,
-    "debut": 331.728,
+    "voix": 332.916,
+    "debut": 332.662,
     "f": 9018,
-    "texte": "La sigmoïde transforme la combinaison des variables en score. J’ajuste les coefficients avec une perte logarithmique et une pénalité L2. Plus C est petit, plus les grands coefficients sont pénalisés."
+    "texte": "La logistique combine les variables avec des coefficients, puis une sigmoïde donne un score entre zéro et un. L’apprentissage minimise une perte logarithmique avec une pénalité L2. Elle limite les grands coefficients. Plus le paramètre C est petit, plus cette contrainte est forte."
    },
    {
     "nom": "q14_arbres",
     "scene": "ensemble",
-    "voix": 349.492,
-    "debut": 349.363,
+    "voix": 351.841,
+    "debut": 351.725,
     "f": 9514,
     "texte": "J’ai aussi testé trois manières de combiner des modèles. La forêt fait la moyenne des scores de cent vingt arbres. Le boosting ajoute des corrections successives. Et le stacking apprend à combiner les scores de trois modèles."
    },
    {
     "nom": "q14_stack",
     "scene": "ensemble",
-    "voix": 367.236,
-    "debut": 367.036,
+    "voix": 367.285,
+    "debut": 367.163,
     "f": 9904,
-    "texte": "Pour le stacking, une logistique finale combine les trois scores hors pli. Chaque commune reçoit des scores produits sans elle."
+    "texte": "Pour ce dernier, la régression logistique finale reçoit les scores d’une logistique, d’une forêt et d’un boosting. Pour chaque commune, ces scores ont été produits par des modèles qui n’avaient pas appris sur elle."
    },
    {
     "nom": "q14_bagging",
     "scene": "bagging",
-    "voix": 378.311,
-    "debut": 378.111,
+    "voix": 380.377,
+    "debut": 380.117,
     "f": 10215,
-    "texte": "La forêt utilise le bagging. Chaque arbre apprend sur un tirage avec remise et choisit ses séparations parmi des variables tirées au hasard. Cette diversité réduit souvent la variance."
+    "texte": "Un arbre sépare les communes par une suite de questions. Dans la forêt, j’utilise le bagging. Chaque arbre apprend sur un tirage avec remise et n’examine qu’une partie des variables à chaque séparation. Cette diversité aide à réduire la variance."
    },
    {
     "nom": "q14_gradient",
     "scene": "gradient",
-    "voix": 393.999,
-    "debut": 393.799,
+    "voix": 397.181,
+    "debut": 396.915,
     "f": 10639,
-    "texte": "Le boosting par gradient corrige progressivement les erreurs. Le taux règle la taille des corrections. Les histogrammes facilitent la recherche des coupures."
+    "texte": "Dans le boosting par gradient, chaque nouvel arbre cherche à réduire la perte de l’ensemble. Le taux d’apprentissage règle la taille de sa contribution. J’utilise la version par histogrammes, qui regroupe les valeurs en intervalles pour chercher les coupures."
    },
    {
     "nom": "q14_plis",
     "scene": "validation",
-    "voix": 406.236,
-    "debut": 406.036,
+    "voix": 412.982,
+    "debut": 412.852,
     "f": 11030,
     "texte": "Je sépare le choix des réglages de leur évaluation par validation croisée imbriquée, avec cinq plis externes communs à tous les modèles."
    },
    {
     "nom": "q14_interne",
     "scene": "validation",
-    "voix": 417.416,
-    "debut": 417.216,
+    "voix": 422.713,
+    "debut": 422.589,
     "f": 11358,
-    "texte": "Je réserve un pli pour évaluer. Sur les quatre autres, je règle par validation à trois plis, puis je réentraîne avant d’évaluer."
+    "texte": "Je réserve un pli pour évaluer. Dans les quatre autres, je compare les réglages par validation croisée à trois plis. Je réentraîne ensuite le modèle sur les quatre plis, avant de le noter sur le cinquième."
    },
    {
     "nom": "q14_strates",
     "scene": "strates",
-    "voix": 429.764,
-    "debut": 429.564,
+    "voix": 436.38,
+    "debut": 436.127,
     "f": 11677,
-    "texte": "La stratification conserve environ 34,5 % de présences dans chaque pli. En cinq tours, chaque commune est évaluée une fois."
+    "texte": "Les plis sont stratifiés. Chacun garde environ 34,5 % de communes équipées. Je répète cinq fois l’évaluation externe. Chacune des communes est évaluée une seule fois, hors de son entraînement."
    },
    {
     "nom": "q14_balance",
     "scene": "balance",
-    "voix": 441.856,
-    "debut": 441.656,
+    "voix": 449.803,
+    "debut": 449.673,
     "f": 12027,
     "texte": "Pour rééquilibrer, je répète des communes équipées jusqu’à égalité des classes. Ce suréchantillonnage se fait uniquement dans l’entraînement, après séparation."
    },
    {
     "nom": "q14_echantillons",
     "scene": "echantillons",
-    "voix": 455.077,
-    "debut": 454.877,
+    "voix": 461.418,
+    "debut": 461.168,
     "f": 12397,
-    "texte": "Le sous-échantillonnage retire des exemples majoritaires. Les deux méthodes donnent presque le même F1 sur la logistique. Je préfère conserver toutes les communes."
+    "texte": "Dans le second carnet, j’ai aussi essayé le sous-échantillonnage, qui retire des exemples de la classe majoritaire. Sur la logistique, les deux stratégies donnent des F1 presque identiques. J’ai gardé le suréchantillonnage pour conserver toutes les communes d’origine."
    },
    {
     "nom": "q14_retrait",
     "scene": "retrait",
-    "voix": 468.546,
-    "debut": 468.346,
+    "voix": 479.017,
+    "debut": 478.887,
     "f": 12862,
     "texte": "J’ai retiré séparément le revenu, l’emploi et l’aire d’attraction. L’emploi coûte le plus lorsqu’on le retire, environ un tiers de point de F1."
    },
    {
     "nom": "q14_echec",
     "scene": "essais",
-    "voix": 482.49,
-    "debut": 482.245,
+    "voix": 491.128,
+    "debut": 490.91,
     "f": 13289,
     "texte": "Un essai a clairement moins bien marché. J’ai remplacé les dix variables numériques par deux composantes principales, en gardant les catégories. Le F1 de la logistique chute de 0,778 à 0,636."
    },
    {
     "nom": "q14_interpretation",
     "scene": "essais",
-    "voix": 499.763,
-    "debut": 499.563,
+    "voix": 506.133,
+    "debut": 506.017,
     "f": 13699,
-    "texte": "Cette seconde ACP est réapprise dans chaque pli. Conserver la variance ne garantit pas de conserver les informations utiles pour prédire."
+    "texte": "C’est une autre projection que celle utilisée pour visualiser les groupes. Ici, les axes sont réappris dans chaque pli. Préserver des directions de forte variance ne garantit pas qu’on conserve l’information utile pour séparer les deux classes."
    },
    {
     "nom": "q14_gain",
     "scene": "essais",
-    "voix": 510.987,
-    "debut": 510.787,
+    "voix": 521.373,
+    "debut": 521.243,
     "f": 14084,
     "texte": "En revanche, le suréchantillonnage fait passer le rappel de la logistique de 69 à 78 %, au prix d’une précision plus faible."
    },
    {
     "nom": "q14_courbes",
     "scene": "courbes",
-    "voix": 521.696,
-    "debut": 521.454,
+    "voix": 530.715,
+    "debut": 530.499,
     "f": 14407,
     "texte": "Pour vérifier si le modèle apprend trop par cœur, je trace ses courbes d’apprentissage. Sur 2 232 communes, le boosting de référence est presque parfait à l’entraînement. Son F1 en validation n’est que de 0,779."
    },
    {
     "nom": "q14_ecart",
     "scene": "courbes",
-    "voix": 541.215,
-    "debut": 541.015,
+    "voix": 547.728,
+    "debut": 547.598,
     "f": 14873,
     "texte": "Avec davantage de données, l’écart passe de vingt-deux à quatre points. Le surapprentissage devient moins marqué."
    },
    {
     "nom": "q14_biais",
     "scene": "biais",
-    "voix": 550.415,
-    "debut": 550.215,
+    "voix": 555.719,
+    "debut": 555.461,
     "f": 15157,
-    "texte": "Deux courbes proches mais basses peuvent signaler du sous-apprentissage. Une règle trop simple crée du biais. Une forte sensibilité aux exemples traduit une variance élevée."
+    "texte": "Deux courbes proches ne suffisent pas. Sur la logistique de référence, elles restent plus basses. Une frontière trop simple peut introduire du biais et conduire au sous-apprentissage. Un modèle trop sensible à l’échantillon risque, lui, d’avoir une forte variance."
    },
    {
     "nom": "q14_choix",
     "scene": "choix",
-    "voix": 565.557,
-    "debut": 565.326,
+    "voix": 572.333,
+    "debut": 572.123,
     "f": 15581,
     "texte": "En validation, la population seule atteint 0,753. La logistique enrichie monte à 0,778. Le meilleur F1 moyen est celui du boosting équilibré, à 0,798."
    },
    {
     "nom": "q14_prudence",
     "scene": "choix",
-    "voix": 584.511,
-    "debut": 584.311,
+    "voix": 589.174,
+    "debut": 589.055,
     "f": 16054,
-    "texte": "L’avance sur la logistique équilibrée reste inférieure à trois dixièmes de point. C’est peu face à la dispersion entre les plis."
+    "texte": "Son avance sur la logistique équilibrée reste cependant inférieure à trois dixièmes de point. Regardez les cinq points. La dispersion entre les plis est plus grande que cet écart. Je garde la règle que j’avais fixée pour choisir."
    },
    {
     "nom": "q14_optimiser",
     "scene": "optimiser",
-    "voix": 595.933,
-    "debut": 595.733,
+    "voix": 604.267,
+    "debut": 604.137,
     "f": 16421,
     "texte": "Je relance la grille sur tout le développement. Chaque ligne du graphique en coordonnées parallèles relie quatre hyperparamètres au F1 moyen des trois plis internes."
    },
    {
     "nom": "q14_regle",
     "scene": "optimiser",
-    "voix": 609.082,
-    "debut": 608.803,
+    "voix": 615.751,
+    "debut": 615.501,
     "f": 16884,
     "texte": "Sur les seize réglages, je retiens cent cinquante étapes, un taux de 0,12, sept feuilles au maximum et au moins vingt observations par feuille. Je réentraîne alors sur toutes les communes de développement."
    },
    {
     "nom": "q14_seuils",
     "scene": "seuils",
-    "voix": 626.166,
-    "debut": 625.966,
+    "voix": 630.752,
+    "debut": 630.502,
     "f": 17281,
-    "texte": "Sur les prédictions hors pli, relever le seuil améliore la précision mais réduit le rappel. Cette courbe montre le compromis. Je garde 0,50."
+    "texte": "Sur les prédictions hors pli, j’ai regardé ce que change le seuil. Passer de 0,35 à 0,65 fait monter la précision, mais le rappel baisse. Je conserve le seuil commun de 0,50. La courbe précision-rappel montre ce compromis."
    },
    {
     "nom": "q14_aire",
     "scene": "seuils",
-    "voix": 638.783,
-    "debut": 638.583,
+    "voix": 648.052,
+    "debut": 647.79,
     "f": 17737,
-    "texte": "La courbe ROC compare le rappel au taux de faux positifs. Son aire de 0,922 mesure la qualité du classement sur tous les seuils."
+    "texte": "La courbe ROC met le rappel en regard du taux de faux positifs. L’aire sous cette courbe vaut environ 0,922. Elle mesure la qualité du classement sur l’ensemble des seuils. Elle ne donne pas le pourcentage de réponses correctes."
    },
    {
     "nom": "q14_test",
     "scene": "test",
-    "voix": 651.536,
-    "debut": 651.305,
+    "voix": 664.298,
+    "debut": 664.087,
     "f": 18139,
     "texte": "J’ouvre maintenant le test dans l’Ouest. Le F1 passe de 0,803 avec la population seule à 0,824 avec la logistique enrichie. Le boosting équilibré atteint 0,835."
    },
    {
     "nom": "q14_foret",
     "scene": "test",
-    "voix": 671.389,
-    "debut": 671.258,
+    "voix": 682.017,
+    "debut": 681.899,
     "f": 18637,
     "texte": "Le classement change aussi. La forêt arrive cette fois en tête, à 0,839. Je garde le modèle choisi en validation. Si j’en changeais à ce stade, le test ne serait plus indépendant."
    },
    {
     "nom": "q14_comparatif",
     "scene": "comparatif",
-    "voix": 686.398,
-    "debut": 686.198,
+    "voix": 695.128,
+    "debut": 694.871,
     "f": 18954,
-    "texte": "Voici les dix variantes sur les mêmes données. La forêt obtient une meilleure exactitude, mais le boosting équilibré retrouve davantage de communes équipées."
+    "texte": "Voici les dix variantes, évaluées sur les mêmes communes avec les mêmes métriques. L’exactitude, c’est la proportion de réponses correctes. La forêt en obtient davantage. En revanche, le boosting équilibré retrouve une plus grande part des communes équipées."
    },
    {
     "nom": "q14_matrice",
     "scene": "matrice",
-    "voix": 698.365,
-    "debut": 698.165,
+    "voix": 711.399,
+    "debut": 711.269,
     "f": 19373,
     "texte": "Sur la ligne des 2 944 présences réelles, le modèle en retrouve 2 604 et en manque 340."
    },
    {
     "nom": "q14_precision",
     "scene": "matrice",
-    "voix": 708.532,
-    "debut": 708.413,
+    "voix": 720.257,
+    "debut": 720.15,
     "f": 19716,
     "texte": "Ça donne un rappel de 88,5 %. Mais il annonce aussi 688 présences à tort. Parmi toutes les présences annoncées, environ 79 % sont justes. C’est la précision."
    },
    {
     "nom": "q14_bilan",
     "scene": "bilan",
-    "voix": 725.256,
-    "debut": 725.021,
+    "voix": 734.732,
+    "debut": 734.521,
     "f": 20106,
     "texte": "Par rapport à la population seule, je retrouve donc 371 présences de plus. En contrepartie, je produis 306 fausses alertes supplémentaires."
    },
    {
     "nom": "q14_solde",
     "scene": "bilan",
-    "voix": 738.365,
-    "debut": 738.236,
+    "voix": 746.212,
+    "debut": 746.097,
     "f": 20429,
     "texte": "Au total, ça fait 65 erreurs en moins. Ce qui change le plus, finalement, c’est la nature des erreurs."
    },
    {
     "nom": "q14_tranche",
     "scene": "tranche",
-    "voix": 748.067,
-    "debut": 747.867,
+    "voix": 754.532,
+    "debut": 754.402,
     "f": 20640,
     "texte": "Entre 801 et 1 000 habitants, le taux d’erreur passe de 46 à 37 %. Plus d’une commune sur trois reste mal classée."
    },
    {
     "nom": "q14_regions",
     "scene": "regions",
-    "voix": 760.094,
-    "debut": 759.894,
+    "voix": 764.929,
+    "debut": 764.799,
     "f": 21010,
     "texte": "Le F1 varie selon les régions. Il atteint 0,785 en Normandie et 0,874 dans les Pays de la Loire."
    },
    {
     "nom": "q14_importance",
     "scene": "importance",
-    "voix": 772.0,
-    "debut": 771.8,
+    "voix": 775.285,
+    "debut": 775.046,
     "f": 21382,
-    "texte": "Quand je mélange les populations sans réentraîner le modèle, le F1 perd plus de trente points. Cette permutation montre sa dépendance à la population."
+    "texte": "La population reste centrale. Quand je mélange ses valeurs entre les communes du test, sans réentraîner le modèle, le F1 perd en moyenne plus de trente points. Cette expérience mesure la dépendance du modèle à cette variable."
    },
    {
     "nom": "q14_retour",
     "scene": "duofin",
-    "voix": 785.043,
-    "debut": 784.793,
+    "voix": 790.099,
+    "debut": 789.874,
     "f": 21740,
     "texte": "Revenons à nos deux communes. À La Vernelle, le modèle annonce une présence, à tort. À Mittainvilliers-Vérigny, c’est l’inverse. La boulangerie est bien là, et le modèle la manque."
    },
    {
     "nom": "q14_explication",
     "scene": "duofin",
-    "voix": 799.931,
-    "debut": 799.731,
+    "voix": 802.974,
+    "debut": 802.844,
     "f": 22076,
     "texte": "J’ai choisi deux villages mal classés, proches de huit cents habitants. Le premier compte davantage d’emplois par habitant. Ici, la tendance moyenne s’inverse."
    },
    {
     "nom": "q14_limite",
     "scene": "final",
-    "voix": 812.961,
-    "debut": 812.761,
+    "voix": 814.293,
+    "debut": 814.062,
     "f": 22513,
-    "texte": "La population donne une première indication. L’emploi et le logement aident à départager les bourgs intermédiaires. Cet inventaire de 2025 ne permet pas de prédire la rentabilité d’une ouverture."
+    "texte": "Ce que je retiens, c’est que la population donne une première indication. L’emploi et le logement aident à départager les bourgs de taille intermédiaire. Je décris un inventaire de 2025. Je ne peux pas en déduire où ouvrir une boulangerie rentable."
    },
    {
     "nom": "q14_fin",
     "scene": "final",
-    "voix": 829.804,
-    "debut": 829.604,
+    "voix": 831.329,
+    "debut": 831.199,
     "f": 22948,
     "texte": "Je referais cette expérience sur un autre territoire. Merci pour votre attention. Je suis prêt à répondre à vos questions."
    }
@@ -530,197 +530,197 @@
     "titre": "Deux habitants d’écart"
    },
    {
-    "debut": 38.864,
+    "debut": 33.848,
     "scene": "binaire",
     "titre": "Définir la tâche supervisée"
    },
    {
-    "debut": 51.644,
+    "debut": 49.697,
     "scene": "sources",
     "titre": "Vérifier la cible"
    },
    {
-    "debut": 67.996,
+    "debut": 63.891,
     "scene": "carte",
     "titre": "Réserver l’Ouest"
    },
    {
-    "debut": 100.619,
+    "debut": 95.989,
     "scene": "atypique",
     "titre": "Contrôler les valeurs extrêmes"
    },
    {
-    "debut": 113.058,
+    "debut": 113.597,
     "scene": "explore",
     "titre": "L’effet de la population"
    },
    {
-    "debut": 143.865,
+    "debut": 144.195,
     "scene": "emploi",
     "titre": "L’hypothèse du bassin d’emploi"
    },
    {
-    "debut": 178.789,
+    "debut": 181.396,
     "scene": "pipeline",
     "titre": "Préparer les variables"
    },
    {
-    "debut": 212.286,
+    "debut": 210.486,
     "scene": "echelle",
     "titre": "Centrer, réduire et encoder"
    },
    {
-    "debut": 222.229,
+    "debut": 226.144,
     "scene": "profils",
     "titre": "Décrire trois profils"
    },
    {
-    "debut": 231.503,
+    "debut": 234.129,
     "scene": "centres",
     "titre": "Comprendre les centres de K-means"
    },
    {
-    "debut": 243.553,
+    "debut": 249.298,
     "scene": "profils",
     "titre": "Décrire trois profils"
    },
    {
-    "debut": 255.052,
+    "debut": 263.127,
     "scene": "axes",
     "titre": "Expliquer les axes de l’ACP"
    },
    {
-    "debut": 267.246,
+    "debut": 277.842,
     "scene": "profils",
     "titre": "Décrire trois profils"
    },
    {
-    "debut": 279.016,
+    "debut": 288.003,
     "scene": "critere",
     "titre": "Précision, rappel et F1"
    },
    {
-    "debut": 315.081,
+    "debut": 318.19,
     "scene": "ensemble",
     "titre": "Comparer les familles"
    },
    {
-    "debut": 331.728,
+    "debut": 332.662,
     "scene": "penalite",
     "titre": "Relier la sigmoïde et la pénalité L2"
    },
    {
-    "debut": 349.363,
+    "debut": 351.725,
     "scene": "ensemble",
     "titre": "Comparer les familles"
    },
    {
-    "debut": 378.111,
+    "debut": 380.117,
     "scene": "bagging",
     "titre": "Distinguer les arbres de la forêt"
    },
    {
-    "debut": 393.799,
+    "debut": 396.915,
     "scene": "gradient",
     "titre": "Préciser la correction par gradient"
    },
    {
-    "debut": 406.036,
+    "debut": 412.852,
     "scene": "validation",
     "titre": "Deux niveaux de validation"
    },
    {
-    "debut": 429.564,
+    "debut": 436.127,
     "scene": "strates",
     "titre": "Conserver les proportions"
    },
    {
-    "debut": 441.656,
+    "debut": 449.673,
     "scene": "balance",
     "titre": "Répéter sans contaminer"
    },
    {
-    "debut": 454.877,
+    "debut": 461.168,
     "scene": "echantillons",
     "titre": "Comparer les deux rééquilibrages"
    },
    {
-    "debut": 468.346,
+    "debut": 478.887,
     "scene": "retrait",
     "titre": "Retirer une famille de variables"
    },
    {
-    "debut": 482.245,
+    "debut": 490.91,
     "scene": "essais",
     "titre": "Une réduction qui coûte cher"
    },
    {
-    "debut": 521.454,
+    "debut": 530.499,
     "scene": "courbes",
     "titre": "Diagnostiquer le surapprentissage"
    },
    {
-    "debut": 550.215,
+    "debut": 555.461,
     "scene": "biais",
     "titre": "Interpréter les écarts entre courbes"
    },
    {
-    "debut": 565.326,
+    "debut": 572.123,
     "scene": "choix",
     "titre": "Arrêter le choix du modèle"
    },
    {
-    "debut": 595.733,
+    "debut": 604.137,
     "scene": "optimiser",
     "titre": "Régler puis réentraîner"
    },
    {
-    "debut": 625.966,
+    "debut": 630.502,
     "scene": "seuils",
     "titre": "Lire les courbes précision-rappel et ROC"
    },
    {
-    "debut": 651.305,
+    "debut": 664.087,
     "scene": "test",
     "titre": "Ouvrir le test géographique"
    },
    {
-    "debut": 686.198,
+    "debut": 694.871,
     "scene": "comparatif",
     "titre": "Comparer les dix variantes"
    },
    {
-    "debut": 698.165,
+    "debut": 711.269,
     "scene": "matrice",
     "titre": "Lire les erreurs"
    },
    {
-    "debut": 725.021,
+    "debut": 734.521,
     "scene": "bilan",
     "titre": "Mesurer le compromis"
    },
    {
-    "debut": 747.867,
+    "debut": 754.402,
     "scene": "tranche",
     "titre": "Revenir aux bourgs intermédiaires"
    },
    {
-    "debut": 759.894,
+    "debut": 764.799,
     "scene": "regions",
     "titre": "Comprendre les écarts régionaux"
    },
    {
-    "debut": 771.8,
+    "debut": 775.046,
     "scene": "importance",
     "titre": "Mélanger une variable"
    },
    {
-    "debut": 784.793,
+    "debut": 789.874,
     "scene": "duofin",
     "titre": "Donner la réponse"
    },
    {
-    "debut": 812.761,
+    "debut": 814.062,
     "scene": "final",
     "titre": "Conclure et ouvrir la discussion"
    }
@@ -733,37 +733,37 @@
    },
    {
     "numero": 2,
-    "debut": 38.864,
+    "debut": 33.848,
     "titre": "Que représente une ligne ?"
    },
    {
     "numero": 3,
-    "debut": 100.619,
+    "debut": 95.989,
     "titre": "Quels indices observer ?"
    },
    {
     "numero": 4,
-    "debut": 178.789,
+    "debut": 181.396,
     "titre": "Comment prédire ?"
    },
    {
     "numero": 5,
-    "debut": 406.036,
+    "debut": 412.852,
     "titre": "Comment choisir sans tricher ?"
    },
    {
     "numero": 6,
-    "debut": 468.346,
+    "debut": 478.887,
     "titre": "Quels essais ont été utiles ?"
    },
    {
     "numero": 7,
-    "debut": 651.305,
+    "debut": 664.087,
     "titre": "Que change le modèle dans l’Ouest ?"
    },
    {
     "numero": 8,
-    "debut": 784.793,
+    "debut": 789.874,
     "titre": "Que peut-on en conclure ?"
    }
   ]
@@ -777,115 +777,115 @@
     ],
     [
      "Je",
-     1.194
+     1.013
     ],
     [
      "vais",
-     1.379
+     1.181
     ],
     [
      "commencer",
-     1.656
+     1.434
     ],
     [
      "par",
-     2.024
+     1.772
     ],
     [
      "vous",
-     2.301
+     2.025
     ],
     [
      "présenter",
-     2.486
+     2.193
     ],
     [
      "deux",
-     2.947
+     2.615
     ],
     [
      "communes.",
-     3.131
+     2.784
     ],
     [
      "À",
-     4.233
+     3.712
     ],
     [
      "gauche,",
-     4.51
+     3.965
     ],
     [
      "La",
-     5.063
+     4.471
     ],
     [
      "Vernelle,",
-     5.525
+     4.893
     ],
     [
      "dans",
-     6.355
+     5.652
     ],
     [
      "l’Indre,",
-     6.539
+     5.82
     ],
     [
      "avec",
-     7.277
+     6.495
     ],
     [
      "799",
-     7.554
+     6.748
     ],
     [
      "habitants.",
-     8.937
+     8.013
     ],
     [
      "À",
-     10.039
+     8.941
     ],
     [
      "droite,",
-     10.316
+     9.194
     ],
     [
      "Mittainvilliers-Vérigny,",
-     10.961
+     9.785
     ],
     [
      "en",
-     12.806
+     11.471
     ],
     [
      "Eure-et-Loir.",
-     12.898
+     11.556
     ],
     [
      "801",
-     14.369
+     12.821
     ],
     [
      "habitants.",
-     15.292
+     13.665
     ]
    ],
    "cc": [
     [
      0.0,
-     4.233,
+     3.712,
      "Bonjour. Je vais commencer\npar vous présenter deux communes."
     ],
     [
-     4.233,
-     10.039,
+     3.712,
+     8.941,
      "À gauche, La Vernelle,\ndans l’Indre, avec 799 habitants."
     ],
     [
-     10.039,
-     15.792,
+     8.941,
+     14.132,
      "À droite, Mittainvilliers-Vérigny,\nen Eure-et-Loir. 801 habitants."
     ]
    ]
@@ -898,99 +898,99 @@
     ],
     [
      "habitants",
-     0.49
+     0.431
     ],
     [
      "d’écart.",
-     0.979
+     0.863
     ],
     [
      "Pourtant,",
-     1.527
+     1.345
     ],
     [
      "dans",
-     2.074
+     1.827
     ],
     [
      "une",
-     2.621
+     2.309
     ],
     [
      "seule",
-     3.167
+     2.79
     ],
     [
      "de",
-     3.715
+     3.272
     ],
     [
      "ces",
-     4.262
+     3.754
     ],
     [
      "deux",
-     4.809
+     4.236
     ],
     [
      "communes,",
-     5.356
+     4.718
     ],
     [
      "l’Insee",
-     5.904
+     5.2
     ],
     [
      "recense",
-     6.45
+     5.681
     ],
     [
      "une",
-     6.997
+     6.163
     ],
     [
      "boulangerie.",
-     7.544
+     6.645
     ],
     [
      "Si",
-     8.092
+     7.127
     ],
     [
      "vous",
-     8.639
+     7.609
     ],
     [
      "deviez",
-     9.186
+     8.091
     ],
     [
      "choisir,",
-     9.732
+     8.572
     ],
     [
      "laquelle",
-     10.279
+     9.054
     ],
     [
      "prendriez-vous ?",
-     10.827
+     9.536
     ]
    ],
    "cc": [
     [
      0.0,
-     5.904,
+     5.2,
      "Deux habitants d’écart. Pourtant,\ndans une seule de ces deux communes,"
     ],
     [
-     5.904,
-     8.092,
+     5.2,
+     7.127,
      "l’Insee recense une boulangerie."
     ],
     [
-     8.092,
-     11.494,
+     7.127,
+     10.138,
      "Si vous deviez choisir,\nlaquelle prendriez-vous ?"
     ]
    ]
@@ -1003,66 +1003,66 @@
     ],
     [
      "population",
-     0.212
+     0.191
     ],
     [
      "suffit-elle",
-     0.742
+     0.669
     ],
     [
      "à",
-     1.697
+     1.529
     ],
     [
      "prédire",
-     1.803
+     1.624
     ],
     [
      "cette",
-     2.439
+     2.198
     ],
     [
      "présence ?",
-     2.652
+     2.389
     ],
     [
      "Que",
-     3.786
+     3.334
     ],
     [
      "nous",
-     4.21
+     3.716
     ],
     [
      "apprennent",
-     4.528
+     4.003
     ],
     [
      "l’emploi",
-     5.165
+     4.576
     ],
     [
      "et",
-     6.013
+     5.341
     ],
     [
      "le",
-     6.225
+     5.532
     ],
     [
      "logement ?",
-     6.332
+     5.627
     ]
    ],
    "cc": [
     [
      0.0,
-     3.786,
+     3.334,
      "La population suffit-elle\nà prédire cette présence ?"
     ],
     [
-     3.786,
-     7.066,
+     3.334,
+     6.297,
      "Que nous apprennent l’emploi\net le logement ?"
     ]
    ]
@@ -1070,101 +1070,167 @@
   "q14_binaire": {
    "mots": [
     [
-     "C’est",
+     "Je",
      0.0
     ],
     [
-     "une",
-     0.474
+     "fais",
+     0.353
+    ],
+    [
+     "de",
+     0.529
+    ],
+    [
+     "la",
+     0.705
     ],
     [
      "classification",
-     0.663
+     0.793
     ],
     [
      "binaire",
-     1.516
+     1.586
     ],
     [
      "supervisée.",
-     2.085
+     2.115
     ],
     [
-     "La",
-     3.687
+     "Pour",
+     3.169
     ],
     [
-     "cible",
-     3.971
+     "chaque",
+     3.434
     ],
     [
-     "vaut",
-     4.54
-    ],
-    [
-     "un",
-     4.919
-    ],
-    [
-     "si",
-     5.393
+     "commune,",
+     3.786
     ],
     [
      "l’Insee",
-     5.582
+     4.315
     ],
     [
-     "recense",
-     6.53
+     "me",
+     5.285
     ],
     [
-     "au",
-     7.098
+     "donne",
+     5.373
     ],
     [
-     "moins",
-     7.193
+     "la",
+     5.725
     ],
     [
-     "une",
-     7.383
+     "réponse",
+     5.813
+    ],
+    [
+     "dans",
+     6.166
+    ],
+    [
+     "sa",
+     6.342
+    ],
+    [
+     "base",
+     6.518
+    ],
+    [
+     "des",
+     6.783
+    ],
+    [
+     "équipements",
+     6.959
+    ],
+    [
+     "de",
+     7.488
+    ],
+    [
+     "2025.",
+     7.664
+    ],
+    [
+     "La",
+     9.159
+    ],
+    [
+     "cible",
+     9.423
+    ],
+    [
+     "vaut",
+     9.952
+    ],
+    [
+     "un",
+     10.393
+    ],
+    [
+     "dès",
+     10.922
+    ],
+    [
+     "la",
+     11.186
+    ],
+    [
+     "première",
+     11.274
     ],
     [
      "boulangerie-pâtisserie",
-     7.572
+     11.627
     ],
     [
-     "en",
-     8.994
+     "recensée,",
+     12.86
     ],
     [
-     "2025,",
-     9.089
+     "et",
+     13.742
     ],
     [
      "zéro",
-     10.131
+     14.006
     ],
     [
      "sinon.",
-     10.7
+     14.535
     ]
    ],
    "cc": [
     [
      0.0,
-     3.687,
-     "C’est une classification\nbinaire supervisée."
+     3.169,
+     "Je fais de la classification\nbinaire supervisée."
     ],
     [
-     3.687,
-     8.994,
-     "La cible vaut un si l’Insee recense\nau moins une boulangerie-pâtisserie"
+     3.169,
+     6.166,
+     "Pour chaque commune,\nl’Insee me donne la réponse"
     ],
     [
-     8.994,
-     11.87,
-     "en 2025, zéro sinon."
+     6.166,
+     9.159,
+     "dans sa base des équipements de 2025."
+    ],
+    [
+     9.159,
+     11.627,
+     "La cible vaut un dès la première"
+    ],
+    [
+     11.627,
+     15.271999999999998,
+     "boulangerie-pâtisserie\nrecensée, et zéro sinon."
     ]
    ]
   },
@@ -1176,139 +1242,139 @@
     ],
     [
      "jointure",
-     0.401
+     0.359
     ],
     [
      "à",
-     1.204
+     1.078
     ],
     [
      "gauche",
-     1.304
+     1.168
     ],
     [
      "conserve",
-     1.906
+     1.706
     ],
     [
      "toutes",
-     2.507
+     2.245
     ],
     [
      "les",
-     2.808
+     2.515
     ],
     [
      "communes.",
-     3.009
+     2.694
     ],
     [
      "Je",
-     4.292
+     3.767
     ],
     [
      "vérifie",
-     4.593
+     4.037
     ],
     [
      "les",
-     5.295
+     4.665
     ],
     [
      "totaux",
-     5.496
+     4.845
     ],
     [
      "départementaux",
-     6.098
+     5.384
     ],
     [
      "avant",
-     7.401
+     6.551
     ],
     [
      "de",
-     7.803
+     6.911
     ],
     [
      "compléter",
-     8.003
+     7.09
     ],
     [
      "les",
-     8.605
+     7.629
     ],
     [
      "absences",
-     8.806
+     7.809
     ],
     [
      "par",
-     9.407
+     8.348
     ],
     [
      "zéro.",
-     9.608
+     8.527
     ],
     [
      "Puis",
-     10.791
+     9.51
     ],
     [
      "je",
-     11.593
+     10.229
     ],
     [
      "retire",
-     11.794
+     10.408
     ],
     [
      "le",
-     12.396
+     10.947
     ],
     [
      "comptage",
-     12.596
+     11.127
     ],
     [
      "pour",
-     13.399
+     11.845
     ],
     [
      "éviter",
-     13.599
+     12.025
     ],
     [
      "une",
-     14.0
+     12.384
     ],
     [
      "fuite",
-     14.201
+     12.564
     ],
     [
      "de",
-     14.602
+     12.923
     ],
     [
      "cible.",
-     14.978
+     13.26
     ]
    ],
    "cc": [
     [
      0.0,
-     4.292,
+     3.767,
      "La jointure à gauche\nconserve toutes les communes."
     ],
     [
-     4.292,
-     10.791,
+     3.767,
+     9.51,
      "Je vérifie les totaux départementaux\navant de compléter les absences par zéro."
     ],
     [
-     10.791,
-     15.442,
+     9.51,
+     13.684,
      "Puis je retire le comptage\npour éviter une fuite de cible."
     ]
    ]
@@ -1321,78 +1387,78 @@
     ],
     [
      "fois",
-     0.2
+     0.178
     ],
     [
      "le",
-     0.4
+     0.357
     ],
     [
      "champ",
-     0.6
+     0.535
     ],
     [
      "limité",
-     1.0
+     0.891
     ],
     [
      "à",
-     1.4
+     1.248
     ],
     [
      "la",
-     1.6
+     1.426
     ],
     [
      "métropole",
-     1.7
+     1.516
     ],
     [
      "et",
-     2.4
+     2.14
     ],
     [
      "les",
-     2.6
+     2.318
     ],
     [
      "communes",
-     2.7
+     2.407
     ],
     [
      "sans",
-     3.1
+     2.764
     ],
     [
      "habitant",
-     3.55
+     3.165
     ],
     [
      "écartées,",
-     4.0
+     3.566
     ],
     [
      "j’obtiens",
-     4.999
+     4.458
     ],
     [
      "34 740",
-     5.799
+     5.171
     ],
     [
      "communes.",
-     7.699
+     6.865
     ]
    ],
    "cc": [
     [
      0.0,
-     4.999,
+     4.458,
      "Une fois le champ limité à la métropole\net les communes sans habitant écartées,"
     ],
     [
-     4.999,
-     8.568999999999999,
+     4.458,
+     7.6530000000000005,
      "j’obtiens 34 740 communes."
     ]
    ]
@@ -1405,115 +1471,115 @@
     ],
     [
      "le",
-     0.205
+     0.183
     ],
     [
      "test,",
-     0.512
+     0.458
     ],
     [
      "j’ai",
-     0.922
+     0.825
     ],
     [
      "réservé",
-     1.229
+     1.1
     ],
     [
      "quatre",
-     1.946
+     1.742
     ],
     [
      "régions",
-     2.254
+     2.017
     ],
     [
      "de",
-     2.663
+     2.384
     ],
     [
      "l’Ouest.",
-     2.766
+     2.476
     ],
     [
      "Ça",
-     3.97
+     3.478
     ],
     [
      "fait",
-     4.482
+     3.936
     ],
     [
      "6 828",
-     5.097
+     4.487
     ],
     [
      "communes",
-     7.043
+     6.229
     ],
     [
      "dans",
-     7.863
+     6.962
     ],
     [
      "des",
-     8.17
+     7.238
     ],
     [
      "départements",
-     8.375
+     7.421
     ],
     [
      "que",
-     8.99
+     7.971
     ],
     [
      "le",
-     9.297
+     8.246
     ],
     [
      "modèle",
-     9.4
+     8.338
     ],
     [
      "ne",
-     9.809
+     8.705
     ],
     [
      "verra",
-     10.014
+     8.888
     ],
     [
      "jamais",
-     10.526
+     9.347
     ],
     [
      "pendant",
-     10.834
+     9.622
     ],
     [
      "son",
-     11.039
+     9.805
     ],
     [
      "entraînement.",
-     11.244
+     9.988
     ]
    ],
    "cc": [
     [
      0.0,
-     3.97,
+     3.478,
      "Pour le test, j’ai réservé\nquatre régions de l’Ouest."
     ],
     [
-     3.97,
-     8.99,
+     3.478,
+     7.971,
      "Ça fait 6 828 communes\ndans des départements"
     ],
     [
-     8.99,
-     11.978,
+     7.971,
+     10.658999999999999,
      "que le modèle ne verra jamais\npendant son entraînement."
     ]
    ]
@@ -1521,84 +1587,137 @@
   "q14_dev": {
    "mots": [
     [
-     "Les",
+     "Il",
      0.0
     ],
     [
-     "27 912",
-     0.587
+     "reste",
+     0.55
     ],
     [
-     "autres",
-     2.741
+     "27 912",
+     0.917
     ],
     [
      "communes",
-     3.035
+     2.843
     ],
     [
-     "servent",
-     3.622
+     "pour",
+     3.393
     ],
     [
-     "au",
-     4.112
+     "explorer",
+     3.669
     ],
     [
-     "développement.",
-     4.209
+     "les",
+     4.219
+    ],
+    [
+     "données",
+     4.311
+    ],
+    [
+     "et",
+     4.769
+    ],
+    [
+     "choisir",
+     4.952
+    ],
+    [
+     "le",
+     5.411
+    ],
+    [
+     "modèle.",
+     5.594
     ],
     [
      "Les",
-     5.466
+     6.413
     ],
     [
      "coordonnées",
-     5.76
+     6.688
     ],
     [
      "des",
-     6.445
+     7.33
     ],
     [
      "mairies",
-     6.641
+     7.514
     ],
     [
      "servent",
-     7.228
-    ],
-    [
-     "uniquement",
-     7.62
+     8.064
     ],
     [
      "à",
-     8.012
+     8.339
     ],
     [
      "tracer",
-     8.305
+     8.431
     ],
     [
-     "la",
-     8.697
+     "cette",
+     8.889
     ],
     [
      "carte.",
-     8.795
+     9.073
+    ],
+    [
+     "Elles",
+     9.525
+    ],
+    [
+     "ne",
+     9.708
+    ],
+    [
+     "font",
+     9.892
+    ],
+    [
+     "pas",
+     10.075
+    ],
+    [
+     "partie",
+     10.258
+    ],
+    [
+     "des",
+     10.625
+    ],
+    [
+     "variables",
+     10.809
+    ],
+    [
+     "prédictives.",
+     11.359
     ]
    ],
    "cc": [
     [
      0.0,
-     5.466,
-     "Les 27 912 autres communes\nservent au développement."
+     6.413,
+     "Il reste 27 912 communes pour explorer\nles données et choisir le modèle."
     ],
     [
-     5.466,
-     9.56,
-     "Les coordonnées des mairies servent\nuniquement à tracer la carte."
+     6.413,
+     9.525,
+     "Les coordonnées des mairies\nservent à tracer cette carte."
+    ],
+    [
+     9.525,
+     12.395999999999999,
+     "Elles ne font pas partie\ndes variables prédictives."
     ]
    ]
   },
@@ -1609,105 +1728,191 @@
      0.0
     ],
     [
-     "médiane",
-     0.591
+     "population",
+     0.276
     ],
     [
      "est",
-     1.134
+     0.828
+    ],
+    [
+     "très",
+     1.012
+    ],
+    [
+     "asymétrique.",
+     1.288
+    ],
+    [
+     "La",
+     2.569
+    ],
+    [
+     "médiane",
+     2.753
+    ],
+    [
+     "est",
+     3.489
     ],
     [
      "de",
-     1.676
+     3.673
     ],
     [
      "406",
-     1.873
+     3.857
     ],
     [
-     "habitants.",
-     2.957
+     "habitants,",
+     4.777
     ],
     [
-     "Certains",
-     3.876
+     "alors",
+     5.237
     ],
     [
-     "cas",
-     4.616
+     "que",
+     5.512
     ],
     [
-     "extrêmes",
-     4.911
+     "Paris",
+     5.696
     ],
     [
-     "s’expliquent.",
-     5.404
+     "dépasse",
+     6.064
     ],
     [
-     "À",
-     6.471
+     "deux",
+     6.524
     ],
     [
-     "Roissy,",
-     6.668
+     "millions.",
+     6.892
+    ],
+    [
+     "J’ai",
+     7.536
+    ],
+    [
+     "aussi",
+     7.904
+    ],
+    [
+     "vérifié",
+     8.088
     ],
     [
      "les",
-     7.556
+     8.548
+    ],
+    [
+     "valeurs",
+     8.64
+    ],
+    [
+     "atypiques.",
+     9.008
+    ],
+    [
+     "À",
+     9.737
+    ],
+    [
+     "Roissy-en-France,",
+     9.921
+    ],
+    [
+     "les",
+     11.117
     ],
     [
      "emplois",
-     7.753
+     11.301
     ],
     [
      "dépassent",
-     8.147
+     11.761
+    ],
+    [
+     "largement",
+     12.313
     ],
     [
      "la",
-     8.738
+     12.773
     ],
     [
-     "population",
-     8.837
+     "population,",
+     12.957
     ],
     [
      "car",
-     9.166
+     13.601
     ],
     [
      "des",
-     9.494
+     13.785
     ],
     [
      "salariés",
-     9.823
+     13.969
     ],
     [
      "viennent",
-     10.316
+     14.521
+    ],
+    [
+     "travailler",
+     14.797
     ],
     [
      "d’ailleurs.",
-     10.71
+     15.165
+    ],
+    [
+     "J’ai",
+     15.71
+    ],
+    [
+     "conservé",
+     15.986
+    ],
+    [
+     "ce",
+     16.445
+    ],
+    [
+     "cas.",
+     16.629
     ]
    ],
    "cc": [
     [
      0.0,
-     3.876,
-     "La médiane est de 406 habitants."
+     2.569,
+     "La population est très asymétrique."
     ],
     [
-     3.876,
-     7.556,
-     "Certains cas extrêmes s’expliquent.\nÀ Roissy,"
+     2.569,
+     7.536,
+     "La médiane est de 406 habitants,\nalors que Paris dépasse deux millions."
     ],
     [
-     7.556,
-     11.529,
-     "les emplois dépassent la population\ncar des salariés viennent d’ailleurs."
+     7.536,
+     9.737,
+     "J’ai aussi vérifié les valeurs atypiques."
+    ],
+    [
+     9.737,
+     13.601,
+     "À Roissy-en-France, les emplois\ndépassent largement la population,"
+    ],
+    [
+     13.601,
+     17.014,
+     "car des salariés viennent travailler\nd’ailleurs. J’ai conservé ce cas."
     ]
    ]
   },
@@ -1719,82 +1924,82 @@
     ],
     [
      "part",
-     0.808
+     0.721
     ],
     [
      "équipée",
-     1.212
+     1.082
     ],
     [
      "passe",
-     2.02
+     1.803
     ],
     [
      "d’environ",
-     2.323
+     2.074
     ],
     [
      "2 %",
-     3.131
+     2.795
     ],
     [
      "dans",
-     4.141
+     3.697
     ],
     [
      "les",
-     4.343
+     3.877
     ],
     [
      "plus",
-     4.646
+     4.148
     ],
     [
      "petites",
-     4.849
+     4.328
     ],
     [
      "communes",
-     5.354
+     4.779
     ],
     [
      "à",
-     6.263
+     5.591
     ],
     [
      "presque",
-     6.465
+     5.771
     ],
     [
      "100 %",
-     6.97
+     6.222
     ],
     [
      "au-delà",
-     7.778
+     6.943
     ],
     [
      "de",
-     8.384
+     7.484
     ],
     [
      "5 000",
-     8.586
+     7.665
     ],
     [
      "habitants.",
-     9.293
+     8.296
     ]
    ],
    "cc": [
     [
      0.0,
-     4.141,
+     3.697,
      "La part équipée passe d’environ 2 %"
     ],
     [
-     4.141,
-     10.181,
+     3.697,
+     9.097,
      "dans les plus petites communes\nà presque 100 % au-delà de 5 000 habitants."
     ]
    ]
@@ -1807,83 +2012,83 @@
     ],
     [
      "801",
-     0.723
+     0.648
     ],
     [
      "et",
-     1.756
+     1.574
     ],
     [
      "1 000",
-     1.962
+     1.76
     ],
     [
      "habitants,",
-     2.479
+     2.223
     ],
     [
      "en",
-     2.995
+     2.686
     ],
     [
      "revanche,",
-     3.098
+     2.778
     ],
     [
      "presque",
-     3.615
+     3.241
     ],
     [
      "une",
-     4.028
+     3.612
     ],
     [
      "commune",
-     4.234
+     3.797
     ],
     [
      "sur",
-     4.544
+     4.075
     ],
     [
      "deux",
-     4.751
+     4.26
     ],
     [
      "est",
-     5.06
+     4.538
     ],
     [
      "équipée.",
-     5.267
+     4.723
     ],
     [
      "Comment",
-     6.48
+     5.734
     ],
     [
      "les",
-     6.996
+     6.197
     ],
     [
      "départager ?",
-     7.306
+     6.475
     ]
    ],
    "cc": [
     [
      0.0,
-     3.615,
+     3.241,
      "Entre 801 et 1 000 habitants, en revanche,"
     ],
     [
-     3.615,
-     6.48,
+     3.241,
+     5.734,
      "presque une commune sur deux est équipée."
     ],
     [
-     6.48,
-     8.562,
+     5.734,
+     7.614,
      "Comment les départager ?"
     ]
    ]
@@ -1896,79 +2101,128 @@
     ],
     [
      "corrélation",
-     0.487
+     0.355
     ],
     [
      "de",
-     1.169
+     0.754
     ],
     [
      "Pearson",
-     1.364
+     1.153
     ],
     [
-     "vaut",
-     2.143
+     "entre",
+     1.863
     ],
     [
-     "seulement",
-     2.435
+     "population",
+     2.129
+    ],
+    [
+     "et",
+     2.572
+    ],
+    [
+     "présence",
+     3.015
+    ],
+    [
+     "n’est",
+     3.37
+    ],
+    [
+     "pourtant",
+     3.725
+    ],
+    [
+     "que",
+     4.08
+    ],
+    [
+     "de",
+     4.435
     ],
     [
      "0,13.",
-     2.922
+     4.789
+    ],
+    [
+     "La",
+     5.632
+    ],
+    [
+     "proportion",
+     6.474
+    ],
+    [
+     "monte,",
+     6.948
+    ],
+    [
+     "puis",
+     7.42
+    ],
+    [
+     "plafonne.",
+     7.893
     ],
     [
      "Une",
-     4.87
+     8.688
     ],
     [
      "droite",
-     5.357
+     9.398
+    ],
+    [
+     "sur",
+     9.708
+    ],
+    [
+     "les",
+     10.018
+    ],
+    [
+     "populations",
+     10.329
+    ],
+    [
+     "brutes",
+     10.639
     ],
     [
      "résume",
-     5.942
+     11.083
     ],
     [
      "mal",
-     6.721
+     11.46
     ],
     [
      "cette",
-     7.11
+     11.837
     ],
     [
-     "progression",
-     7.305
-    ],
-    [
-     "qui",
-     7.987
-    ],
-    [
-     "finit",
-     8.182
-    ],
-    [
-     "par",
-     8.572
-    ],
-    [
-     "plafonner.",
-     8.766
+     "relation.",
+     12.213
     ]
    ],
    "cc": [
     [
      0.0,
-     4.87,
-     "La corrélation de Pearson\nvaut seulement 0,13."
+     5.632,
+     "La corrélation de Pearson entre population\net présence n’est pourtant que de 0,13."
     ],
     [
-     4.87,
-     9.78,
-     "Une droite résume mal cette progression\nqui finit par plafonner."
+     5.632,
+     8.688,
+     "La proportion monte, puis plafonne."
+    ],
+    [
+     8.688,
+     12.709999999999999,
+     "Une droite sur les populations\nbrutes résume mal cette relation."
     ]
    ]
   },
@@ -1979,88 +2233,133 @@
      0.0
     ],
     [
-     "hypothèse",
-     0.597
+     "hypothèse,",
+     0.287
     ],
     [
-     "est",
-     1.393
+     "c’est",
+     1.053
     ],
     [
      "qu’un",
-     1.592
+     1.245
     ],
     [
-     "pôle",
-     1.989
+     "bourg",
+     1.628
     ],
     [
-     "d’emploi",
-     2.387
+     "où",
+     1.915
     ],
     [
-     "attire",
-     3.084
+     "l’on",
+     2.011
     ],
     [
-     "aussi",
-     3.581
+     "vient",
+     2.298
     ],
     [
-     "des",
-     3.879
+     "travailler",
+     2.681
     ],
     [
-     "clients",
-     4.078
+     "peut",
+     3.16
     ],
     [
-     "extérieurs.",
-     4.576
+     "avoir",
+     3.351
     ],
     [
-     "Je",
-     5.949
+     "une",
+     3.639
     ],
     [
-     "rapporte",
-     6.248
+     "clientèle",
+     3.734
     ],
     [
-     "les",
-     6.745
+     "plus",
+     4.405
     ],
     [
-     "emplois",
-     6.944
+     "large",
+     4.596
     ],
     [
-     "salariés",
-     7.442
+     "que",
+     4.883
     ],
     [
-     "à",
-     8.138
+     "ses",
+     5.171
     ],
     [
-     "cent",
-     8.337
+     "seuls",
+     5.362
     ],
     [
      "habitants.",
-     8.834
+     5.745
+    ],
+    [
+     "J’ai",
+     6.798
+    ],
+    [
+     "donc",
+     7.181
+    ],
+    [
+     "calculé",
+     7.469
+    ],
+    [
+     "le",
+     8.043
+    ],
+    [
+     "nombre",
+     8.235
+    ],
+    [
+     "d’emplois",
+     8.522
+    ],
+    [
+     "salariés",
+     9.192
+    ],
+    [
+     "pour",
+     9.863
+    ],
+    [
+     "cent",
+     10.054
+    ],
+    [
+     "habitants.",
+     10.437
     ]
    ],
    "cc": [
     [
      0.0,
-     5.949,
-     "Mon hypothèse est qu’un pôle d’emploi\nattire aussi des clients extérieurs."
+     3.639,
+     "Mon hypothèse, c’est qu’un bourg\noù l’on vient travailler peut avoir"
     ],
     [
-     5.949,
-     9.669,
-     "Je rapporte les emplois\nsalariés à cent habitants."
+     3.639,
+     6.798,
+     "une clientèle plus large\nque ses seuls habitants."
+    ],
+    [
+     6.798,
+     11.011999999999999,
+     "J’ai donc calculé le nombre d’emplois\nsalariés pour cent habitants."
     ]
    ]
   },
@@ -2072,144 +2371,144 @@
     ],
     [
      "701",
-     0.905
+     0.81
     ],
     [
      "et",
-     2.112
+     1.89
     ],
     [
      "900",
-     2.313
+     2.07
     ],
     [
      "habitants,",
-     3.017
+     2.7
     ],
     [
      "je",
-     3.721
+     3.33
     ],
     [
      "compare",
-     3.922
+     3.51
     ],
     [
      "deux",
-     4.525
+     4.05
     ],
     [
      "groupes.",
-     4.827
+     4.32
     ],
     [
      "En",
-     5.811
+     5.125
     ],
     [
      "dessous",
-     6.012
+     5.305
     ],
     [
      "de",
-     6.415
+     5.665
     ],
     [
      "dix",
-     6.616
+     5.844
     ],
     [
      "emplois",
-     6.917
+     6.114
     ],
     [
      "salariés",
-     7.32
+     6.474
     ],
     [
      "pour",
-     7.923
+     7.014
     ],
     [
      "cent",
-     8.023
+     7.104
     ],
     [
      "habitants,",
-     8.426
+     7.464
     ],
     [
      "32 %",
-     9.23
+     8.184
     ],
     [
      "des",
-     10.135
+     8.994
     ],
     [
      "communes",
-     10.336
+     9.174
     ],
     [
      "sont",
-     10.738
+     9.534
     ],
     [
      "équipées.",
-     10.94
+     9.714
     ],
     [
      "À",
-     12.125
+     10.699
     ],
     [
      "partir",
-     12.326
+     10.879
     ],
     [
      "de",
-     12.729
+     11.239
     ],
     [
      "dix,",
-     12.93
+     11.419
     ],
     [
      "on",
-     13.734
+     12.139
     ],
     [
      "passe",
-     14.036
+     12.409
     ],
     [
      "à",
-     14.337
+     12.679
     ],
     [
      "54 %.",
-     14.539
+     12.859
     ]
    ],
    "cc": [
     [
      0.0,
-     5.811,
+     5.125,
      "Entre 701 et 900 habitants,\nje compare deux groupes."
     ],
     [
-     5.811,
-     9.23,
+     5.125,
+     8.184,
      "En dessous de dix emplois\nsalariés pour cent habitants,"
     ],
     [
-     9.23,
-     12.125,
+     8.184,
+     10.699,
      "32 % des communes sont équipées."
     ],
     [
-     12.125,
-     16.066,
+     10.699,
+     14.238999999999999,
      "À partir de dix, on passe à 54 %."
     ]
    ]
@@ -2217,72 +2516,129 @@
   "q14_causal": {
    "mots": [
     [
-     "Cette",
+     "C’est",
      0.0
     ],
     [
-     "association",
-     0.409
+     "un",
+     0.378
+    ],
+    [
+     "indice",
+     0.755
+    ],
+    [
+     "utile",
+     1.227
+    ],
+    [
+     "pour",
+     1.605
+    ],
+    [
+     "prédire.",
+     1.794
+    ],
+    [
+     "Ça",
+     2.917
     ],
     [
      "ne",
-     1.023
+     3.2
     ],
     [
      "prouve",
-     1.228
+     3.389
     ],
     [
-     "aucune",
-     1.535
+     "pas",
+     3.767
     ],
     [
-     "causalité.",
-     2.046
-    ],
-    [
-     "Les",
-     3.454
-    ],
-    [
-     "emplois",
-     3.863
-    ],
-    [
-     "comptés",
-     4.477
-    ],
-    [
-     "peuvent",
-     4.988
-    ],
-    [
-     "même",
-     5.193
-    ],
-    [
-     "inclure",
-     5.397
+     "qu’ajouter",
+     3.861
     ],
     [
      "des",
-     5.704
+     4.616
+    ],
+    [
+     "emplois",
+     4.805
+    ],
+    [
+     "ferait",
+     5.183
+    ],
+    [
+     "ouvrir",
+     5.655
+    ],
+    [
+     "une",
+     6.032
+    ],
+    [
+     "boulangerie.",
+     6.127
+    ],
+    [
+     "Parmi",
+     7.345
+    ],
+    [
+     "les",
+     7.722
+    ],
+    [
+     "salariés,",
+     7.817
+    ],
+    [
+     "il",
+     8.383
+    ],
+    [
+     "peut",
+     8.572
+    ],
+    [
+     "même",
+     8.761
+    ],
+    [
+     "y",
+     8.949
+    ],
+    [
+     "avoir",
+     9.044
+    ],
+    [
+     "des",
+     9.327
     ],
     [
      "boulangers.",
-     5.807
+     9.516
     ]
    ],
    "cc": [
     [
      0.0,
-     3.454,
-     "Cette association\nne prouve aucune causalité."
+     2.917,
+     "C’est un indice utile pour prédire."
     ],
     [
-     3.454,
-     6.654,
-     "Les emplois comptés peuvent\nmême inclure des boulangers."
+     2.917,
+     7.345,
+     "Ça ne prouve pas qu’ajouter des emplois\nferait ouvrir une boulangerie."
+    ],
+    [
+     7.345,
+     10.533,
+     "Parmi les salariés, il peut\nmême y avoir des boulangers."
     ]
    ]
   },
@@ -2294,119 +2650,119 @@
     ],
     [
      "total,",
-     0.211
+     0.189
     ],
     [
      "j’utilise",
-     0.633
+     0.567
     ],
     [
      "dix",
-     1.266
+     1.133
     ],
     [
      "variables",
-     1.583
+     1.417
     ],
     [
      "numériques,",
-     2.322
+     2.078
     ],
     [
      "comme",
-     3.271
+     2.928
     ],
     [
      "la",
-     3.588
+     3.211
     ],
     [
      "densité",
-     3.799
+     3.4
     ],
     [
      "ou",
-     4.538
+     4.061
     ],
     [
      "la",
-     4.749
+     4.25
     ],
     [
      "part",
-     4.96
+     4.439
     ],
     [
      "de",
-     5.276
+     4.722
     ],
     [
      "résidences",
-     5.839
+     5.226
     ],
     [
      "secondaires,",
-     6.401
+     5.729
     ],
     [
      "et",
-     6.965
+     6.233
     ],
     [
      "deux",
-     7.176
+     6.422
     ],
     [
      "catégories",
-     7.492
+     6.705
     ],
     [
      "qui",
-     8.231
+     7.366
     ],
     [
      "situent",
-     8.442
+     7.555
     ],
     [
      "la",
-     8.97
+     8.028
     ],
     [
      "commune",
-     9.075
+     8.122
     ],
     [
      "dans",
-     9.497
+     8.5
     ],
     [
      "son",
-     9.708
+     8.689
     ],
     [
      "aire",
-     9.919
+     8.877
     ],
     [
      "d’attraction.",
-     10.236
+     9.161
     ]
    ],
    "cc": [
     [
      0.0,
-     3.271,
+     2.928,
      "Au total, j’utilise\ndix variables numériques,"
     ],
     [
-     3.271,
-     6.965,
+     2.928,
+     6.233,
      "comme la densité ou la part\nde résidences secondaires,"
     ],
     [
-     6.965,
-     11.001999999999999,
+     6.233,
+     9.859,
      "et deux catégories qui situent la commune\ndans son aire d’attraction."
     ]
    ]
@@ -2419,82 +2775,82 @@
     ],
     [
      "niveau",
-     0.514
+     0.461
     ],
     [
      "de",
-     1.029
+     0.923
     ],
     [
      "vie",
-     1.234
+     1.107
     ],
     [
      "manque",
-     1.646
+     1.476
     ],
     [
      "dans",
-     2.16
+     1.937
     ],
     [
      "13 %",
-     2.366
+     2.122
     ],
     [
      "des",
-     3.188
+     2.86
     ],
     [
      "cas,",
-     3.497
+     3.137
     ],
     [
      "surtout",
-     3.908
+     3.506
     ],
     [
      "dans",
-     4.423
+     3.967
     ],
     [
      "les",
-     4.525
+     4.06
     ],
     [
      "petites",
-     4.731
+     4.244
     ],
     [
      "communes.",
-     5.143
+     4.613
     ],
     [
      "Les",
-     6.043
+     5.344
     ],
     [
      "supprimer",
-     6.625
+     5.866
     ],
     [
      "biaiserait",
-     7.209
+     6.39
     ],
     [
      "l’échantillon.",
-     7.791
+     6.912
     ]
    ],
    "cc": [
     [
      0.0,
-     6.043,
+     5.344,
      "Le niveau de vie manque dans 13 % des cas,\nsurtout dans les petites communes."
     ],
     [
-     6.043,
-     8.916,
+     5.344,
+     7.931,
      "Les supprimer biaiserait l’échantillon."
     ]
    ]
@@ -2507,98 +2863,98 @@
     ],
     [
      "chaque",
-     0.299
+     0.267
     ],
     [
      "pli,",
-     0.598
+     0.534
     ],
     [
      "le",
-     1.295
+     1.158
     ],
     [
      "pipeline",
-     1.594
+     1.425
     ],
     [
      "apprend",
-     2.49
+     2.227
     ],
     [
      "sur",
-     3.088
+     2.761
     ],
     [
      "l’entraînement",
-     3.187
+     2.85
     ],
     [
      "la",
-     4.283
+     3.83
     ],
     [
      "médiane",
-     4.482
+     4.008
     ],
     [
      "des",
-     5.179
+     4.631
     ],
     [
      "revenus,",
-     5.378
+     4.81
     ],
     [
      "les",
-     6.175
+     5.522
     ],
     [
      "échelles",
-     6.474
+     5.789
     ],
     [
      "et",
-     7.171
+     6.413
     ],
     [
      "les",
-     7.37
+     6.591
     ],
     [
      "catégories.",
-     7.669
+     6.858
     ],
     [
      "Je",
-     9.044
+     8.012
     ],
     [
      "les",
-     9.343
+     8.279
     ],
     [
      "réutilise",
-     9.542
+     8.457
     ],
     [
      "en",
-     10.239
+     9.081
     ],
     [
      "validation.",
-     10.339
+     9.17
     ]
    ],
    "cc": [
     [
      0.0,
-     6.175,
+     5.522,
      "Dans chaque pli, le pipeline apprend\nsur l’entraînement la médiane des revenus,"
     ],
     [
-     6.175,
-     11.133,
+     5.522,
+     9.888,
      "les échelles et les catégories.\nJe les réutilise en validation."
     ]
    ]
@@ -2606,92 +2962,166 @@
   "q14_echelle": {
    "mots": [
     [
-     "Pour",
+     "Concrètement,",
      0.0
     ],
     [
-     "standardiser,",
-     0.409
-    ],
-    [
      "je",
-     1.533
+     1.254
     ],
     [
-     "retire",
-     1.738
-    ],
-    [
-     "la",
-     2.249
-    ],
-    [
-     "moyenne",
-     2.351
-    ],
-    [
-     "et",
-     2.964
-    ],
-    [
-     "je",
-     3.168
-    ],
-    [
-     "divise",
-     3.373
-    ],
-    [
-     "par",
-     3.986
-    ],
-    [
-     "l’écart-type.",
-     4.088
-    ],
-    [
-     "Pour",
-     5.699
+     "centre",
+     1.523
     ],
     [
      "chaque",
-     6.006
+     1.971
     ],
     [
-     "catégorie,",
-     6.312
+     "variable",
+     2.15
+    ],
+    [
+     "numérique",
+     2.598
+    ],
+    [
+     "sur",
+     3.046
+    ],
+    [
+     "sa",
+     3.225
+    ],
+    [
+     "moyenne",
+     3.405
+    ],
+    [
+     "et",
+     4.032
     ],
     [
      "je",
-     7.13
+     4.211
     ],
     [
-     "crée",
-     7.335
+     "divise",
+     4.39
     ],
     [
-     "une",
-     7.641
+     "par",
+     4.838
     ],
     [
-     "colonne",
-     7.743
+     "son",
+     4.928
     ],
     [
-     "binaire.",
-     8.152
+     "écart-type.",
+     5.196
+    ],
+    [
+     "Les",
+     6.267
+    ],
+    [
+     "grandes",
+     6.536
+    ],
+    [
+     "unités",
+     6.805
+    ],
+    [
+     "pèsent",
+     7.163
+    ],
+    [
+     "ainsi",
+     7.611
+    ],
+    [
+     "moins",
+     7.969
+    ],
+    [
+     "sur",
+     8.238
+    ],
+    [
+     "les",
+     8.417
+    ],
+    [
+     "distances.",
+     8.686
+    ],
+    [
+     "Pour",
+     9.757
+    ],
+    [
+     "les",
+     10.025
+    ],
+    [
+     "catégories,",
+     10.205
+    ],
+    [
+     "l’encodage",
+     11.011
+    ],
+    [
+     "one-hot",
+     11.907
+    ],
+    [
+     "évite",
+     12.892
+    ],
+    [
+     "de",
+     13.34
+    ],
+    [
+     "créer",
+     13.52
+    ],
+    [
+     "un",
+     13.788
+    ],
+    [
+     "ordre",
+     13.968
+    ],
+    [
+     "artificiel.",
+     14.236
     ]
    ],
    "cc": [
     [
      0.0,
-     5.699,
-     "Pour standardiser, je retire la moyenne\net je divise par l’écart-type."
+     4.032,
+     "Concrètement, je centre chaque\nvariable numérique sur sa moyenne"
     ],
     [
-     5.699,
-     9.033,
-     "Pour chaque catégorie,\nje crée une colonne binaire."
+     4.032,
+     6.267,
+     "et je divise par son écart-type."
+    ],
+    [
+     6.267,
+     9.757,
+     "Les grandes unités pèsent\nainsi moins sur les distances."
+    ],
+    [
+     9.757,
+     15.072999999999999,
+     "Pour les catégories, l’encodage one-hot\névite de créer un ordre artificiel."
     ]
    ]
   },
@@ -2703,78 +3133,78 @@
     ],
     [
      "explorer",
-     0.301
+     0.269
     ],
     [
      "les",
-     0.904
+     0.807
     ],
     [
      "profils,",
-     1.104
+     0.986
     ],
     [
      "j’applique",
-     1.908
+     1.703
     ],
     [
      "K-means",
-     3.012
+     2.689
     ],
     [
      "à",
-     4.117
+     3.675
     ],
     [
      "six",
-     4.418
+     3.944
     ],
     [
      "mesures",
-     4.719
+     4.213
     ],
     [
      "des",
-     5.221
+     4.661
     ],
     [
      "ménages",
-     5.422
+     4.841
     ],
     [
      "et",
-     6.125
+     5.468
     ],
     [
      "du",
-     6.326
+     5.647
     ],
     [
      "logement,",
-     6.527
+     5.827
     ],
     [
      "sans",
-     7.229
+     6.454
     ],
     [
      "la",
-     7.631
+     6.813
     ],
     [
      "cible.",
-     7.731
+     6.902
     ]
    ],
    "cc": [
     [
      0.0,
-     4.117,
+     3.675,
      "Pour explorer les profils,\nj’applique K-means"
     ],
     [
-     4.117,
-     8.364,
+     3.675,
+     7.475,
      "à six mesures des ménages\net du logement, sans la cible."
     ]
    ]
@@ -2782,222 +3212,315 @@
   "q14_centres": {
    "mots": [
     [
-     "En",
+     "C’est",
      0.0
     ],
     [
+     "un",
+     0.456
+    ],
+    [
+     "apprentissage",
+     0.638
+    ],
+    [
      "non",
-     0.516
+     1.458
     ],
     [
-     "supervisé,",
-     0.722
+     "supervisé.",
+     1.64
     ],
     [
-     "on",
-     1.755
+     "Chaque",
+     2.819
     ],
     [
-     "alterne",
-     1.961
+     "commune",
+     3.183
     ],
     [
-     "attribution",
-     2.683
-    ],
-    [
-     "au",
-     3.509
-    ],
-    [
-     "centre",
-     3.819
+     "rejoint",
+     3.73
     ],
     [
      "le",
-     4.232
+     4.277
+    ],
+    [
+     "centre",
+     4.459
+    ],
+    [
+     "le",
+     4.823
     ],
     [
      "plus",
-     4.335
+     4.914
     ],
     [
-     "proche",
-     4.541
+     "proche.",
+     5.097
     ],
     [
-     "et",
-     5.16
+     "On",
+     5.637
     ],
     [
-     "recalcul",
-     5.47
+     "recalcule",
+     5.82
     ],
     [
-     "des",
-     6.296
+     "ensuite",
+     6.549
     ],
     [
-     "centres.",
-     6.502
+     "chaque",
+     6.913
+    ],
+    [
+     "centre",
+     7.186
+    ],
+    [
+     "par",
+     7.551
+    ],
+    [
+     "une",
+     7.642
+    ],
+    [
+     "moyenne,",
+     7.824
+    ],
+    [
+     "puis",
+     8.462
+    ],
+    [
+     "on",
+     8.735
+    ],
+    [
+     "recommence.",
+     8.918
     ],
     [
      "Sur",
-     7.405
+     10.187
     ],
     [
      "dix",
-     7.817
+     10.643
     ],
     [
-     "départs,",
-     8.23
+     "initialisations,",
+     11.099
     ],
     [
      "je",
-     8.953
+     12.01
     ],
     [
-     "garde",
-     9.159
+     "conserve",
+     12.192
     ],
     [
-     "la",
-     9.675
+     "le",
+     12.648
+    ],
+    [
+     "résultat",
+     12.739
+    ],
+    [
+     "de",
+     13.103
     ],
     [
      "plus",
-     9.778
+     13.194
     ],
     [
      "faible",
-     9.985
+     13.377
     ],
     [
      "inertie.",
-     10.501
+     13.741
     ]
    ],
    "cc": [
     [
      0.0,
-     5.16,
-     "En non supervisé, on alterne\nattribution au centre le plus proche"
+     2.819,
+     "C’est un apprentissage non supervisé."
     ],
     [
-     5.16,
-     7.405,
-     "et recalcul des centres."
+     2.819,
+     5.637,
+     "Chaque commune rejoint\nle centre le plus proche."
     ],
     [
-     7.405,
-     11.14,
-     "Sur dix départs, je garde\nla plus faible inertie."
+     5.637,
+     10.187,
+     "On recalcule ensuite chaque centre\npar une moyenne, puis on recommence."
+    ],
+    [
+     10.187,
+     14.59,
+     "Sur dix initialisations, je conserve\nle résultat de plus faible inertie."
     ]
    ]
   },
   "q14_projection": {
    "mots": [
     [
-     "Je",
+     "J’ai",
      0.0
     ],
     [
-     "représente",
-     0.61
-    ],
-    [
-     "les",
-     1.321
+     "choisi",
+     0.367
     ],
     [
      "trois",
-     1.524
+     0.825
     ],
     [
      "groupes",
-     1.829
+     1.1
     ],
     [
-     "sur",
-     2.235
+     "pour",
+     1.65
     ],
     [
-     "deux",
-     2.438
-    ],
-    [
-     "axes",
-     2.743
-    ],
-    [
-     "grâce",
-     3.454
-    ],
-    [
-     "à",
-     3.759
-    ],
-    [
-     "l’analyse",
-     3.861
-    ],
-    [
-     "en",
-     4.673
-    ],
-    [
-     "composantes",
-     4.877
-    ],
-    [
-     "principales.",
-     5.588
-    ],
-    [
-     "Ils",
-     6.784
-    ],
-    [
-     "restituent",
-     7.089
-    ],
-    [
-     "environ",
-     7.901
-    ],
-    [
-     "56 %",
-     8.409
-    ],
-    [
-     "de",
-     9.425
+     "faciliter",
+     1.834
     ],
     [
      "la",
-     9.527
+     2.476
+    ],
+    [
+     "lecture.",
+     2.659
+    ],
+    [
+     "Ici,",
+     3.851
+    ],
+    [
+     "l’analyse",
+     4.493
+    ],
+    [
+     "en",
+     5.318
+    ],
+    [
+     "composantes",
+     5.501
+    ],
+    [
+     "principales",
+     6.143
+    ],
+    [
+     "permet",
+     6.877
+    ],
+    [
+     "de",
+     7.335
+    ],
+    [
+     "les",
+     7.518
+    ],
+    [
+     "visualiser",
+     7.702
+    ],
+    [
+     "sur",
+     8.435
+    ],
+    [
+     "deux",
+     8.619
+    ],
+    [
+     "axes.",
+     8.802
+    ],
+    [
+     "Ensemble,",
+     9.712
+    ],
+    [
+     "ils",
+     10.354
+    ],
+    [
+     "restituent",
+     10.721
+    ],
+    [
+     "un",
+     11.546
+    ],
+    [
+     "peu",
+     11.638
+    ],
+    [
+     "plus",
+     11.821
+    ],
+    [
+     "de",
+     12.004
+    ],
+    [
+     "la",
+     12.096
+    ],
+    [
+     "moitié",
+     12.188
+    ],
+    [
+     "de",
+     12.554
+    ],
+    [
+     "la",
+     12.646
     ],
     [
      "variance.",
-     9.628
+     12.738
     ]
    ],
    "cc": [
     [
      0.0,
-     4.673,
-     "Je représente les trois groupes\nsur deux axes grâce à l’analyse"
+     3.851,
+     "J’ai choisi trois groupes\npour faciliter la lecture."
     ],
     [
-     4.673,
-     6.784,
-     "en composantes principales."
+     3.851,
+     9.712,
+     "Ici, l’analyse en composantes principales\npermet de les visualiser sur deux axes."
     ],
     [
-     6.784,
-     10.589,
-     "Ils restituent environ\n56 % de la variance."
+     9.712,
+     13.395999999999999,
+     "Ensemble, ils restituent un peu\nplus de la moitié de la variance."
     ]
    ]
   },
@@ -3009,104 +3532,177 @@
     ],
     [
      "premier",
-     0.505
+     0.394
     ],
     [
      "axe",
-     1.01
+     0.788
     ],
     [
-     "maximise",
-     1.616
+     "garde",
+     1.281
     ],
     [
-     "la",
-     2.424
+     "le",
+     1.675
     ],
     [
-     "variance.",
-     2.626
-    ],
-    [
-     "Le",
-     3.816
-    ],
-    [
-     "second",
-     4.119
-    ],
-    [
-     "fait",
-     4.725
+     "plus",
+     1.872
     ],
     [
      "de",
-     5.028
+     2.069
+    ],
+    [
+     "variance",
+     2.463
+    ],
+    [
+     "possible.",
+     2.857
+    ],
+    [
+     "Le",
+     3.631
+    ],
+    [
+     "second",
+     3.828
+    ],
+    [
+     "fait",
+     4.321
+    ],
+    [
+     "de",
+     4.616
     ],
     [
      "même",
-     5.432
+     4.813
     ],
     [
-     "perpendiculairement",
-     5.835
+     "dans",
+     5.109
     ],
     [
-     "au",
-     7.047
+     "une",
+     5.306
     ],
     [
-     "premier.",
-     7.35
+     "direction",
+     5.405
+    ],
+    [
+     "perpendiculaire.",
+     5.897
     ],
     [
      "Je",
-     8.36
+     7.558
     ],
     [
      "compare",
-     8.663
+     7.854
     ],
     [
      "ensuite",
-     9.269
+     8.445
     ],
     [
      "les",
-     9.572
+     8.74
     ],
     [
-     "groupes",
-     9.774
+     "profils",
+     8.937
     ],
     [
      "à",
-     10.178
+     9.331
     ],
     [
      "la",
-     10.279
+     9.43
     ],
     [
-     "cible.",
-     10.481
+     "cible,",
+     9.627
+    ],
+    [
+     "qui",
+     10.218
+    ],
+    [
+     "n’a",
+     10.415
+    ],
+    [
+     "servi",
+     10.612
+    ],
+    [
+     "ni",
+     11.105
+    ],
+    [
+     "à",
+     11.302
+    ],
+    [
+     "former",
+     11.4
+    ],
+    [
+     "ces",
+     11.696
+    ],
+    [
+     "groupes",
+     11.893
+    ],
+    [
+     "ni",
+     12.385
+    ],
+    [
+     "à",
+     12.582
+    ],
+    [
+     "calculer",
+     12.681
+    ],
+    [
+     "ces",
+     13.026
+    ],
+    [
+     "axes.",
+     13.37
     ]
    ],
    "cc": [
     [
      0.0,
-     3.816,
-     "Le premier axe maximise la variance."
+     3.631,
+     "Le premier axe garde\nle plus de variance possible."
     ],
     [
-     3.816,
-     8.36,
-     "Le second fait de même\nperpendiculairement au premier."
+     3.631,
+     7.558,
+     "Le second fait de même\ndans une direction perpendiculaire."
     ],
     [
-     8.36,
-     11.285,
-     "Je compare ensuite les groupes à la cible."
+     7.558,
+     10.218,
+     "Je compare ensuite les profils à la cible,"
+    ],
+    [
+     10.218,
+     14.081,
+     "qui n’a servi ni à former\nces groupes ni à calculer ces axes."
     ]
    ]
   },
@@ -3118,103 +3714,103 @@
     ],
     [
      "groupe",
-     0.302
+     0.27
     ],
     [
      "B",
-     0.905
+     0.81
     ],
     [
      "est",
-     1.307
+     1.17
     ],
     [
      "le",
-     1.609
+     1.44
     ],
     [
      "plus",
-     1.91
+     1.71
     ],
     [
      "souvent",
-     2.112
+     1.89
     ],
     [
      "équipé,",
-     2.614
+     2.34
     ],
     [
      "malgré",
-     3.62
+     3.24
     ],
     [
      "une",
-     4.223
+     3.78
     ],
     [
      "population",
-     4.525
+     4.05
     ],
     [
      "médiane",
-     5.028
+     4.499
     ],
     [
      "inférieure",
-     5.832
+     5.219
     ],
     [
      "au",
-     6.435
+     5.759
     ],
     [
      "groupe",
-     6.636
+     5.939
     ],
     [
      "A.",
-     7.24
+     6.479
     ],
     [
      "Chaque",
-     8.224
+     7.284
     ],
     [
      "groupe",
-     8.727
+     7.734
     ],
     [
      "contient",
-     9.129
+     8.094
     ],
     [
      "les",
-     9.732
+     8.634
     ],
     [
      "deux",
-     9.933
+     8.814
     ],
     [
      "réponses.",
-     10.235
+     9.084
     ]
    ],
    "cc": [
     [
      0.0,
-     3.62,
+     3.24,
      "Le groupe B est le plus souvent équipé,"
     ],
     [
-     3.62,
-     8.224,
+     3.24,
+     7.284,
      "malgré une population médiane\ninférieure au groupe A."
     ],
     [
-     8.224,
-     10.86,
+     7.284,
+     9.651,
      "Chaque groupe contient les deux réponses."
     ]
    ]
@@ -3227,70 +3823,70 @@
     ],
     [
      "toujours",
-     1.162
+     1.034
     ],
     [
      "l’absence",
-     1.646
+     1.465
     ],
     [
      "donnerait",
-     2.614
+     2.327
     ],
     [
      "environ",
-     3.388
+     3.017
     ],
     [
      "deux",
-     3.969
+     3.534
     ],
     [
      "tiers",
-     4.356
+     3.878
     ],
     [
      "de",
-     4.744
+     4.223
     ],
     [
      "bonnes",
-     4.937
+     4.395
     ],
     [
      "réponses,",
-     5.228
+     4.654
     ],
     [
      "en",
-     6.002
+     5.344
     ],
     [
      "manquant",
-     6.196
+     5.516
     ],
     [
      "toutes",
-     6.873
+     6.119
     ],
     [
      "les",
-     7.164
+     6.378
     ],
     [
      "présences.",
-     7.357
+     6.55
     ]
    ],
    "cc": [
     [
      0.0,
-     6.002,
+     5.344,
      "Prédire toujours l’absence donnerait\nenviron deux tiers de bonnes réponses,"
     ],
     [
-     6.002,
-     8.228,
+     5.344,
+     7.334,
      "en manquant toutes les présences."
     ]
    ]
@@ -3298,130 +3894,166 @@
   "q14_f1": {
    "mots": [
     [
-     "Le",
+     "J’ai",
      0.0
     ],
     [
-     "F1",
-     0.871
-    ],
-    [
-     "combine",
-     1.743
-    ],
-    [
-     "précision",
-     2.42
-    ],
-    [
-     "et",
-     3.195
-    ],
-    [
-     "rappel.",
-     3.485
-    ],
-    [
-     "Parmi",
-     4.924
-    ],
-    [
-     "mes",
-     5.408
-    ],
-    [
-     "présences",
-     5.601
-    ],
-    [
-     "annoncées,",
-     6.279
-    ],
-    [
-     "combien",
-     7.247
-    ],
-    [
-     "sont",
-     7.828
-    ],
-    [
-     "justes ?",
-     8.118
-    ],
-    [
-     "C’est",
-     8.976
-    ],
-    [
-     "la",
-     9.17
-    ],
-    [
-     "précision.",
-     9.363
-    ],
-    [
-     "Parmi",
-     10.525
-    ],
-    [
-     "les",
-     11.009
-    ],
-    [
-     "présences",
-     11.202
-    ],
-    [
-     "réelles,",
-     11.783
-    ],
-    [
-     "combien",
-     12.655
-    ],
-    [
-     "ai-je",
-     13.235
-    ],
-    [
-     "retrouvées ?",
-     14.01
-    ],
-    [
-     "C’est",
-     14.964
+     "choisi",
+     0.386
     ],
     [
      "le",
-     15.255
+     0.869
+    ],
+    [
+     "F1.",
+     1.642
+    ],
+    [
+     "Il",
+     2.693
+    ],
+    [
+     "combine",
+     2.886
+    ],
+    [
+     "la",
+     3.465
+    ],
+    [
+     "précision",
+     3.658
+    ],
+    [
+     "et",
+     4.335
+    ],
+    [
+     "le",
+     4.528
     ],
     [
      "rappel.",
-     15.352
+     4.624
+    ],
+    [
+     "La",
+     5.675
+    ],
+    [
+     "précision,",
+     5.868
+    ],
+    [
+     "c’est",
+     6.641
+    ],
+    [
+     "la",
+     6.834
+    ],
+    [
+     "part",
+     7.027
+    ],
+    [
+     "de",
+     7.317
+    ],
+    [
+     "mes",
+     7.413
+    ],
+    [
+     "annonces",
+     7.607
+    ],
+    [
+     "de",
+     8.09
+    ],
+    [
+     "présence",
+     8.283
+    ],
+    [
+     "qui",
+     8.766
+    ],
+    [
+     "sont",
+     8.959
+    ],
+    [
+     "justes.",
+     9.248
+    ],
+    [
+     "Le",
+     9.925
+    ],
+    [
+     "rappel,",
+     10.214
+    ],
+    [
+     "c’est",
+     10.697
+    ],
+    [
+     "la",
+     10.89
+    ],
+    [
+     "part",
+     11.083
+    ],
+    [
+     "des",
+     11.373
+    ],
+    [
+     "présences",
+     11.566
+    ],
+    [
+     "réelles",
+     12.049
+    ],
+    [
+     "que",
+     12.436
+    ],
+    [
+     "je",
+     12.532
+    ],
+    [
+     "retrouve.",
+     12.725
     ]
    ],
    "cc": [
     [
      0.0,
-     4.924,
-     "Le F1 combine précision et rappel."
+     2.693,
+     "J’ai choisi le F1."
     ],
     [
-     4.924,
-     8.976,
-     "Parmi mes présences annoncées,\ncombien sont justes ?"
+     2.693,
+     5.675,
+     "Il combine la précision et le rappel."
     ],
     [
-     8.976,
-     12.655,
-     "C’est la précision.\nParmi les présences réelles,"
+     5.675,
+     9.925,
+     "La précision, c’est la part de mes annonces\nde présence qui sont justes."
     ],
     [
-     12.655,
-     16.19,
-     "combien ai-je retrouvées ?\nC’est le rappel."
+     9.925,
+     13.401,
+     "Le rappel, c’est la part\ndes présences réelles que je retrouve."
     ]
    ]
   },
@@ -3433,82 +4065,82 @@
     ],
     [
      "moyenne",
-     0.497
+     0.444
     ],
     [
      "harmonique",
-     1.092
+     0.977
     ],
     [
      "pénalise",
-     1.986
+     1.777
     ],
     [
      "le",
-     2.681
+     2.399
     ],
     [
      "critère",
-     2.78
+     2.488
     ],
     [
      "le",
-     3.376
+     3.021
     ],
     [
      "plus",
-     3.476
+     3.11
     ],
     [
      "faible.",
-     3.674
+     3.288
     ],
     [
      "Je",
-     4.847
+     4.261
     ],
     [
      "fixe",
-     5.244
+     4.617
     ],
     [
      "le",
-     5.741
+     5.061
     ],
     [
      "même",
-     5.94
+     5.239
     ],
     [
      "seuil",
-     6.337
+     5.594
     ],
     [
      "de",
-     6.933
+     6.127
     ],
     [
      "0,50",
-     7.131
+     6.305
     ],
     [
      "pour",
-     8.323
+     7.371
     ],
     [
      "tous.",
-     8.621
+     7.638
     ]
    ],
    "cc": [
     [
      0.0,
-     4.847,
+     4.261,
      "Cette moyenne harmonique pénalise\nle critère le plus faible."
     ],
     [
-     4.847,
-     9.197,
+     4.261,
+     8.162,
      "Je fixe le même seuil de 0,50 pour tous."
     ]
    ]
@@ -3521,135 +4153,135 @@
     ],
     [
      "référence",
-     0.39
+     0.348
     ],
     [
      "est",
-     1.17
+     1.045
     ],
     [
      "une",
-     1.365
+     1.219
     ],
     [
      "régression",
-     1.56
+     1.394
     ],
     [
      "logistique",
-     2.341
+     2.091
     ],
     [
      "régularisée,",
-     3.121
+     2.787
     ],
     [
      "avec",
-     4.291
+     3.833
     ],
     [
      "la",
-     4.681
+     4.181
     ],
     [
      "population",
-     4.876
+     4.355
     ],
     [
      "seule.",
-     5.657
+     5.052
     ],
     [
      "J’essaie",
-     6.812
+     6.008
     ],
     [
      "ensuite",
-     7.592
+     6.705
     ],
     [
      "la",
-     7.982
+     7.053
     ],
     [
      "même",
-     8.08
+     7.141
     ],
     [
      "méthode",
-     8.372
+     7.402
     ],
     [
      "avec",
-     8.957
+     7.925
     ],
     [
      "les",
-     9.152
+     8.099
     ],
     [
      "douze",
-     9.347
+     8.273
     ],
     [
      "variables.",
-     9.64
+     8.534
     ],
     [
      "Enfin,",
-     11.088
+     9.752
     ],
     [
      "le",
-     11.771
+     10.361
     ],
     [
      "degré",
-     12.063
+     10.623
     ],
     [
      "deux",
-     12.648
+     11.145
     ],
     [
      "ajoute",
-     13.136
+     11.581
     ],
     [
      "des",
-     13.624
+     12.016
     ],
     [
      "carrés",
-     13.819
+     12.191
     ],
     [
      "et",
-     14.306
+     12.626
     ],
     [
      "des",
-     14.501
+     12.8
     ],
     [
      "interactions.",
-     14.696
+     12.975
     ]
    ],
    "cc": [
     [
      0.0,
-     6.812,
+     6.008,
      "Ma référence est une régression logistique\nrégularisée, avec la population seule."
     ],
     [
-     6.812,
-     11.088,
+     6.008,
+     9.752,
      "J’essaie ensuite la même méthode\navec les douze variables."
     ],
     [
-     11.088,
-     15.792,
+     9.752,
+     13.966,
      "Enfin, le degré deux ajoute\ndes carrés et des interactions."
     ]
    ]
@@ -3661,142 +4293,199 @@
      0.0
     ],
     [
-     "sigmoïde",
-     0.29
+     "logistique",
+     0.271
     ],
     [
-     "transforme",
-     1.351
+     "combine",
+     0.994
     ],
     [
-     "la",
-     2.027
-    ],
-    [
-     "combinaison",
-     2.22
-    ],
-    [
-     "des",
-     2.992
+     "les",
+     1.536
     ],
     [
      "variables",
-     3.185
-    ],
-    [
-     "en",
-     3.957
-    ],
-    [
-     "score.",
-     4.246
-    ],
-    [
-     "J’ajuste",
-     5.584
-    ],
-    [
-     "les",
-     6.356
-    ],
-    [
-     "coefficients",
-     6.549
+     1.717
     ],
     [
      "avec",
-     7.611
+     2.259
+    ],
+    [
+     "des",
+     2.44
+    ],
+    [
+     "coefficients,",
+     2.62
+    ],
+    [
+     "puis",
+     3.524
     ],
     [
      "une",
-     7.804
+     3.885
     ],
     [
-     "perte",
-     8.093
+     "sigmoïde",
+     4.156
     ],
     [
-     "logarithmique",
-     8.479
+     "donne",
+     4.969
+    ],
+    [
+     "un",
+     5.331
+    ],
+    [
+     "score",
+     5.421
+    ],
+    [
+     "entre",
+     5.873
+    ],
+    [
+     "zéro",
+     6.144
     ],
     [
      "et",
-     9.83
+     6.505
+    ],
+    [
+     "un.",
+     6.686
+    ],
+    [
+     "L’apprentissage",
+     7.404
+    ],
+    [
+     "minimise",
+     8.488
     ],
     [
      "une",
-     10.12
+     9.12
+    ],
+    [
+     "perte",
+     9.301
+    ],
+    [
+     "logarithmique",
+     9.663
+    ],
+    [
+     "avec",
+     10.656
+    ],
+    [
+     "une",
+     10.837
     ],
     [
      "pénalité",
-     10.313
+     11.018
     ],
     [
      "L2.",
-     11.181
+     11.65
     ],
     [
-     "Plus",
-     12.616
+     "Elle",
+     12.554
     ],
     [
-     "C",
-     13.002
-    ],
-    [
-     "est",
-     13.388
-    ],
-    [
-     "petit,",
-     13.581
-    ],
-    [
-     "plus",
-     14.353
+     "limite",
+     12.825
     ],
     [
      "les",
-     14.642
+     13.186
     ],
     [
      "grands",
-     14.835
+     13.277
     ],
     [
-     "coefficients",
-     15.125
+     "coefficients.",
+     13.548
     ],
     [
-     "sont",
-     15.8
+     "Plus",
+     14.807
     ],
     [
-     "pénalisés.",
-     15.993
+     "le",
+     15.169
+    ],
+    [
+     "paramètre",
+     15.259
+    ],
+    [
+     "C",
+     15.892
+    ],
+    [
+     "est",
+     16.163
+    ],
+    [
+     "petit,",
+     16.343
+    ],
+    [
+     "plus",
+     16.795
+    ],
+    [
+     "cette",
+     17.066
+    ],
+    [
+     "contrainte",
+     17.247
+    ],
+    [
+     "est",
+     17.789
+    ],
+    [
+     "forte.",
+     17.879
     ]
    ],
    "cc": [
     [
      0.0,
-     5.584,
-     "La sigmoïde transforme la combinaison\ndes variables en score."
+     3.524,
+     "La logistique combine les variables\navec des coefficients,"
     ],
     [
-     5.584,
-     9.83,
-     "J’ajuste les coefficients\navec une perte logarithmique"
+     3.524,
+     7.404,
+     "puis une sigmoïde donne\nun score entre zéro et un."
     ],
     [
-     9.83,
-     12.616,
-     "et une pénalité L2."
+     7.404,
+     12.554,
+     "L’apprentissage minimise une perte\nlogarithmique avec une pénalité L2."
     ],
     [
-     12.616,
-     16.725,
-     "Plus C est petit, plus les grands\ncoefficients sont pénalisés."
+     12.554,
+     14.807,
+     "Elle limite les grands coefficients."
+    ],
+    [
+     14.807,
+     18.496000000000002,
+     "Plus le paramètre C est petit,\nplus cette contrainte est forte."
     ]
    ]
   },
@@ -3808,168 +4497,168 @@
     ],
     [
      "aussi",
-     0.412
+     0.37
     ],
     [
      "testé",
-     0.722
+     0.648
     ],
     [
      "trois",
-     1.237
+     1.111
     ],
     [
      "manières",
-     1.546
+     1.389
     ],
     [
      "de",
-     1.959
+     1.759
     ],
     [
      "combiner",
-     2.062
+     1.851
     ],
     [
      "des",
-     2.68
+     2.407
     ],
     [
      "modèles.",
-     2.887
+     2.592
     ],
     [
      "La",
-     3.891
+     3.418
     ],
     [
      "forêt",
-     4.201
+     3.695
     ],
     [
      "fait",
-     4.922
+     4.343
     ],
     [
      "la",
-     5.128
+     4.528
     ],
     [
      "moyenne",
-     5.335
+     4.714
     ],
     [
      "des",
-     5.85
+     5.176
     ],
     [
      "scores",
-     6.056
+     5.362
     ],
     [
      "de",
-     6.469
+     5.732
     ],
     [
      "cent",
-     6.572
+     5.824
     ],
     [
      "vingt",
-     6.572
+     5.824
     ],
     [
      "arbres.",
-     7.293
+     6.472
     ],
     [
      "Le",
-     8.298
+     7.298
     ],
     [
      "boosting",
-     8.607
+     7.576
     ],
     [
      "ajoute",
-     9.535
+     8.409
     ],
     [
      "des",
-     10.154
+     8.964
     ],
     [
      "corrections",
-     10.36
+     9.149
     ],
     [
      "successives.",
-     11.082
+     9.797
     ],
     [
      "Et",
-     12.499
+     10.993
     ],
     [
      "le",
-     12.808
+     11.271
     ],
     [
      "stacking",
-     13.117
+     11.549
     ],
     [
      "apprend",
-     14.148
+     12.474
     ],
     [
      "à",
-     14.767
+     13.03
     ],
     [
      "combiner",
-     14.973
+     13.215
     ],
     [
      "les",
-     15.592
+     13.77
     ],
     [
      "scores",
-     15.798
+     13.955
     ],
     [
      "de",
-     16.107
+     14.233
     ],
     [
      "trois",
-     16.21
+     14.326
     ],
     [
      "modèles.",
-     16.416
+     14.511
     ]
    ],
    "cc": [
     [
      0.0,
-     3.891,
+     3.418,
      "J’ai aussi testé trois manières\nde combiner des modèles."
     ],
     [
-     3.891,
-     8.298,
+     3.418,
+     7.298,
      "La forêt fait la moyenne\ndes scores de cent vingt arbres."
     ],
     [
-     8.298,
-     12.499,
+     7.298,
+     10.993,
      "Le boosting ajoute\ndes corrections successives."
     ],
     [
-     12.499,
-     17.039,
+     10.993,
+     15.081999999999999,
      "Et le stacking apprend à combiner\nles scores de trois modèles."
     ]
    ]
@@ -3981,343 +4670,531 @@
      0.0
     ],
     [
-     "le",
-     0.506
+     "ce",
+     0.195
     ],
     [
-     "stacking,",
-     0.911
+     "dernier,",
+     0.39
     ],
     [
-     "une",
-     1.924
+     "la",
+     0.976
+    ],
+    [
+     "régression",
+     1.171
     ],
     [
      "logistique",
-     2.228
+     1.952
     ],
     [
      "finale",
-     3.038
-    ],
-    [
-     "combine",
-     3.443
-    ],
-    [
-     "les",
-     4.152
-    ],
-    [
-     "trois",
-     4.355
-    ],
-    [
-     "scores",
-     4.658
-    ],
-    [
-     "hors",
-     5.165
-    ],
-    [
-     "pli.",
-     5.823
-    ],
-    [
-     "Chaque",
-     6.481
-    ],
-    [
-     "commune",
-     6.988
+     2.733
     ],
     [
      "reçoit",
-     7.393
+     3.319
     ],
     [
-     "des",
-     7.899
+     "les",
+     3.905
     ],
     [
      "scores",
-     8.102
+     4.1
+    ],
+    [
+     "d’une",
+     4.49
+    ],
+    [
+     "logistique,",
+     4.783
+    ],
+    [
+     "d’une",
+     5.564
+    ],
+    [
+     "forêt",
+     5.857
+    ],
+    [
+     "et",
+     6.247
+    ],
+    [
+     "d’un",
+     6.345
+    ],
+    [
+     "boosting.",
+     6.638
+    ],
+    [
+     "Pour",
+     7.894
+    ],
+    [
+     "chaque",
+     8.089
+    ],
+    [
+     "commune,",
+     8.382
+    ],
+    [
+     "ces",
+     8.773
+    ],
+    [
+     "scores",
+     9.065
+    ],
+    [
+     "ont",
+     9.456
+    ],
+    [
+     "été",
+     9.651
     ],
     [
      "produits",
-     8.507
+     9.944
     ],
     [
-     "sans",
-     9.114
+     "par",
+     10.334
+    ],
+    [
+     "des",
+     10.432
+    ],
+    [
+     "modèles",
+     10.53
+    ],
+    [
+     "qui",
+     10.822
+    ],
+    [
+     "n’avaient",
+     11.018
+    ],
+    [
+     "pas",
+     11.408
+    ],
+    [
+     "appris",
+     11.603
+    ],
+    [
+     "sur",
+     11.994
     ],
     [
      "elle.",
-     9.595
+     12.189
     ]
    ],
    "cc": [
     [
      0.0,
-     6.481,
-     "Pour le stacking, une logistique finale\ncombine les trois scores hors pli."
+     3.905,
+     "Pour ce dernier, la régression\nlogistique finale reçoit"
     ],
     [
-     6.481,
-     10.165,
-     "Chaque commune reçoit\ndes scores produits sans elle."
+     3.905,
+     8.773,
+     "les scores d’une logistique, d’une forêt\net d’un boosting. Pour chaque commune,"
+    ],
+    [
+     8.773,
+     12.529,
+     "ces scores ont été produits par des modèles\nqui n’avaient pas appris sur elle."
     ]
    ]
   },
   "q14_bagging": {
    "mots": [
     [
-     "La",
+     "Un",
      0.0
     ],
     [
-     "forêt",
-     0.348
-    ],
-    [
-     "utilise",
-     0.696
-    ],
-    [
-     "le",
-     1.044
-    ],
-    [
-     "bagging.",
-     1.392
-    ],
-    [
-     "Chaque",
-     2.965
-    ],
-    [
      "arbre",
-     3.562
+     0.277
     ],
     [
-     "apprend",
-     4.158
+     "sépare",
+     0.647
     ],
     [
-     "sur",
-     4.656
+     "les",
+     1.201
     ],
     [
-     "un",
-     4.855
+     "communes",
+     1.293
     ],
     [
-     "tirage",
-     5.053
+     "par",
+     1.755
     ],
     [
-     "avec",
-     5.551
+     "une",
+     1.94
     ],
     [
-     "remise",
-     5.949
+     "suite",
+     2.033
     ],
     [
-     "et",
-     6.744
+     "de",
+     2.31
     ],
     [
-     "choisit",
-     6.943
+     "questions.",
+     2.495
     ],
     [
-     "ses",
-     7.54
-    ],
-    [
-     "séparations",
-     7.739
-    ],
-    [
-     "parmi",
-     8.336
-    ],
-    [
-     "des",
-     8.584
-    ],
-    [
-     "variables",
-     8.833
-    ],
-    [
-     "tirées",
-     9.43
-    ],
-    [
-     "au",
-     9.827
-    ],
-    [
-     "hasard.",
-     10.126
-    ],
-    [
-     "Cette",
-     11.4
-    ],
-    [
-     "diversité",
-     11.997
-    ],
-    [
-     "réduit",
-     12.892
-    ],
-    [
-     "souvent",
-     13.687
+     "Dans",
+     3.411
     ],
     [
      "la",
-     13.986
+     3.688
+    ],
+    [
+     "forêt,",
+     3.781
+    ],
+    [
+     "j’utilise",
+     4.335
+    ],
+    [
+     "le",
+     4.889
+    ],
+    [
+     "bagging.",
+     5.167
+    ],
+    [
+     "Chaque",
+     6.268
+    ],
+    [
+     "arbre",
+     6.637
+    ],
+    [
+     "apprend",
+     7.192
+    ],
+    [
+     "sur",
+     7.654
+    ],
+    [
+     "un",
+     7.839
+    ],
+    [
+     "tirage",
+     8.023
+    ],
+    [
+     "avec",
+     8.485
+    ],
+    [
+     "remise",
+     8.855
+    ],
+    [
+     "et",
+     9.502
+    ],
+    [
+     "n’examine",
+     9.686
+    ],
+    [
+     "qu’une",
+     10.426
+    ],
+    [
+     "partie",
+     10.795
+    ],
+    [
+     "des",
+     11.072
+    ],
+    [
+     "variables",
+     11.257
+    ],
+    [
+     "à",
+     11.811
+    ],
+    [
+     "chaque",
+     11.904
+    ],
+    [
+     "séparation.",
+     12.273
+    ],
+    [
+     "Cette",
+     13.375
+    ],
+    [
+     "diversité",
+     13.744
+    ],
+    [
+     "aide",
+     14.391
+    ],
+    [
+     "à",
+     14.761
+    ],
+    [
+     "réduire",
+     14.853
+    ],
+    [
+     "la",
+     15.223
     ],
     [
      "variance.",
-     14.085
+     15.315
     ]
    ],
    "cc": [
     [
      0.0,
-     2.965,
-     "La forêt utilise le bagging."
+     3.411,
+     "Un arbre sépare les communes\npar une suite de questions."
     ],
     [
-     2.965,
-     6.744,
+     3.411,
+     6.268,
+     "Dans la forêt, j’utilise le bagging."
+    ],
+    [
+     6.268,
+     9.502,
      "Chaque arbre apprend\nsur un tirage avec remise"
     ],
     [
-     6.744,
-     11.4,
-     "et choisit ses séparations parmi\ndes variables tirées au hasard."
+     9.502,
+     13.375,
+     "et n’examine qu’une partie\ndes variables à chaque séparation."
     ],
     [
-     11.4,
-     14.778,
-     "Cette diversité réduit\nsouvent la variance."
+     13.375,
+     16.209,
+     "Cette diversité aide\nà réduire la variance."
     ]
    ]
   },
   "q14_gradient": {
    "mots": [
     [
-     "Le",
+     "Dans",
      0.0
     ],
     [
+     "le",
+     0.284
+    ],
+    [
      "boosting",
-     0.4
+     0.474
     ],
     [
      "par",
-     1.1
+     1.137
     ],
     [
-     "gradient",
-     1.3
+     "gradient,",
+     1.326
     ],
     [
-     "corrige",
-     1.9
+     "chaque",
+     2.084
     ],
     [
-     "progressivement",
-     2.501
+     "nouvel",
+     2.368
     ],
     [
-     "les",
-     3.301
+     "arbre",
+     2.747
     ],
     [
-     "erreurs.",
-     3.501
+     "cherche",
+     3.221
+    ],
+    [
+     "à",
+     3.599
+    ],
+    [
+     "réduire",
+     3.694
+    ],
+    [
+     "la",
+     4.073
+    ],
+    [
+     "perte",
+     4.262
+    ],
+    [
+     "de",
+     4.547
+    ],
+    [
+     "l’ensemble.",
+     4.641
     ],
     [
      "Le",
-     4.481
+     5.674
     ],
     [
      "taux",
-     4.781
+     5.863
+    ],
+    [
+     "d’apprentissage",
+     6.147
     ],
     [
      "règle",
-     5.181
+     7.094
     ],
     [
      "la",
-     5.581
+     7.568
     ],
     [
      "taille",
-     5.681
+     7.757
     ],
     [
-     "des",
-     5.981
+     "de",
+     8.042
     ],
     [
-     "corrections.",
-     6.181
+     "sa",
+     8.136
     ],
     [
-     "Les",
-     7.462
+     "contribution.",
+     8.326
     ],
     [
-     "histogrammes",
-     7.862
-    ],
-    [
-     "facilitent",
-     8.762
+     "J’utilise",
+     9.652
     ],
     [
      "la",
-     9.462
+     10.315
     ],
     [
-     "recherche",
-     9.562
+     "version",
+     10.504
     ],
     [
-     "des",
-     9.962
+     "par",
+     10.883
+    ],
+    [
+     "histogrammes,",
+     11.499
+    ],
+    [
+     "qui",
+     12.115
+    ],
+    [
+     "regroupe",
+     12.304
+    ],
+    [
+     "les",
+     12.872
+    ],
+    [
+     "valeurs",
+     12.967
+    ],
+    [
+     "en",
+     13.251
+    ],
+    [
+     "intervalles",
+     13.441
+    ],
+    [
+     "pour",
+     13.914
+    ],
+    [
+     "chercher",
+     14.104
+    ],
+    [
+     "les",
+     14.388
     ],
     [
      "coupures.",
-     10.162
+     14.483
     ]
    ],
    "cc": [
     [
      0.0,
-     4.481,
-     "Le boosting par gradient corrige\nprogressivement les erreurs."
+     2.084,
+     "Dans le boosting par gradient,"
     ],
     [
-     4.481,
-     7.462,
-     "Le taux règle la taille des corrections."
+     2.084,
+     5.674,
+     "chaque nouvel arbre cherche\nà réduire la perte de l’ensemble."
     ],
     [
-     7.462,
-     11.067,
-     "Les histogrammes facilitent\nla recherche des coupures."
+     5.674,
+     9.652,
+     "Le taux d’apprentissage règle\nla taille de sa contribution."
+    ],
+    [
+     9.652,
+     12.115,
+     "J’utilise la version par histogrammes,"
+    ],
+    [
+     12.115,
+     15.146999999999998,
+     "qui regroupe les valeurs en intervalles\npour chercher les coupures."
     ]
    ]
   },
@@ -4329,98 +5206,98 @@
     ],
     [
      "sépare",
-     0.306
+     0.273
     ],
     [
      "le",
-     0.816
+     0.729
     ],
     [
      "choix",
-     0.918
+     0.82
     ],
     [
      "des",
-     1.224
+     1.094
     ],
     [
      "réglages",
-     1.428
+     1.276
     ],
     [
      "de",
-     2.142
+     1.914
     ],
     [
      "leur",
-     2.244
+     2.005
     ],
     [
      "évaluation",
-     2.653
+     2.369
     ],
     [
      "par",
-     3.469
+     3.099
     ],
     [
      "validation",
-     3.673
+     3.281
     ],
     [
      "croisée",
-     4.387
+     3.919
     ],
     [
      "imbriquée,",
-     5.101
+     4.557
     ],
     [
      "avec",
-     6.529
+     5.833
     ],
     [
      "cinq",
-     7.141
+     6.379
     ],
     [
      "plis",
-     7.652
+     6.835
     ],
     [
      "externes",
-     8.162
+     7.291
     ],
     [
      "communs",
-     8.978
+     8.02
     ],
     [
      "à",
-     9.488
+     8.476
     ],
     [
      "tous",
-     9.59
+     8.567
     ],
     [
      "les",
-     9.794
+     8.749
     ],
     [
      "modèles.",
-     9.896
+     8.84
     ]
    ],
    "cc": [
     [
      0.0,
-     4.387,
+     3.919,
      "Je sépare le choix des réglages\nde leur évaluation par validation"
     ],
     [
-     4.387,
-     10.41,
+     3.919,
+     9.307,
      "croisée imbriquée, avec cinq plis\nexternes communs à tous les modèles."
     ]
    ]
@@ -4433,196 +5310,307 @@
     ],
     [
      "réserve",
-     0.592
+     0.495
     ],
     [
      "un",
-     1.282
+     1.088
     ],
     [
      "pli",
-     1.677
+     1.286
     ],
     [
      "pour",
-     2.17
+     1.781
     ],
     [
      "évaluer.",
-     2.466
+     1.978
     ],
     [
-     "Sur",
-     3.632
+     "Dans",
+     2.756
     ],
     [
      "les",
-     3.928
+     3.053
     ],
     [
      "quatre",
-     4.125
+     3.152
     ],
     [
      "autres,",
-     4.52
+     3.448
     ],
     [
      "je",
-     5.112
+     3.943
     ],
     [
-     "règle",
-     5.407
+     "compare",
+     4.042
+    ],
+    [
+     "les",
+     4.537
+    ],
+    [
+     "réglages",
+     4.635
     ],
     [
      "par",
-     5.999
+     5.229
     ],
     [
      "validation",
-     6.295
+     5.427
+    ],
+    [
+     "croisée",
+     6.02
     ],
     [
      "à",
-     7.084
+     6.614
     ],
     [
      "trois",
-     7.281
+     6.713
     ],
     [
-     "plis,",
-     7.577
+     "plis.",
+     7.01
     ],
     [
-     "puis",
-     8.366
-    ],
-    [
-     "je",
-     8.86
+     "Je",
+     7.886
     ],
     [
      "réentraîne",
-     9.155
+     8.183
+    ],
+    [
+     "ensuite",
+     8.974
+    ],
+    [
+     "le",
+     9.37
+    ],
+    [
+     "modèle",
+     9.469
+    ],
+    [
+     "sur",
+     9.864
+    ],
+    [
+     "les",
+     9.963
+    ],
+    [
+     "quatre",
+     10.161
+    ],
+    [
+     "plis,",
+     10.458
     ],
     [
      "avant",
-     10.142
+     11.052
     ],
     [
-     "d’évaluer.",
-     10.339
+     "de",
+     11.249
+    ],
+    [
+     "le",
+     11.447
+    ],
+    [
+     "noter",
+     11.645
+    ],
+    [
+     "sur",
+     12.041
+    ],
+    [
+     "le",
+     12.14
+    ],
+    [
+     "cinquième.",
+     12.338
     ]
    ],
    "cc": [
     [
      0.0,
-     3.632,
-     "Je réserve un pli pour évaluer."
+     3.943,
+     "Je réserve un pli pour évaluer.\nDans les quatre autres,"
     ],
     [
-     3.632,
-     8.366,
-     "Sur les quatre autres, je règle\npar validation à trois plis,"
+     3.943,
+     7.886,
+     "je compare les réglages\npar validation croisée à trois plis."
     ],
     [
-     8.366,
-     11.438,
-     "puis je réentraîne avant d’évaluer."
+     7.886,
+     11.052,
+     "Je réentraîne ensuite le modèle\nsur les quatre plis,"
+    ],
+    [
+     11.052,
+     13.100999999999999,
+     "avant de le noter sur le cinquième."
     ]
    ]
   },
   "q14_strates": {
    "mots": [
     [
-     "La",
+     "Les",
      0.0
     ],
     [
-     "stratification",
-     0.169
+     "plis",
+     0.179
     ],
     [
-     "conserve",
-     1.301
+     "sont",
+     0.538
+    ],
+    [
+     "stratifiés.",
+     0.717
+    ],
+    [
+     "Chacun",
+     1.609
+    ],
+    [
+     "garde",
+     2.146
     ],
     [
      "environ",
-     2.072
+     2.505
     ],
     [
      "34,5 %",
-     2.747
+     2.953
     ],
     [
      "de",
-     4.963
+     4.298
     ],
     [
-     "présences",
-     5.156
+     "communes",
+     4.477
     ],
     [
-     "dans",
-     5.83
+     "équipées.",
+     4.925
     ],
     [
-     "chaque",
-     6.023
+     "Je",
+     5.817
     ],
     [
-     "pli.",
-     6.409
-    ],
-    [
-     "En",
-     7.649
+     "répète",
+     6.086
     ],
     [
      "cinq",
-     8.034
+     6.534
     ],
     [
-     "tours,",
-     8.42
+     "fois",
+     6.892
     ],
     [
-     "chaque",
-     8.998
+     "l’évaluation",
+     7.161
     ],
     [
-     "commune",
-     9.383
+     "externe.",
+     8.057
+    ],
+    [
+     "Chacune",
+     8.949
+    ],
+    [
+     "des",
+     9.487
+    ],
+    [
+     "communes",
+     9.666
     ],
     [
      "est",
-     9.865
+     10.025
     ],
     [
      "évaluée",
-     10.058
+     10.204
     ],
     [
      "une",
-     10.624
+     10.742
     ],
     [
-     "fois.",
-     10.877
+     "seule",
+     10.921
+    ],
+    [
+     "fois,",
+     11.279
+    ],
+    [
+     "hors",
+     11.548
+    ],
+    [
+     "de",
+     11.728
+    ],
+    [
+     "son",
+     11.907
+    ],
+    [
+     "entraînement.",
+     12.086
     ]
    ],
    "cc": [
     [
      0.0,
-     5.83,
-     "La stratification conserve\nenviron 34,5 % de présences"
+     1.609,
+     "Les plis sont stratifiés."
     ],
     [
-     5.83,
-     11.182,
-     "dans chaque pli. En cinq tours,\nchaque commune est évaluée une fois."
+     1.609,
+     5.817,
+     "Chacun garde environ 34,5 %\nde communes équipées."
+    ],
+    [
+     5.817,
+     8.949,
+     "Je répète cinq fois l’évaluation externe."
+    ],
+    [
+     8.949,
+     12.968,
+     "Chacune des communes est évaluée\nune seule fois, hors de son entraînement."
     ]
    ]
   },
@@ -4634,90 +5622,90 @@
     ],
     [
      "rééquilibrer,",
-     0.329
+     0.295
     ],
     [
      "je",
-     1.549
+     1.391
     ],
     [
      "répète",
-     1.831
+     1.644
     ],
     [
      "des",
-     2.394
+     2.15
     ],
     [
      "communes",
-     2.582
+     2.319
     ],
     [
      "équipées",
-     3.146
+     2.824
     ],
     [
      "jusqu’à",
-     4.085
+     3.667
     ],
     [
      "égalité",
-     4.742
+     4.258
     ],
     [
      "des",
-     5.399
+     4.848
     ],
     [
      "classes.",
-     5.681
+     5.101
     ],
     [
      "Ce",
-     7.082
+     6.282
     ],
     [
      "suréchantillonnage",
-     7.457
+     6.619
     ],
     [
      "se",
-     9.147
+     8.137
     ],
     [
      "fait",
-     9.241
+     8.221
     ],
     [
      "uniquement",
-     9.523
+     8.474
     ],
     [
      "dans",
-     9.993
+     8.895
     ],
     [
      "l’entraînement,",
-     10.18
+     9.064
     ],
     [
      "après",
-     11.213
+     9.991
     ],
     [
      "séparation.",
-     11.589
+     10.329
     ]
    ],
    "cc": [
     [
      0.0,
-     7.082,
+     6.282,
      "Pour rééquilibrer, je répète des communes\néquipées jusqu’à égalité des classes."
     ],
     [
-     7.082,
-     12.311,
+     6.282,
+     10.985,
      "Ce suréchantillonnage se fait uniquement\ndans l’entraînement, après séparation."
     ]
    ]
@@ -4725,113 +5713,178 @@
   "q14_echantillons": {
    "mots": [
     [
-     "Le",
+     "Dans",
      0.0
     ],
     [
-     "sous-échantillonnage",
-     0.397
+     "le",
+     0.355
     ],
     [
-     "retire",
-     2.284
+     "second",
+     0.533
     ],
     [
-     "des",
-     2.88
+     "carnet,",
+     0.977
     ],
     [
-     "exemples",
-     3.078
+     "j’ai",
+     1.599
     ],
     [
-     "majoritaires.",
-     3.575
+     "aussi",
+     1.866
     ],
     [
-     "Les",
-     5.045
-    ],
-    [
-     "deux",
-     5.343
-    ],
-    [
-     "méthodes",
-     5.641
-    ],
-    [
-     "donnent",
-     6.138
-    ],
-    [
-     "presque",
-     6.436
+     "essayé",
+     2.044
     ],
     [
      "le",
-     6.733
+     2.577
     ],
     [
-     "même",
-     6.932
+     "sous-échantillonnage,",
+     2.754
     ],
     [
-     "F1",
-     7.602
+     "qui",
+     4.531
     ],
     [
-     "sur",
-     8.223
+     "retire",
+     4.709
+    ],
+    [
+     "des",
+     5.242
+    ],
+    [
+     "exemples",
+     5.42
+    ],
+    [
+     "de",
+     5.864
     ],
     [
      "la",
-     8.421
+     6.042
     ],
     [
-     "logistique.",
-     8.521
+     "classe",
+     6.219
     ],
     [
-     "Je",
-     9.737
+     "majoritaire.",
+     6.575
     ],
     [
-     "préfère",
-     10.035
+     "Sur",
+     7.726
     ],
     [
-     "conserver",
-     10.618
+     "la",
+     7.992
     ],
     [
-     "toutes",
-     11.301
+     "logistique,",
+     8.17
     ],
     [
      "les",
-     11.599
+     8.97
     ],
     [
-     "communes.",
-     11.81
+     "deux",
+     9.147
+    ],
+    [
+     "stratégies",
+     9.414
+    ],
+    [
+     "donnent",
+     9.947
+    ],
+    [
+     "des",
+     10.214
+    ],
+    [
+     "F1",
+     10.747
+    ],
+    [
+     "presque",
+     11.28
+    ],
+    [
+     "identiques.",
+     11.546
+    ],
+    [
+     "J’ai",
+     12.346
+    ],
+    [
+     "gardé",
+     12.613
+    ],
+    [
+     "le",
+     12.968
+    ],
+    [
+     "suréchantillonnage",
+     13.768
+    ],
+    [
+     "pour",
+     14.567
+    ],
+    [
+     "conserver",
+     14.745
+    ],
+    [
+     "toutes",
+     15.278
+    ],
+    [
+     "les",
+     15.456
+    ],
+    [
+     "communes",
+     15.633
+    ],
+    [
+     "d’origine.",
+     16.078
     ]
    ],
    "cc": [
     [
      0.0,
-     5.045,
-     "Le sous-échantillonnage retire\ndes exemples majoritaires."
+     4.531,
+     "Dans le second carnet, j’ai aussi\nessayé le sous-échantillonnage,"
     ],
     [
-     5.045,
-     9.737,
-     "Les deux méthodes donnent presque\nle même F1 sur la logistique."
+     4.531,
+     7.726,
+     "qui retire des exemples\nde la classe majoritaire."
     ],
     [
-     9.737,
-     12.299,
-     "Je préfère conserver toutes les communes."
+     7.726,
+     12.346,
+     "Sur la logistique, les deux stratégies\ndonnent des F1 presque identiques."
+    ],
+    [
+     12.346,
+     16.953,
+     "J’ai gardé le suréchantillonnage pour\nconserver toutes les communes d’origine."
     ]
    ]
   },
@@ -4843,107 +5896,107 @@
     ],
     [
      "retiré",
-     0.384
+     0.343
     ],
     [
      "séparément",
-     1.057
+     0.942
     ],
     [
      "le",
-     1.825
+     1.627
     ],
     [
      "revenu,",
-     2.017
+     1.799
     ],
     [
      "l’emploi",
-     3.17
+     2.826
     ],
     [
      "et",
-     4.227
+     3.768
     ],
     [
      "l’aire",
-     4.419
+     3.94
     ],
     [
      "d’attraction.",
-     5.092
+     4.539
     ],
     [
      "L’emploi",
-     7.193
+     6.337
     ],
     [
      "coûte",
-     8.25
+     7.279
     ],
     [
      "le",
-     8.73
+     7.707
     ],
     [
      "plus",
-     8.922
+     7.879
     ],
     [
      "lorsqu’on",
-     9.21
+     8.136
     ],
     [
      "le",
-     9.691
+     8.564
     ],
     [
      "retire,",
-     9.787
+     8.649
     ],
     [
      "environ",
-     10.651
+     9.42
     ],
     [
      "un",
-     11.132
+     9.848
     ],
     [
      "tiers",
-     11.42
+     10.105
     ],
     [
      "de",
-     11.804
+     10.448
     ],
     [
      "point",
-     11.9
+     10.534
     ],
     [
      "de",
-     12.189
+     10.791
     ],
     [
      "F1.",
-     12.381
+     10.962
     ]
    ],
    "cc": [
     [
      0.0,
-     3.17,
+     2.826,
      "J’ai retiré séparément le revenu,"
     ],
     [
-     3.17,
-     7.193,
+     2.826,
+     6.337,
      "l’emploi et l’aire d’attraction."
     ],
     [
-     7.193,
-     12.989,
+     6.337,
+     11.513,
      "L’emploi coûte le plus lorsqu’on le retire,\nenviron un tiers de point de F1."
     ]
    ]
@@ -4956,144 +6009,144 @@
     ],
     [
      "essai",
-     0.589
+     0.523
     ],
     [
      "a",
-     1.079
+     0.958
     ],
     [
      "clairement",
-     1.275
+     1.132
     ],
     [
      "moins",
-     1.766
+     1.568
     ],
     [
      "bien",
-     2.158
+     1.916
     ],
     [
      "marché.",
-     2.354
+     2.091
     ],
     [
      "J’ai",
-     3.123
+     2.698
     ],
     [
      "remplacé",
-     3.417
+     2.96
     ],
     [
      "les",
-     4.006
+     3.482
     ],
     [
      "dix",
-     4.202
+     3.657
     ],
     [
      "variables",
-     4.398
+     3.831
     ],
     [
      "numériques",
-     4.888
+     4.266
     ],
     [
      "par",
-     5.575
+     4.876
     ],
     [
      "deux",
-     5.771
+     5.05
     ],
     [
      "composantes",
-     6.066
+     5.312
     ],
     [
      "principales,",
-     6.752
+     5.921
     ],
     [
      "en",
-     7.341
+     6.444
     ],
     [
      "gardant",
-     7.537
+     6.618
     ],
     [
      "les",
-     8.027
+     7.054
     ],
     [
      "catégories.",
-     8.126
+     7.141
     ],
     [
      "Le",
-     9.107
+     8.012
     ],
     [
      "F1",
-     9.793
+     8.622
     ],
     [
      "de",
-     10.284
+     9.057
     ],
     [
      "la",
-     10.382
+     9.145
     ],
     [
      "logistique",
-     10.48
+     9.232
     ],
     [
      "chute",
-     11.166
+     9.841
     ],
     [
      "de",
-     11.755
+     10.364
     ],
     [
      "0,778",
-     11.951
+     10.538
     ],
     [
      "à",
-     14.305
+     12.629
     ],
     [
      "0,636.",
-     14.502
+     12.803
     ]
    ],
    "cc": [
     [
      0.0,
-     3.123,
+     2.698,
      "Un essai a clairement moins bien marché."
     ],
     [
-     3.123,
-     7.341,
+     2.698,
+     6.444,
      "J’ai remplacé les dix variables numériques\npar deux composantes principales,"
     ],
     [
-     7.341,
-     11.755,
+     6.444,
+     10.364,
      "en gardant les catégories.\nLe F1 de la logistique chute"
     ],
     [
-     11.755,
-     16.584,
+     10.364,
+     14.665,
      "de 0,778 à 0,636."
     ]
    ]
@@ -5101,105 +6154,174 @@
   "q14_interpretation": {
    "mots": [
     [
-     "Cette",
+     "C’est",
      0.0
     ],
     [
-     "seconde",
-     0.501
+     "une",
+     0.558
     ],
     [
-     "ACP",
-     0.902
+     "autre",
+     0.744
     ],
     [
-     "est",
-     1.404
+     "projection",
+     1.023
     ],
     [
-     "réapprise",
-     1.905
+     "que",
+     1.581
     ],
     [
-     "dans",
-     2.406
+     "celle",
+     1.767
     ],
     [
-     "chaque",
-     2.607
-    ],
-    [
-     "pli.",
-     2.908
-    ],
-    [
-     "Conserver",
-     4.091
-    ],
-    [
-     "la",
-     4.893
-    ],
-    [
-     "variance",
-     5.194
-    ],
-    [
-     "ne",
-     6.196
-    ],
-    [
-     "garantit",
-     6.497
-    ],
-    [
-     "pas",
-     7.199
-    ],
-    [
-     "de",
-     7.299
-    ],
-    [
-     "conserver",
-     7.5
-    ],
-    [
-     "les",
-     8.101
-    ],
-    [
-     "informations",
-     8.202
-    ],
-    [
-     "utiles",
-     8.703
+     "utilisée",
+     2.139
     ],
     [
      "pour",
-     9.254
+     2.604
     ],
     [
-     "prédire.",
-     9.806
+     "visualiser",
+     2.79
+    ],
+    [
+     "les",
+     3.44
+    ],
+    [
+     "groupes.",
+     3.533
+    ],
+    [
+     "Ici,",
+     4.269
+    ],
+    [
+     "les",
+     4.641
+    ],
+    [
+     "axes",
+     4.92
+    ],
+    [
+     "sont",
+     5.385
+    ],
+    [
+     "réappris",
+     5.571
+    ],
+    [
+     "dans",
+     6.315
+    ],
+    [
+     "chaque",
+     6.501
+    ],
+    [
+     "pli.",
+     6.78
+    ],
+    [
+     "Préserver",
+     7.702
+    ],
+    [
+     "des",
+     8.353
+    ],
+    [
+     "directions",
+     8.539
+    ],
+    [
+     "de",
+     9.097
+    ],
+    [
+     "forte",
+     9.5
+    ],
+    [
+     "variance",
+     9.902
+    ],
+    [
+     "ne",
+     10.305
+    ],
+    [
+     "garantit",
+     10.491
+    ],
+    [
+     "pas",
+     11.049
+    ],
+    [
+     "qu’on",
+     11.142
+    ],
+    [
+     "conserve",
+     11.421
+    ],
+    [
+     "l’information",
+     11.886
+    ],
+    [
+     "utile",
+     12.537
+    ],
+    [
+     "pour",
+     13.002
+    ],
+    [
+     "séparer",
+     13.281
+    ],
+    [
+     "les",
+     13.746
+    ],
+    [
+     "deux",
+     13.932
+    ],
+    [
+     "classes.",
+     14.118
     ]
    ],
    "cc": [
     [
      0.0,
-     4.091,
-     "Cette seconde ACP est\nréapprise dans chaque pli."
+     4.269,
+     "C’est une autre projection que celle\nutilisée pour visualiser les groupes."
     ],
     [
-     4.091,
-     6.196,
-     "Conserver la variance"
+     4.269,
+     7.702,
+     "Ici, les axes sont réappris\ndans chaque pli."
     ],
     [
-     6.196,
-     10.454,
-     "ne garantit pas de conserver\nles informations utiles pour prédire."
+     7.702,
+     11.142,
+     "Préserver des directions\nde forte variance ne garantit pas"
+    ],
+    [
+     11.142,
+     14.889,
+     "qu’on conserve l’information utile\npour séparer les deux classes."
     ]
    ]
   },
@@ -5211,94 +6333,94 @@
     ],
     [
      "revanche,",
-     0.21
+     0.188
     ],
     [
      "le",
-     0.631
+     0.565
     ],
     [
      "suréchantillonnage",
-     1.576
+     1.412
     ],
     [
      "fait",
-     2.522
+     2.259
     ],
     [
      "passer",
-     2.837
+     2.541
     ],
     [
      "le",
-     3.153
+     2.823
     ],
     [
      "rappel",
-     3.258
+     2.917
     ],
     [
      "de",
-     3.783
+     3.388
     ],
     [
      "la",
-     3.888
+     3.482
     ],
     [
      "logistique",
-     4.098
+     3.67
     ],
     [
      "de",
-     4.939
+     4.423
     ],
     [
      "69",
-     5.149
+     4.611
     ],
     [
      "à",
-     5.99
+     5.364
     ],
     [
      "78 %,",
-     6.2
+     5.552
     ],
     [
      "au",
-     7.882
+     7.058
     ],
     [
      "prix",
-     8.092
+     7.246
     ],
     [
      "d’une",
-     8.302
+     7.435
     ],
     [
      "précision",
-     8.617
+     7.717
     ],
     [
      "plus",
-     9.143
+     8.187
     ],
     [
      "faible.",
-     9.248
+     8.282
     ]
    ],
    "cc": [
     [
      0.0,
-     5.99,
+     5.364,
      "En revanche, le suréchantillonnage fait\npasser le rappel de la logistique de 69"
     ],
     [
-     5.99,
-     9.757,
+     5.364,
+     8.746,
      "à 78 %, au prix d’une\nprécision plus faible."
     ]
    ]
@@ -5311,161 +6433,161 @@
     ],
     [
      "vérifier",
-     0.388
+     0.346
     ],
     [
      "si",
-     0.872
+     0.778
     ],
     [
      "le",
-     1.066
+     0.951
     ],
     [
      "modèle",
-     1.26
+     1.124
     ],
     [
      "apprend",
-     1.648
+     1.47
     ],
     [
      "trop",
-     2.132
+     1.902
     ],
     [
      "par",
-     2.423
+     2.162
     ],
     [
      "cœur,",
-     2.714
+     2.421
     ],
     [
      "je",
-     3.199
+     2.854
     ],
     [
      "trace",
-     3.586
+     3.199
     ],
     [
      "ses",
-     3.974
+     3.545
     ],
     [
      "courbes",
-     4.168
+     3.718
     ],
     [
      "d’apprentissage.",
-     4.556
+     4.064
     ],
     [
      "Sur",
-     6.093
+     5.36
     ],
     [
      "2 232",
-     6.481
+     5.706
     ],
     [
      "communes,",
-     8.322
+     7.348
     ],
     [
      "le",
-     9.098
+     8.04
     ],
     [
      "boosting",
-     9.292
+     8.213
     ],
     [
      "de",
-     9.97
+     8.818
     ],
     [
      "référence",
-     10.067
+     8.905
     ],
     [
      "est",
-     10.649
+     9.424
     ],
     [
      "presque",
-     10.746
+     9.51
     ],
     [
      "parfait",
-     11.133
+     9.856
     ],
     [
      "à",
-     11.618
+     10.288
     ],
     [
      "l’entraînement.",
-     11.715
+     10.375
     ],
     [
      "Son",
-     13.058
+     11.498
     ],
     [
      "F1",
-     13.834
+     12.189
     ],
     [
      "en",
-     14.415
+     12.708
     ],
     [
      "validation",
-     14.512
+     12.795
     ],
     [
      "n’est",
-     15.094
+     13.313
     ],
     [
      "que",
-     15.384
+     13.573
     ],
     [
      "de",
-     15.578
+     13.746
     ],
     [
      "0,779.",
-     15.869
+     14.005
     ]
    ],
    "cc": [
     [
      0.0,
-     3.199,
+     2.854,
      "Pour vérifier si le modèle\napprend trop par cœur,"
     ],
     [
-     3.199,
-     6.093,
+     2.854,
+     5.36,
      "je trace ses courbes d’apprentissage."
     ],
     [
-     6.093,
-     9.098,
+     5.36,
+     8.04,
      "Sur 2 232 communes,"
     ],
     [
-     9.098,
-     13.058,
+     8.04,
+     11.498,
      "le boosting de référence est\npresque parfait à l’entraînement."
     ],
     [
-     13.058,
-     18.849,
+     11.498,
+     16.676000000000002,
      "Son F1 en validation n’est que de 0,779."
     ]
    ]
@@ -5478,74 +6600,74 @@
     ],
     [
      "davantage",
-     0.606
+     0.537
     ],
     [
      "de",
-     1.314
+     1.164
     ],
     [
      "données,",
-     1.516
+     1.343
     ],
     [
      "l’écart",
-     2.021
+     1.79
     ],
     [
      "passe",
-     2.83
+     2.506
     ],
     [
      "de",
-     3.133
+     2.775
     ],
     [
      "vingt-deux",
-     3.335
+     2.954
     ],
     [
      "à",
-     4.143
+     3.67
     ],
     [
      "quatre",
-     4.345
+     3.849
     ],
     [
      "points.",
-     4.851
+     4.296
     ],
     [
      "Le",
-     5.558
+     4.923
     ],
     [
      "surapprentissage",
-     5.861
+     5.192
     ],
     [
      "devient",
-     6.973
+     6.176
     ],
     [
      "moins",
-     7.276
+     6.445
     ],
     [
      "marqué.",
-     7.579
+     6.713
     ]
    ],
    "cc": [
     [
      0.0,
-     5.558,
+     4.923,
      "Avec davantage de données, l’écart\npasse de vingt-deux à quatre points."
     ],
     [
-     5.558,
-     8.29,
+     4.923,
+     7.353,
      "Le surapprentissage devient moins marqué."
     ]
    ]
@@ -5558,116 +6680,182 @@
     ],
     [
      "courbes",
-     0.672
+     0.55
     ],
     [
      "proches",
-     1.44
+     1.191
     ],
     [
-     "mais",
-     2.016
+     "ne",
+     1.649
     ],
     [
-     "basses",
-     2.304
+     "suffisent",
+     1.832
     ],
     [
-     "peuvent",
-     3.072
+     "pas.",
+     2.382
     ],
     [
-     "signaler",
-     3.552
+     "Sur",
+     3.017
     ],
     [
-     "du",
-     4.224
+     "la",
+     3.292
     ],
     [
-     "sous-apprentissage.",
-     4.512
+     "logistique",
+     3.475
+    ],
+    [
+     "de",
+     4.025
+    ],
+    [
+     "référence,",
+     4.208
+    ],
+    [
+     "elles",
+     4.574
+    ],
+    [
+     "restent",
+     4.941
+    ],
+    [
+     "plus",
+     5.307
+    ],
+    [
+     "basses.",
+     5.811
     ],
     [
      "Une",
-     6.324
+     6.4
     ],
     [
-     "règle",
-     6.612
+     "frontière",
+     6.675
     ],
     [
      "trop",
-     7.092
+     7.225
     ],
     [
      "simple",
-     7.38
+     7.5
     ],
     [
-     "crée",
-     7.764
+     "peut",
+     7.866
+    ],
+    [
+     "introduire",
+     8.049
     ],
     [
      "du",
-     8.148
+     8.599
     ],
     [
-     "biais.",
-     8.532
+     "biais",
+     8.782
     ],
     [
-     "Une",
-     9.672
+     "et",
+     9.149
     ],
     [
-     "forte",
-     10.056
+     "conduire",
+     9.332
     ],
     [
-     "sensibilité",
-     10.44
+     "au",
+     9.699
     ],
     [
-     "aux",
-     11.304
+     "sous-apprentissage.",
+     9.882
     ],
     [
-     "exemples",
-     11.496
+     "Un",
+     11.708
     ],
     [
-     "traduit",
-     12.072
+     "modèle",
+     11.891
+    ],
+    [
+     "trop",
+     12.349
+    ],
+    [
+     "sensible",
+     12.624
+    ],
+    [
+     "à",
+     13.082
+    ],
+    [
+     "l’échantillon",
+     13.174
+    ],
+    [
+     "risque,",
+     13.998
+    ],
+    [
+     "lui,",
+     14.365
+    ],
+    [
+     "d’avoir",
+     14.548
     ],
     [
      "une",
-     12.648
+     14.914
     ],
     [
-     "variance",
-     12.84
+     "forte",
+     15.006
     ],
     [
-     "élevée.",
-     13.416
+     "variance.",
+     15.281
     ]
    ],
    "cc": [
     [
      0.0,
-     6.324,
-     "Deux courbes proches mais basses\npeuvent signaler du sous-apprentissage."
+     3.017,
+     "Deux courbes proches ne suffisent pas."
     ],
     [
-     6.324,
-     9.672,
-     "Une règle trop simple crée du biais."
+     3.017,
+     6.4,
+     "Sur la logistique de référence,\nelles restent plus basses."
     ],
     [
-     9.672,
-     14.201,
-     "Une forte sensibilité aux exemples\ntraduit une variance élevée."
+     6.4,
+     9.149,
+     "Une frontière trop simple\npeut introduire du biais"
+    ],
+    [
+     9.149,
+     11.708,
+     "et conduire au sous-apprentissage."
+    ],
+    [
+     11.708,
+     16.088,
+     "Un modèle trop sensible à l’échantillon\nrisque, lui, d’avoir une forte variance."
     ]
    ]
   },
@@ -5679,116 +6867,116 @@
     ],
     [
      "validation,",
-     0.37
+     0.337
     ],
     [
      "la",
-     1.296
+     1.181
     ],
     [
      "population",
-     1.481
+     1.349
     ],
     [
      "seule",
-     2.222
+     2.024
     ],
     [
      "atteint",
-     2.685
+     2.446
     ],
     [
      "0,753.",
-     3.24
+     2.952
     ],
     [
      "La",
-     5.827
+     5.23
     ],
     [
      "logistique",
-     6.105
+     5.483
     ],
     [
      "enrichie",
-     6.846
+     6.158
     ],
     [
      "monte",
-     7.679
+     6.917
     ],
     [
      "à",
-     8.049
+     7.254
     ],
     [
      "0,778.",
-     8.234
+     7.423
     ],
     [
      "Le",
-     11.006
+     9.869
     ],
     [
      "meilleur",
-     11.284
+     10.122
     ],
     [
      "F1",
-     12.117
+     10.881
     ],
     [
      "moyen",
-     12.673
+     11.388
     ],
     [
      "est",
-     13.228
+     11.894
     ],
     [
      "celui",
-     13.413
+     12.062
     ],
     [
      "du",
-     13.691
+     12.315
     ],
     [
      "boosting",
-     13.876
+     12.484
     ],
     [
      "équilibré,",
-     14.524
+     13.074
     ],
     [
      "à",
-     15.543
+     14.002
     ],
     [
      "0,798.",
-     15.728
+     14.171
     ]
    ],
    "cc": [
     [
      0.0,
-     5.827,
+     5.23,
      "En validation,\nla population seule atteint 0,753."
     ],
     [
-     5.827,
-     11.006,
+     5.23,
+     9.869,
      "La logistique enrichie monte à 0,778."
     ],
     [
-     11.006,
-     15.543,
+     9.869,
+     14.002,
      "Le meilleur F1 moyen est\ncelui du boosting équilibré,"
     ],
     [
-     15.543,
-     18.035,
+     14.002,
+     16.283,
      "à 0,798."
     ]
    ]
@@ -5796,100 +6984,178 @@
   "q14_prudence": {
    "mots": [
     [
-     "L’avance",
+     "Son",
      0.0
     ],
     [
+     "avance",
+     0.478
+    ],
+    [
      "sur",
-     1.1
+     0.955
     ],
     [
      "la",
-     1.3
+     1.146
     ],
     [
      "logistique",
-     1.5
+     1.242
     ],
     [
      "équilibrée",
-     2.2
+     1.815
     ],
     [
      "reste",
-     3.201
+     2.675
+    ],
+    [
+     "cependant",
+     2.961
     ],
     [
      "inférieure",
-     3.701
+     3.439
     ],
     [
      "à",
-     4.301
+     4.012
     ],
     [
      "trois",
-     4.501
+     4.203
     ],
     [
      "dixièmes",
-     4.901
+     4.49
     ],
     [
      "de",
-     5.501
+     5.063
     ],
     [
      "point.",
-     5.801
+     5.254
     ],
     [
-     "C’est",
-     6.881
-    ],
-    [
-     "peu",
-     7.481
-    ],
-    [
-     "face",
-     7.982
-    ],
-    [
-     "à",
-     8.382
-    ],
-    [
-     "la",
-     8.482
-    ],
-    [
-     "dispersion",
-     8.682
-    ],
-    [
-     "entre",
-     9.382
+     "Regardez",
+     6.008
     ],
     [
      "les",
-     9.582
+     6.581
     ],
     [
-     "plis.",
-     9.782
+     "cinq",
+     6.772
+    ],
+    [
+     "points.",
+     7.154
+    ],
+    [
+     "La",
+     7.812
+    ],
+    [
+     "dispersion",
+     8.099
+    ],
+    [
+     "entre",
+     8.767
+    ],
+    [
+     "les",
+     8.958
+    ],
+    [
+     "plis",
+     9.149
+    ],
+    [
+     "est",
+     9.627
+    ],
+    [
+     "plus",
+     9.818
+    ],
+    [
+     "grande",
+     9.914
+    ],
+    [
+     "que",
+     10.105
+    ],
+    [
+     "cet",
+     10.296
+    ],
+    [
+     "écart.",
+     10.678
+    ],
+    [
+     "Je",
+     11.718
+    ],
+    [
+     "garde",
+     12.005
+    ],
+    [
+     "la",
+     12.387
+    ],
+    [
+     "règle",
+     12.578
+    ],
+    [
+     "que",
+     12.864
+    ],
+    [
+     "j’avais",
+     12.96
+    ],
+    [
+     "fixée",
+     13.342
+    ],
+    [
+     "pour",
+     13.724
+    ],
+    [
+     "choisir.",
+     13.915
     ]
    ],
    "cc": [
     [
      0.0,
-     6.881,
-     "L’avance sur la logistique équilibrée\nreste inférieure à trois dixièmes de point."
+     4.012,
+     "Son avance sur la logistique\néquilibrée reste cependant inférieure"
     ],
     [
-     6.881,
-     10.512,
-     "C’est peu face\nà la dispersion entre les plis."
+     4.012,
+     7.812,
+     "à trois dixièmes de point.\nRegardez les cinq points."
+    ],
+    [
+     7.812,
+     11.718,
+     "La dispersion entre les plis\nest plus grande que cet écart."
+    ],
+    [
+     11.718,
+     14.428999999999998,
+     "Je garde la règle\nque j’avais fixée pour choisir."
     ]
    ]
   },
@@ -5901,115 +7167,115 @@
     ],
     [
      "relance",
-     0.151
+     0.135
     ],
     [
      "la",
-     0.554
+     0.495
     ],
     [
      "grille",
-     0.755
+     0.675
     ],
     [
      "sur",
-     1.258
+     1.126
     ],
     [
      "tout",
-     1.46
+     1.306
     ],
     [
      "le",
-     1.661
+     1.486
     ],
     [
      "développement.",
-     1.762
+     1.576
     ],
     [
      "Chaque",
-     3.15
+     2.741
     ],
     [
      "ligne",
-     3.754
+     3.282
     ],
     [
      "du",
-     4.157
+     3.642
     ],
     [
      "graphique",
-     4.358
+     3.822
     ],
     [
      "en",
-     4.962
+     4.362
     ],
     [
      "coordonnées",
-     5.163
+     4.542
     ],
     [
      "parallèles",
-     5.969
+     5.263
     ],
     [
      "relie",
-     6.774
+     5.983
     ],
     [
      "quatre",
-     7.479
+     6.614
     ],
     [
      "hyperparamètres",
-     7.882
+     6.974
     ],
     [
      "au",
-     9.09
+     8.054
     ],
     [
      "F1",
-     9.996
+     8.865
     ],
     [
      "moyen",
-     10.6
+     9.405
     ],
     [
      "des",
-     11.003
+     9.765
     ],
     [
      "trois",
-     11.204
+     9.945
     ],
     [
      "plis",
-     11.405
+     10.125
     ],
     [
      "internes.",
-     11.858
+     10.531
     ]
    ],
    "cc": [
     [
      0.0,
-     3.15,
+     2.741,
      "Je relance la grille\nsur tout le développement."
     ],
     [
-     3.15,
-     7.479,
+     2.741,
+     6.614,
      "Chaque ligne du graphique\nen coordonnées parallèles relie"
     ],
     [
-     7.479,
-     12.3,
+     6.614,
+     10.934,
      "quatre hyperparamètres au F1\nmoyen des trois plis internes."
     ]
    ]
@@ -6022,152 +7288,152 @@
     ],
     [
      "les",
-     0.597
+     0.533
     ],
     [
      "seize",
-     0.796
+     0.711
     ],
     [
      "réglages,",
-     1.294
+     1.155
     ],
     [
      "je",
-     2.19
+     1.955
     ],
     [
      "retiens",
-     2.389
+     2.132
     ],
     [
      "cent",
-     2.986
+     2.665
     ],
     [
      "cinquante",
-     2.986
+     2.665
     ],
     [
      "étapes,",
-     3.782
+     3.376
     ],
     [
      "un",
-     4.578
+     4.087
     ],
     [
      "taux",
-     4.877
+     4.353
     ],
     [
      "de",
-     5.275
+     4.709
     ],
     [
      "0,12,",
-     5.474
+     4.886
     ],
     [
      "sept",
-     7.166
+     6.397
     ],
     [
      "feuilles",
-     7.564
+     6.752
     ],
     [
      "au",
-     8.061
+     7.196
     ],
     [
      "maximum",
-     8.261
+     7.374
     ],
     [
      "et",
-     9.057
+     8.085
     ],
     [
      "au",
-     9.355
+     8.351
     ],
     [
      "moins",
-     9.554
+     8.529
     ],
     [
      "vingt",
-     9.853
+     8.796
     ],
     [
      "observations",
-     10.351
+     9.24
     ],
     [
      "par",
-     10.948
+     9.773
     ],
     [
      "feuille.",
-     11.246
+     10.04
     ],
     [
      "Je",
-     12.422
+     11.013
     ],
     [
      "réentraîne",
-     12.72
+     11.28
     ],
     [
      "alors",
-     13.616
+     12.079
     ],
     [
      "sur",
-     14.014
+     12.435
     ],
     [
      "toutes",
-     14.213
+     12.612
     ],
     [
      "les",
-     14.412
+     12.79
     ],
     [
      "communes",
-     14.611
+     12.968
     ],
     [
      "de",
-     15.109
+     13.412
     ],
     [
      "développement.",
-     15.606
+     13.856
     ]
    ],
    "cc": [
     [
      0.0,
-     4.578,
+     4.087,
      "Sur les seize réglages,\nje retiens cent cinquante étapes,"
     ],
     [
-     4.578,
-     7.166,
+     4.087,
+     6.397,
      "un taux de 0,12,"
     ],
     [
-     7.166,
-     12.422,
+     6.397,
+     11.013,
      "sept feuilles au maximum et au moins\nvingt observations par feuille."
     ],
     [
-     12.422,
-     16.224,
+     11.013,
+     14.42,
      "Je réentraîne alors sur toutes\nles communes de développement."
     ]
    ]
@@ -6180,108 +7446,173 @@
     ],
     [
      "les",
-     0.298
+     0.267
     ],
     [
      "prédictions",
-     0.496
+     0.445
     ],
     [
      "hors",
-     1.091
+     1.156
     ],
     [
      "pli,",
-     1.637
+     1.734
     ],
     [
-     "relever",
-     2.182
+     "j’ai",
+     2.312
+    ],
+    [
+     "regardé",
+     2.667
+    ],
+    [
+     "ce",
+     3.112
+    ],
+    [
+     "que",
+     3.201
+    ],
+    [
+     "change",
+     3.378
     ],
     [
      "le",
-     2.777
+     3.734
     ],
     [
-     "seuil",
-     2.877
+     "seuil.",
+     3.823
     ],
     [
-     "améliore",
-     3.373
+     "Passer",
+     4.797
+    ],
+    [
+     "de",
+     5.242
+    ],
+    [
+     "0,35",
+     5.419
+    ],
+    [
+     "à",
+     6.753
+    ],
+    [
+     "0,65",
+     6.931
+    ],
+    [
+     "fait",
+     8.442
+    ],
+    [
+     "monter",
+     8.798
     ],
     [
      "la",
-     4.067
+     9.154
     ],
     [
-     "précision",
-     4.166
+     "précision,",
+     9.331
     ],
     [
      "mais",
-     4.861
-    ],
-    [
-     "réduit",
-     5.158
+     9.954
     ],
     [
      "le",
-     5.654
+     10.132
     ],
     [
-     "rappel.",
-     5.952
+     "rappel",
+     10.309
     ],
     [
-     "Cette",
-     7.024
-    ],
-    [
-     "courbe",
-     7.421
-    ],
-    [
-     "montre",
-     7.917
-    ],
-    [
-     "le",
-     8.314
-    ],
-    [
-     "compromis.",
-     8.512
+     "baisse.",
+     10.843
     ],
     [
      "Je",
-     9.784
+     11.461
     ],
     [
-     "garde",
-     10.081
+     "conserve",
+     11.728
+    ],
+    [
+     "le",
+     12.084
+    ],
+    [
+     "seuil",
+     12.172
+    ],
+    [
+     "commun",
+     12.439
+    ],
+    [
+     "de",
+     12.795
     ],
     [
      "0,50.",
-     10.577
+     12.973
+    ],
+    [
+     "La",
+     14.125
+    ],
+    [
+     "courbe",
+     14.302
+    ],
+    [
+     "précision-rappel",
+     14.836
+    ],
+    [
+     "montre",
+     15.814
+    ],
+    [
+     "ce",
+     16.08
+    ],
+    [
+     "compromis.",
+     16.258
     ]
    ],
    "cc": [
     [
      0.0,
-     2.182,
-     "Sur les prédictions hors pli,"
+     4.797,
+     "Sur les prédictions hors pli,\nj’ai regardé ce que change le seuil."
     ],
     [
-     2.182,
-     7.024,
-     "relever le seuil améliore la précision\nmais réduit le rappel."
+     4.797,
+     9.954,
+     "Passer de 0,35 à 0,65\nfait monter la précision,"
     ],
     [
-     7.024,
-     11.847,
-     "Cette courbe montre le compromis.\nJe garde 0,50."
+     9.954,
+     14.125,
+     "mais le rappel baisse.\nJe conserve le seuil commun de 0,50."
+    ],
+    [
+     14.125,
+     16.789,
+     "La courbe précision-rappel\nmontre ce compromis."
     ]
    ]
   },
@@ -6293,107 +7624,177 @@
     ],
     [
      "courbe",
-     0.206
+     0.187
     ],
     [
      "ROC",
-     0.722
+     0.7
     ],
     [
-     "compare",
-     1.237
+     "met",
+     1.213
     ],
     [
      "le",
-     1.753
+     1.399
     ],
     [
      "rappel",
+     1.586
+    ],
+    [
+     "en",
      1.959
     ],
     [
-     "au",
-     2.887
-    ],
-    [
-     "taux",
-     3.094
-    ],
-    [
-     "de",
-     3.3
-    ],
-    [
-     "faux",
-     3.506
-    ],
-    [
-     "positifs.",
-     4.382
-    ],
-    [
-     "Son",
-     5.259
-    ],
-    [
-     "aire",
-     5.775
-    ],
-    [
-     "de",
-     6.29
-    ],
-    [
-     "0,922",
-     6.496
-    ],
-    [
-     "mesure",
-     8.662
-    ],
-    [
-     "la",
-     9.177
-    ],
-    [
-     "qualité",
-     9.281
+     "regard",
+     2.145
     ],
     [
      "du",
-     9.796
+     2.518
+    ],
+    [
+     "taux",
+     2.705
+    ],
+    [
+     "de",
+     2.891
+    ],
+    [
+     "faux",
+     3.078
+    ],
+    [
+     "positifs.",
+     3.777
+    ],
+    [
+     "L’aire",
+     4.562
+    ],
+    [
+     "sous",
+     5.215
+    ],
+    [
+     "cette",
+     5.401
+    ],
+    [
+     "courbe",
+     5.588
+    ],
+    [
+     "vaut",
+     6.054
+    ],
+    [
+     "environ",
+     6.427
+    ],
+    [
+     "0,922.",
+     6.894
+    ],
+    [
+     "Elle",
+     9.217
+    ],
+    [
+     "mesure",
+     9.404
+    ],
+    [
+     "la",
+     9.87
+    ],
+    [
+     "qualité",
+     10.057
+    ],
+    [
+     "du",
+     10.43
     ],
     [
      "classement",
-     9.899
+     10.616
     ],
     [
      "sur",
-     10.518
+     11.083
     ],
     [
-     "tous",
-     10.724
+     "l’ensemble",
+     11.269
     ],
     [
-     "les",
-     10.827
+     "des",
+     11.829
     ],
     [
      "seuils.",
-     11.034
+     12.109
+    ],
+    [
+     "Elle",
+     12.94
+    ],
+    [
+     "ne",
+     13.126
+    ],
+    [
+     "donne",
+     13.313
+    ],
+    [
+     "pas",
+     13.686
+    ],
+    [
+     "le",
+     13.873
+    ],
+    [
+     "pourcentage",
+     13.966
+    ],
+    [
+     "de",
+     14.525
+    ],
+    [
+     "réponses",
+     14.809
+    ],
+    [
+     "correctes.",
+     15.093
     ]
    ],
    "cc": [
     [
      0.0,
-     5.259,
-     "La courbe ROC compare le rappel\nau taux de faux positifs."
+     4.562,
+     "La courbe ROC met le rappel\nen regard du taux de faux positifs."
     ],
     [
-     5.259,
-     11.552,
-     "Son aire de 0,922 mesure la qualité\ndu classement sur tous les seuils."
+     4.562,
+     9.217,
+     "L’aire sous cette courbe\nvaut environ 0,922."
+    ],
+    [
+     9.217,
+     12.94,
+     "Elle mesure la qualité du classement\nsur l’ensemble des seuils."
+    ],
+    [
+     12.94,
+     15.497,
+     "Elle ne donne pas le pourcentage\nde réponses correctes."
     ]
    ]
   },
@@ -6405,124 +7806,124 @@
     ],
     [
      "maintenant",
-     0.833
+     0.759
     ],
     [
      "le",
-     1.204
+     1.096
     ],
     [
      "test",
-     1.482
+     1.349
     ],
     [
      "dans",
-     1.759
+     1.603
     ],
     [
      "l’Ouest.",
-     1.944
+     1.771
     ],
     [
      "Le",
-     3.421
+     3.037
     ],
     [
      "F1",
-     4.439
+     3.965
     ],
     [
      "passe",
-     5.273
+     4.724
     ],
     [
      "de",
-     5.736
+     5.146
     ],
     [
      "0,803",
-     5.921
+     5.314
     ],
     [
      "avec",
-     8.05
+     7.254
     ],
     [
      "la",
-     8.328
+     7.507
     ],
     [
      "population",
-     8.606
+     7.76
     ],
     [
      "seule",
-     9.254
+     8.351
     ],
     [
      "à",
-     9.995
+     9.025
     ],
     [
      "0,824",
-     10.273
+     9.278
     ],
     [
      "avec",
-     12.125
+     10.965
     ],
     [
      "la",
-     12.402
+     11.218
     ],
     [
      "logistique",
-     12.588
+     11.387
     ],
     [
      "enrichie.",
-     13.236
+     11.977
     ],
     [
      "Le",
-     14.712
+     13.243
     ],
     [
      "boosting",
-     14.99
+     13.496
     ],
     [
      "équilibré",
-     15.638
+     14.087
     ],
     [
      "atteint",
-     16.379
+     14.761
     ],
     [
      "0,835.",
-     16.934
+     15.267
     ]
    ],
    "cc": [
     [
      0.0,
-     3.421,
+     3.037,
      "J’ouvre maintenant le test dans l’Ouest."
     ],
     [
-     3.421,
-     8.05,
+     3.037,
+     7.254,
      "Le F1 passe de 0,803"
     ],
     [
-     8.05,
-     14.712,
+     7.254,
+     13.243,
      "avec la population seule à 0,824\navec la logistique enrichie."
     ],
     [
-     14.712,
-     19.277,
+     13.243,
+     17.412000000000003,
      "Le boosting équilibré atteint 0,835."
     ]
    ]
@@ -6535,148 +7936,148 @@
     ],
     [
      "classement",
-     0.42
+     0.378
     ],
     [
      "change",
-     1.051
+     0.946
     ],
     [
      "aussi.",
-     1.471
+     1.325
     ],
     [
      "La",
-     2.071
+     1.788
     ],
     [
      "forêt",
-     2.282
+     1.977
     ],
     [
      "arrive",
-     2.807
+     2.45
     ],
     [
      "cette",
-     3.227
+     2.829
     ],
     [
      "fois",
-     3.438
+     3.018
     ],
     [
      "en",
-     3.648
+     3.207
     ],
     [
      "tête,",
-     3.858
+     3.397
     ],
     [
      "à",
-     4.383
+     3.87
     ],
     [
      "0,839.",
-     4.593
+     4.059
     ],
     [
      "Je",
-     7.295
+     6.415
     ],
     [
      "garde",
-     7.611
+     6.698
     ],
     [
      "le",
-     8.031
+     7.077
     ],
     [
      "modèle",
-     8.136
+     7.171
     ],
     [
      "choisi",
-     8.556
+     7.55
     ],
     [
      "en",
-     9.082
+     8.023
     ],
     [
      "validation.",
-     9.292
+     8.212
     ],
     [
      "Si",
-     10.313
+     9.054
     ],
     [
      "j’en",
-     10.628
+     9.338
     ],
     [
      "changeais",
-     10.943
+     9.622
     ],
     [
      "à",
-     11.469
+     10.095
     ],
     [
      "ce",
-     11.574
+     10.19
     ],
     [
      "stade,",
-     11.679
+     10.284
     ],
     [
      "le",
-     12.099
+     10.663
     ],
     [
      "test",
-     12.204
+     10.757
     ],
     [
      "ne",
-     12.519
+     11.041
     ],
     [
      "serait",
-     12.625
+     11.136
     ],
     [
      "plus",
-     13.045
+     11.514
     ],
     [
      "indépendant.",
-     13.255
+     11.703
     ]
    ],
    "cc": [
     [
      0.0,
-     2.071,
+     1.788,
      "Le classement change aussi."
     ],
     [
-     2.071,
-     7.295,
+     1.788,
+     6.415,
      "La forêt arrive cette fois\nen tête, à 0,839."
     ],
     [
-     7.295,
-     10.313,
+     6.415,
+     9.054,
      "Je garde le modèle choisi en validation."
     ],
     [
-     10.313,
-     14.162999999999998,
+     9.054,
+     12.533,
      "Si j’en changeais à ce stade,\nle test ne serait plus indépendant."
     ]
    ]
@@ -6689,108 +8090,173 @@
     ],
     [
      "les",
-     0.61
+     0.642
     ],
     [
      "dix",
-     0.813
+     0.825
     ],
     [
-     "variantes",
-     1.118
+     "variantes,",
+     1.1
+    ],
+    [
+     "évaluées",
+     1.742
     ],
     [
      "sur",
-     1.728
+     2.476
     ],
     [
      "les",
-     1.931
+     2.567
     ],
     [
      "mêmes",
-     2.033
-    ],
-    [
-     "données.",
-     2.337
-    ],
-    [
-     "La",
-     3.33
-    ],
-    [
-     "forêt",
-     3.737
-    ],
-    [
-     "obtient",
-     4.347
-    ],
-    [
-     "une",
-     4.855
-    ],
-    [
-     "meilleure",
-     5.058
-    ],
-    [
-     "exactitude,",
-     5.465
-    ],
-    [
-     "mais",
-     6.684
-    ],
-    [
-     "le",
-     6.887
-    ],
-    [
-     "boosting",
-     7.091
-    ],
-    [
-     "équilibré",
-     7.802
-    ],
-    [
-     "retrouve",
-     8.615
-    ],
-    [
-     "davantage",
-     9.021
-    ],
-    [
-     "de",
-     9.53
+     2.751
     ],
     [
      "communes",
-     9.631
+     2.934
+    ],
+    [
+     "avec",
+     3.484
+    ],
+    [
+     "les",
+     3.668
+    ],
+    [
+     "mêmes",
+     3.851
+    ],
+    [
+     "métriques.",
+     4.126
+    ],
+    [
+     "L’exactitude,",
+     5.226
+    ],
+    [
+     "c’est",
+     6.51
+    ],
+    [
+     "la",
+     6.785
+    ],
+    [
+     "proportion",
+     6.969
+    ],
+    [
+     "de",
+     7.427
+    ],
+    [
+     "réponses",
+     7.825
+    ],
+    [
+     "correctes.",
+     8.221
+    ],
+    [
+     "La",
+     8.704
+    ],
+    [
+     "forêt",
+     8.979
+    ],
+    [
+     "en",
+     9.438
+    ],
+    [
+     "obtient",
+     9.621
+    ],
+    [
+     "davantage.",
+     10.079
+    ],
+    [
+     "En",
+     11.265
+    ],
+    [
+     "revanche,",
+     11.54
+    ],
+    [
+     "le",
+     12.182
+    ],
+    [
+     "boosting",
+     12.457
+    ],
+    [
+     "équilibré",
+     13.007
+    ],
+    [
+     "retrouve",
+     13.74
+    ],
+    [
+     "une",
+     14.107
+    ],
+    [
+     "plus",
+     14.291
+    ],
+    [
+     "grande",
+     14.382
+    ],
+    [
+     "part",
+     14.566
+    ],
+    [
+     "des",
+     14.749
+    ],
+    [
+     "communes",
+     14.932
     ],
     [
      "équipées.",
-     10.241
+     15.208
     ]
    ],
    "cc": [
     [
      0.0,
-     3.33,
-     "Voici les dix variantes\nsur les mêmes données."
+     5.226,
+     "Voici les dix variantes, évaluées sur les\nmêmes communes avec les mêmes métriques."
     ],
     [
-     3.33,
-     6.684,
-     "La forêt obtient une meilleure exactitude,"
+     5.226,
+     8.704,
+     "L’exactitude, c’est la proportion\nde réponses correctes."
     ],
     [
-     6.684,
-     11.057,
-     "mais le boosting équilibré retrouve\ndavantage de communes équipées."
+     8.704,
+     12.182,
+     "La forêt en obtient davantage.\nEn revanche,"
+    ],
+    [
+     12.182,
+     15.809,
+     "le boosting équilibré retrouve\nune plus grande part des communes équipées."
     ]
    ]
   },
@@ -6802,74 +8268,74 @@
     ],
     [
      "la",
-     0.294
+     0.262
     ],
     [
      "ligne",
-     0.49
+     0.437
     ],
     [
      "des",
-     0.883
+     0.786
     ],
     [
      "2 944",
-     1.079
+     0.961
     ],
     [
      "présences",
-     2.942
+     2.621
     ],
     [
      "réelles,",
-     3.628
+     3.232
     ],
     [
      "le",
-     4.609
+     4.106
     ],
     [
      "modèle",
+     4.281
+    ],
+    [
+     "en",
      4.805
     ],
     [
-     "en",
-     5.393
-    ],
-    [
      "retrouve",
-     5.589
+     4.979
     ],
     [
      "2 604",
-     6.08
+     5.416
     ],
     [
      "et",
-     7.55
+     6.727
     ],
     [
      "en",
-     7.845
+     6.989
     ],
     [
      "manque",
-     8.041
+     7.163
     ],
     [
      "340.",
-     8.531
+     7.6
     ]
    ],
    "cc": [
     [
      0.0,
-     4.609,
+     4.106,
      "Sur la ligne des 2 944 présences réelles,"
     ],
     [
-     4.609,
-     9.478,
+     4.106,
+     8.451,
      "le modèle en retrouve\n2 604 et en manque 340."
     ]
    ]
@@ -6882,124 +8348,124 @@
     ],
     [
      "donne",
-     0.383
+     0.342
     ],
     [
      "un",
-     0.765
+     0.684
     ],
     [
      "rappel",
-     0.861
+     0.77
     ],
     [
      "de",
-     1.435
+     1.283
     ],
     [
      "88,5 %.",
-     1.722
+     1.539
     ],
     [
      "Mais",
-     4.582
+     4.019
     ],
     [
      "il",
-     4.964
+     4.361
     ],
     [
      "annonce",
-     5.156
+     4.532
     ],
     [
      "aussi",
-     5.73
+     5.045
     ],
     [
      "688",
-     6.017
+     5.301
     ],
     [
      "présences",
-     7.261
+     6.413
     ],
     [
      "à",
-     7.643
+     6.755
     ],
     [
      "tort.",
-     7.93
+     7.012
     ],
     [
      "Parmi",
-     8.972
+     7.866
     ],
     [
      "toutes",
-     9.546
+     8.379
     ],
     [
      "les",
-     9.833
+     8.636
     ],
     [
      "présences",
-     10.024
+     8.807
     ],
     [
      "annoncées,",
-     10.598
+     9.32
     ],
     [
      "environ",
-     11.555
+     10.175
     ],
     [
      "79 %",
-     12.225
+     10.774
     ],
     [
      "sont",
-     13.565
+     11.971
     ],
     [
      "justes.",
-     13.852
+     12.227
     ],
     [
      "C’est",
-     14.606
+     12.825
     ],
     [
      "la",
-     14.893
+     13.082
     ],
     [
      "précision.",
-     14.988
+     13.167
     ]
    ],
    "cc": [
     [
      0.0,
-     4.582,
+     4.019,
      "Ça donne un rappel de 88,5 %."
     ],
     [
-     4.582,
-     8.972,
+     4.019,
+     7.866,
      "Mais il annonce aussi\n688 présences à tort."
     ],
     [
-     8.972,
-     11.555,
+     7.866,
+     10.175,
      "Parmi toutes les présences annoncées,"
     ],
     [
-     11.555,
-     15.873999999999999,
+     10.175,
+     13.971,
      "environ 79 % sont justes.\nC’est la précision."
     ]
    ]
@@ -7012,99 +8478,99 @@
     ],
     [
      "rapport",
-     0.376
+     0.337
     ],
     [
      "à",
-     0.846
+     0.759
     ],
     [
      "la",
-     1.034
+     0.928
     ],
     [
      "population",
-     1.316
+     1.181
     ],
     [
      "seule,",
-     1.975
+     1.771
     ],
     [
      "je",
-     2.915
+     2.615
     ],
     [
      "retrouve",
-     3.103
+     2.783
     ],
     [
      "donc",
-     3.761
+     3.374
     ],
     [
      "371",
-     4.043
+     3.627
     ],
     [
      "présences",
-     5.547
+     4.976
     ],
     [
      "de",
-     6.112
+     5.482
     ],
     [
      "plus.",
-     6.394
+     5.735
     ],
     [
      "En",
-     7.232
+     6.411
     ],
     [
      "contrepartie,",
-     7.608
+     6.748
     ],
     [
      "je",
-     8.736
+     7.76
     ],
     [
      "produis",
-     9.112
+     8.097
     ],
     [
      "306",
-     9.677
+     8.604
     ],
     [
      "fausses",
-     10.617
+     9.447
     ],
     [
      "alertes",
-     11.087
+     9.869
     ],
     [
      "supplémentaires.",
-     11.557
+     10.29
     ]
    ],
    "cc": [
     [
      0.0,
-     2.915,
+     2.615,
      "Par rapport à la population seule,"
     ],
     [
-     2.915,
-     7.232,
+     2.615,
+     6.411,
      "je retrouve donc 371 présences de plus."
     ],
     [
-     7.232,
-     12.523,
+     6.411,
+     11.168999999999999,
      "En contrepartie, je produis 306\nfausses alertes supplémentaires."
     ]
    ]
@@ -7117,86 +8583,86 @@
     ],
     [
      "total,",
-     0.415
+     0.368
     ],
     [
      "ça",
-     1.14
+     1.012
     ],
     [
      "fait",
-     1.451
+     1.287
     ],
     [
      "65",
-     1.658
+     1.471
     ],
     [
      "erreurs",
-     2.591
+     2.299
     ],
     [
      "en",
-     3.005
+     2.667
     ],
     [
      "moins.",
-     3.213
+     2.851
     ],
     [
      "Ce",
-     3.834
+     3.402
     ],
     [
      "qui",
-     4.145
+     3.678
     ],
     [
      "change",
-     4.353
+     3.862
     ],
     [
      "le",
-     4.871
+     4.322
     ],
     [
      "plus,",
-     5.078
+     4.506
     ],
     [
      "finalement,",
-     5.493
+     4.874
     ],
     [
      "c’est",
-     6.322
+     5.609
     ],
     [
      "la",
-     6.633
+     5.885
     ],
     [
      "nature",
-     6.84
+     6.069
     ],
     [
      "des",
-     7.254
+     6.437
     ],
     [
      "erreurs.",
-     7.565
+     6.713
     ]
    ],
    "cc": [
     [
      0.0,
-     3.834,
+     3.402,
      "Au total, ça fait 65 erreurs en moins."
     ],
     [
-     3.834,
-     8.514,
+     3.402,
+     7.569,
      "Ce qui change le plus, finalement,\nc’est la nature des erreurs."
     ]
    ]
@@ -7209,99 +8675,99 @@
     ],
     [
      "801",
-     0.406
+     0.363
     ],
     [
      "et",
-     1.318
+     1.18
     ],
     [
      "1 000",
-     1.521
+     1.362
     ],
     [
      "habitants,",
-     2.028
+     1.816
     ],
     [
      "le",
-     2.839
+     2.542
     ],
     [
      "taux",
-     3.143
+     2.815
     ],
     [
      "d’erreur",
-     3.447
+     3.087
     ],
     [
      "passe",
-     4.056
+     3.632
     ],
     [
      "de",
-     4.461
+     3.995
     ],
     [
      "46",
-     4.766
+     4.267
     ],
     [
      "à",
-     5.78
+     5.175
     ],
     [
      "37 %.",
-     6.084
+     5.447
     ],
     [
      "Plus",
-     8.19
+     7.257
     ],
     [
      "d’une",
-     8.494
+     7.53
     ],
     [
      "commune",
-     9.001
+     7.984
     ],
     [
      "sur",
-     9.407
+     8.347
     ],
     [
      "trois",
-     9.61
+     8.529
     ],
     [
      "reste",
-     9.914
+     8.801
     ],
     [
      "mal",
-     10.218
+     9.073
     ],
     [
      "classée.",
-     10.522
+     9.346
     ]
    ],
    "cc": [
     [
      0.0,
-     2.839,
+     2.542,
      "Entre 801 et 1 000 habitants,"
     ],
     [
-     2.839,
-     8.19,
+     2.542,
+     7.257,
      "le taux d’erreur passe de 46 à 37 %."
     ],
     [
-     8.19,
-     11.117,
+     7.257,
+     9.887,
      "Plus d’une commune\nsur trois reste mal classée."
     ]
    ]
@@ -7314,91 +8780,91 @@
     ],
     [
      "F1",
-     0.668
+     0.596
     ],
     [
      "varie",
-     1.241
+     1.106
     ],
     [
      "selon",
-     1.718
+     1.532
     ],
     [
      "les",
-     2.004
+     1.787
     ],
     [
      "régions.",
-     2.195
+     1.957
     ],
     [
      "Il",
-     3.138
+     2.723
     ],
     [
      "atteint",
-     3.424
+     2.978
     ],
     [
      "0,785",
-     3.997
+     3.488
     ],
     [
      "en",
-     6.001
+     5.275
     ],
     [
      "Normandie",
-     6.287
+     5.53
     ],
     [
      "et",
-     7.337
+     6.466
     ],
     [
      "0,874",
-     7.623
+     6.722
     ],
     [
      "dans",
-     9.818
+     8.679
     ],
     [
      "les",
-     9.913
+     8.764
     ],
     [
      "Pays",
-     10.009
+     8.849
     ],
     [
      "de",
-     10.2
+     9.019
     ],
     [
      "la",
-     10.295
+     9.104
     ],
     [
      "Loire.",
-     10.486
+     9.274
     ]
    ],
    "cc": [
     [
      0.0,
-     3.138,
+     2.723,
      "Le F1 varie selon les régions."
     ],
     [
-     3.138,
-     7.337,
+     2.723,
+     6.466,
      "Il atteint 0,785 en Normandie"
     ],
     [
-     7.337,
-     10.996,
+     6.466,
+     9.737,
      "et 0,874 dans les Pays de la Loire."
     ]
    ]
@@ -7406,117 +8872,174 @@
   "q14_importance": {
    "mots": [
     [
-     "Quand",
+     "La",
      0.0
     ],
     [
+     "population",
+     0.286
+    ],
+    [
+     "reste",
+     0.859
+    ],
+    [
+     "centrale.",
+     1.336
+    ],
+    [
+     "Quand",
+     2.28
+    ],
+    [
      "je",
-     0.402
+     2.567
     ],
     [
      "mélange",
-     0.603
+     2.758
+    ],
+    [
+     "ses",
+     3.092
+    ],
+    [
+     "valeurs",
+     3.426
+    ],
+    [
+     "entre",
+     3.808
     ],
     [
      "les",
-     1.207
+     3.998
     ],
     [
-     "populations",
-     1.408
+     "communes",
+     4.189
+    ],
+    [
+     "du",
+     4.667
+    ],
+    [
+     "test,",
+     4.762
     ],
     [
      "sans",
-     2.111
+     5.144
     ],
     [
      "réentraîner",
-     2.413
+     5.43
     ],
     [
      "le",
-     3.318
+     6.862
     ],
     [
      "modèle,",
-     3.519
+     7.053
     ],
     [
      "le",
-     4.223
+     7.244
     ],
     [
      "F1",
-     5.128
+     7.435
     ],
     [
      "perd",
-     5.731
+     7.912
+    ],
+    [
+     "en",
+     8.294
+    ],
+    [
+     "moyenne",
+     8.389
     ],
     [
      "plus",
-     6.133
+     8.771
     ],
     [
      "de",
-     6.334
+     8.962
     ],
     [
      "trente",
-     6.435
+     9.153
     ],
     [
      "points.",
-     7.038
+     9.63
     ],
     [
      "Cette",
-     8.224
+     10.574
     ],
     [
-     "permutation",
-     8.726
+     "expérience",
+     10.956
     ],
     [
-     "montre",
-     9.631
-    ],
-    [
-     "sa",
-     10.033
-    ],
-    [
-     "dépendance",
-     10.235
-    ],
-    [
-     "à",
-     10.938
+     "mesure",
+     11.529
     ],
     [
      "la",
-     11.039
+     12.006
     ],
     [
-     "population.",
-     11.139
+     "dépendance",
+     12.101
+    ],
+    [
+     "du",
+     12.674
+    ],
+    [
+     "modèle",
+     12.769
+    ],
+    [
+     "à",
+     13.151
+    ],
+    [
+     "cette",
+     13.247
+    ],
+    [
+     "variable.",
+     13.438
     ]
    ],
    "cc": [
     [
      0.0,
-     4.223,
-     "Quand je mélange les populations\nsans réentraîner le modèle,"
+     2.28,
+     "La population reste centrale."
     ],
     [
-     4.223,
-     8.224,
-     "le F1 perd plus de trente points."
+     2.28,
+     5.144,
+     "Quand je mélange ses valeurs\nentre les communes du test,"
     ],
     [
-     8.224,
-     11.823,
-     "Cette permutation montre\nsa dépendance à la population."
+     5.144,
+     10.574,
+     "sans réentraîner le modèle, le F1 perd\nen moyenne plus de trente points."
+    ],
+    [
+     10.574,
+     14.082999999999998,
+     "Cette expérience mesure la dépendance\ndu modèle à cette variable."
     ]
    ]
   },
@@ -7528,136 +9051,136 @@
     ],
     [
      "à",
-     0.501
+     0.449
     ],
     [
      "nos",
-     0.601
+     0.539
     ],
     [
      "deux",
-     0.801
+     0.719
     ],
     [
      "communes.",
-     1.101
+     0.988
     ],
     [
      "À",
-     2.082
+     1.792
     ],
     [
      "La",
-     2.549
+     2.21
     ],
     [
      "Vernelle,",
-     3.017
+     2.63
     ],
     [
      "le",
-     3.484
+     3.049
     ],
     [
      "modèle",
-     3.584
+     3.139
     ],
     [
      "annonce",
-     4.085
+     3.588
     ],
     [
      "une",
-     4.586
+     4.037
     ],
     [
      "présence,",
-     4.786
+     4.217
     ],
     [
      "à",
-     5.487
+     4.845
     ],
     [
      "tort.",
-     5.787
+     5.115
     ],
     [
      "À",
-     6.869
+     6.008
     ],
     [
      "Mittainvilliers-Vérigny,",
-     7.169
+     6.278
     ],
     [
      "c’est",
-     9.172
+     8.074
     ],
     [
      "l’inverse.",
-     9.372
+     8.254
     ],
     [
      "La",
-     10.353
+     9.057
     ],
     [
      "boulangerie",
-     10.553
+     9.237
     ],
     [
      "est",
-     11.454
+     10.045
     ],
     [
      "bien",
-     11.655
+     10.225
     ],
     [
      "là,",
-     11.855
+     10.404
     ],
     [
      "et",
-     12.255
+     10.764
     ],
     [
      "le",
-     12.456
+     10.943
     ],
     [
      "modèle",
-     12.556
+     11.033
     ],
     [
      "la",
-     13.056
+     11.482
     ],
     [
      "manque.",
-     13.257
+     11.662
     ]
    ],
    "cc": [
     [
      0.0,
-     2.082,
+     1.792,
      "Revenons à nos deux communes."
     ],
     [
-     2.082,
-     6.869,
+     1.792,
+     6.008,
      "À La Vernelle, le modèle\nannonce une présence, à tort."
     ],
     [
-     6.869,
-     10.353,
+     6.008,
+     9.057,
      "À Mittainvilliers-Vérigny,\nc’est l’inverse."
     ],
     [
-     10.353,
-     13.851999999999999,
+     9.057,
+     12.209,
      "La boulangerie est bien là,\net le modèle la manque."
     ]
    ]
@@ -7670,107 +9193,107 @@
     ],
     [
      "choisi",
-     0.599
+     0.533
     ],
     [
      "deux",
-     1.198
+     1.065
     ],
     [
      "villages",
-     1.498
+     1.332
     ],
     [
      "mal",
-     2.197
+     1.953
     ],
     [
      "classés,",
-     2.497
+     2.22
     ],
     [
      "proches",
-     3.296
+     2.93
     ],
     [
      "de",
-     3.695
+     3.285
     ],
     [
      "huit",
-     3.995
+     3.552
     ],
     [
      "cents",
-     3.995
+     3.552
     ],
     [
      "habitants.",
-     4.694
+     4.173
     ],
     [
      "Le",
-     5.693
+     5.061
     ],
     [
      "premier",
-     6.092
+     5.416
     ],
     [
      "compte",
-     6.592
+     5.86
     ],
     [
      "davantage",
-     7.091
+     6.304
     ],
     [
      "d’emplois",
-     7.69
+     6.837
     ],
     [
      "par",
-     8.389
+     7.458
     ],
     [
      "habitant.",
-     8.589
+     7.636
     ],
     [
      "Ici,",
-     9.668
+     8.52
     ],
     [
      "la",
-     10.068
+     8.875
     ],
     [
      "tendance",
-     10.367
+     9.141
     ],
     [
      "moyenne",
-     10.767
+     9.497
     ],
     [
      "s’inverse.",
-     11.166
+     9.852
     ]
    ],
    "cc": [
     [
      0.0,
-     5.693,
+     5.061,
      "J’ai choisi deux villages mal classés,\nproches de huit cents habitants."
     ],
     [
-     5.693,
-     9.668,
+     5.061,
+     8.52,
      "Le premier compte davantage\nd’emplois par habitant."
     ],
     [
-     9.668,
-     12.12,
+     8.52,
+     10.708,
      "Ici, la tendance moyenne s’inverse."
     ]
    ]
@@ -7778,137 +9301,190 @@
   "q14_limite": {
    "mots": [
     [
-     "La",
+     "Ce",
      0.0
     ],
     [
-     "population",
-     0.387
+     "que",
+     0.185
     ],
     [
-     "donne",
-     1.064
+     "je",
+     0.277
     ],
     [
-     "une",
-     1.451
+     "retiens,",
+     0.462
     ],
     [
-     "première",
-     1.644
+     "c’est",
+     0.924
     ],
     [
-     "indication.",
-     2.127
-    ],
-    [
-     "L’emploi",
-     3.758
-    ],
-    [
-     "et",
-     4.822
-    ],
-    [
-     "le",
-     5.015
-    ],
-    [
-     "logement",
-     5.305
-    ],
-    [
-     "aident",
-     6.079
-    ],
-    [
-     "à",
-     6.562
-    ],
-    [
-     "départager",
-     6.756
-    ],
-    [
-     "les",
-     7.433
-    ],
-    [
-     "bourgs",
-     7.626
-    ],
-    [
-     "intermédiaires.",
-     8.013
-    ],
-    [
-     "Cet",
-     10.03
-    ],
-    [
-     "inventaire",
-     10.61
-    ],
-    [
-     "de",
-     11.191
-    ],
-    [
-     "2025",
-     11.481
-    ],
-    [
-     "ne",
-     12.544
-    ],
-    [
-     "permet",
-     12.738
-    ],
-    [
-     "pas",
-     13.221
-    ],
-    [
-     "de",
-     13.415
-    ],
-    [
-     "prédire",
-     13.511
+     "que",
+     1.201
     ],
     [
      "la",
-     14.092
+     1.386
     ],
     [
-     "rentabilité",
-     14.188
+     "population",
+     1.663
     ],
     [
-     "d’une",
-     14.865
+     "donne",
+     2.217
     ],
     [
-     "ouverture.",
-     15.155
+     "une",
+     2.586
+    ],
+    [
+     "première",
+     2.771
+    ],
+    [
+     "indication.",
+     3.233
+    ],
+    [
+     "L’emploi",
+     4.519
+    ],
+    [
+     "et",
+     5.35
+    ],
+    [
+     "le",
+     5.535
+    ],
+    [
+     "logement",
+     5.812
+    ],
+    [
+     "aident",
+     6.458
+    ],
+    [
+     "à",
+     6.92
+    ],
+    [
+     "départager",
+     7.105
+    ],
+    [
+     "les",
+     7.752
+    ],
+    [
+     "bourgs",
+     7.936
+    ],
+    [
+     "de",
+     8.306
+    ],
+    [
+     "taille",
+     8.398
+    ],
+    [
+     "intermédiaire.",
+     8.768
+    ],
+    [
+     "Je",
+     10.331
+    ],
+    [
+     "décris",
+     10.608
+    ],
+    [
+     "un",
+     11.254
+    ],
+    [
+     "inventaire",
+     11.347
+    ],
+    [
+     "de",
+     11.901
+    ],
+    [
+     "2025.",
+     12.086
+    ],
+    [
+     "Je",
+     13.279
+    ],
+    [
+     "ne",
+     13.464
+    ],
+    [
+     "peux",
+     13.648
+    ],
+    [
+     "pas",
+     13.741
+    ],
+    [
+     "en",
+     13.926
+    ],
+    [
+     "déduire",
+     14.11
+    ],
+    [
+     "où",
+     14.664
+    ],
+    [
+     "ouvrir",
+     14.942
+    ],
+    [
+     "une",
+     15.311
+    ],
+    [
+     "boulangerie",
+     15.403
+    ],
+    [
+     "rentable.",
+     16.05
     ]
    ],
    "cc": [
     [
      0.0,
-     3.758,
-     "La population donne\nune première indication."
+     4.519,
+     "Ce que je retiens, c’est que la population\ndonne une première indication."
     ],
     [
-     3.758,
-     10.03,
-     "L’emploi et le logement aident\nà départager les bourgs intermédiaires."
+     4.519,
+     10.331,
+     "L’emploi et le logement aident à départager\nles bourgs de taille intermédiaire."
     ],
     [
-     10.03,
-     16.073,
-     "Cet inventaire de 2025 ne permet pas\nde prédire la rentabilité d’une ouverture."
+     10.331,
+     13.279,
+     "Je décris un inventaire de 2025."
+    ],
+    [
+     13.279,
+     16.678,
+     "Je ne peux pas en déduire\noù ouvrir une boulangerie rentable."
     ]
    ]
   },
@@ -7920,90 +9496,90 @@
     ],
     [
      "referais",
-     0.504
+     0.452
     ],
     [
      "cette",
-     1.008
+     0.904
     ],
     [
      "expérience",
-     1.232
+     1.105
     ],
     [
      "sur",
-     1.904
+     1.708
     ],
     [
      "un",
-     2.128
+     1.909
     ],
     [
      "autre",
-     2.24
+     2.009
     ],
     [
      "territoire.",
-     2.688
+     2.411
     ],
     [
      "Merci",
-     4.211
+     3.702
     ],
     [
      "pour",
-     4.771
+     4.204
     ],
     [
      "votre",
-     4.995
+     4.405
     ],
     [
      "attention.",
-     5.331
+     4.707
     ],
     [
      "Je",
-     6.227
+     5.51
     ],
     [
      "suis",
-     6.451
+     5.711
     ],
     [
      "prêt",
-     6.675
+     5.912
     ],
     [
      "à",
-     7.011
+     6.214
     ],
     [
      "répondre",
-     7.123
+     6.314
     ],
     [
      "à",
-     7.571
+     6.716
     ],
     [
      "vos",
-     7.683
+     6.817
     ],
     [
      "questions.",
-     7.907
+     7.017
     ]
    ],
    "cc": [
     [
      0.0,
-     4.211,
+     3.702,
      "Je referais cette expérience\nsur un autre territoire."
     ],
     [
-     4.211,
-     8.426,
+     3.702,
+     7.491,
      "Merci pour votre attention.\nJe suis prêt à répondre à vos questions."
     ]
    ]

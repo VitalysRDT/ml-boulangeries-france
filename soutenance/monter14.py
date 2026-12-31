@@ -27,11 +27,11 @@ def montage():
     for i,p in enumerate(a):
         cle=p['nom'];src=M['cues'][cle]
         fin=a[i+1]['f'] if i+1<len(a) else N
-        marque=0 if i==64 else .4 if a[i+1]['debut'] in chap else .14 if a[i+1]['scene']!=p['scene'] else 0
+        marque=0 if i==64 else .28 if a[i+1]['debut'] in chap else .08 if a[i+1]['scene']!=p['scene'] else 0
         if cle in prises14:
             original=prises14[cle]
             x=son(original,0,0)
-            mot,cc=original['mots'],original['cc'];avant=.20
+            mot,cc=original['mots'],original['cc'];avant=.13
             # Recalage des prises où la reconnaissance isolée a confondu des mots français.
             fixes={
               'balance':[0,.28,1.32,1.56,2.04,2.2,2.68,3.48,4.04,4.6,4.84,5.88,6.2,7.64,7.72,7.96,8.36,8.52,9.4,9.72],
@@ -50,10 +50,10 @@ def montage():
             avant=0
         d=len(x)/F
         w=len(p['texte'].split())
-        vitesse=max(.69,min(.845,.785-.0014*(60*w/d-151)))
-        apres=(.65 if avant else .38)+marque
-        if i==64:apres=1.85
-        cible=d/vitesse+avant+apres+.155*sum(t.endswith(('.','?','!')) for t,_ in mot[:-1])
+        vitesse=max(.76,min(.94,.89-.0017*(60*w/d-151)))
+        apres=(.38 if avant else .14)+marque
+        if i==64:apres=1.26
+        cible=d/vitesse+avant+apres+.085*sum(t.endswith(('.','?','!')) for t,_ in mot[:-1])
         durees.append(cible)
         lots.append((x,mot,cc,offset,avant,apres,cle))
     bornes=np.rint(np.cumsum([0]+durees)*DUREE*F/sum(durees)).astype(int)
@@ -71,7 +71,7 @@ def montage():
             if options and min(options)[0]<.000004:
                 champs.append(min(options)[1])
         lead=round(avant*F);tail=round(apres*F)
-        pause=round(.18*F)
+        pause=round(.085*F)
         disponible=longueur-lead-tail-pause*len(champs)
         if len(x)/disponible<.70:
             disponible=round(len(x)/.70)
