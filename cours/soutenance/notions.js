@@ -20,7 +20,7 @@ for(let [k,v] of Object.entries(A.titres)){
 function renvoi(a){
  let art=e('article','','notion')
  const lien=e('a','','extrait')
- lien.href='index.html?v=calme&t='+a.t
+ lien.href='index.html?v=quatorze&t='+a.t
  let colonne=e('div')
  colonne.append(e('b',a.titre),e('span',enTete(a.c)+' · p. '+a.p+'   /   Carnet '+a.preuve))
  lien.append(e('time',min(a.t)),colonne)
