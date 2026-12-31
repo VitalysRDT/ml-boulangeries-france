@@ -1,5 +1,5 @@
 import {DurableObject} from 'cloudflare:workers'
-const versions=['court','oral','integral','defense']
+const versions=['court','oral','integral','defense','calme']
 const refus=(status=403)=>new Response(null,{status})
 export default {
  async fetch(req,env){
@@ -39,7 +39,7 @@ export class Seance extends DurableObject{
   if(pc){
    if(o.k==='fin')val={k:'fin'}
    else{
-    if(o.k!=='etat'||!versions.includes(o.v)||![o.t,o.max,o.rate,o.ts].every(Number.isFinite)||o.rate<.3||o.rate>2||o.t<0||o.max<0||o.max>805)return
+    if(o.k!=='etat'||!versions.includes(o.v)||![o.t,o.max,o.rate,o.ts].every(Number.isFinite)||o.rate<.3||o.rate>2||o.t<0||o.max<0||o.max>1100)return
     val={k:'etat',v:o.v,t:o.t,max:o.max,rate:o.rate,ts:o.ts,play:!!o.play,stage:!!o.stage,hold:!!o.hold,echo:Number.isFinite(o.echo)?o.echo:null}
    }
   }else if(o.k==='ping'&&Number.isFinite(o.ts))val={k:'ping',ts:o.ts}

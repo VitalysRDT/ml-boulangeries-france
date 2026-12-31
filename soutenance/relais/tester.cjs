@@ -26,8 +26,8 @@ async function essai(){
   await tel.waitForFunction(()=>document.querySelectorAll('.mot').length>300)
   await tel.context().setOffline(false);await tel.setViewportSize({width:390,height:844})
   console.log('Lecture autonome, affichage et réouverture sans réseau OK')
-  for(let type of ['scene','index']){
-   await pc.goto(base+type+'.html?v=defense',{waitUntil:'domcontentloaded'})
+  for(let [type,film] of [['scene','defense'],['index','defense'],['index','calme']]){
+   await pc.goto(base+type+'.html?v='+film,{waitUntil:'domcontentloaded'})
    await pc.waitForFunction(()=>document.querySelector('video').readyState>=1)
    if(type==='index'){await pc.click('#sync');await pc.click('#exercice')}
    await pc.click('#tel');await pc.click('#montrerTel')
@@ -65,14 +65,15 @@ async function essai(){
     await tap('action')
     await pc.waitForFunction(()=>document.querySelector('video').paused)
     await pc.locator('#vitesse').selectOption('1.25')
-    await pc.evaluate(()=>{const a=document.getElementById('position');a.value=752.32;a.dispatchEvent(new Event('input'))})
+    const saut=film==='calme'?1053.5:752.32
+    await pc.evaluate(x=>{const a=document.getElementById('position');a.value=x;a.dispatchEvent(new Event('input'))},saut)
     await pc.waitForFunction(()=>!document.querySelector('video').seeking)
-    await tel.waitForFunction(()=>Math.abs(window.lectureML.temps()-752.32)<.12)
+    await tel.waitForFunction(x=>Math.abs(window.lectureML.temps()-x)<.12,saut)
     await tap('action')
-    await pc.waitForFunction(()=>document.querySelector('video').currentTime>754.3)
+    await pc.waitForFunction(x=>document.querySelector('video').currentTime>x+1.98,saut)
     const av=await pc.locator('video').evaluate(v=>v.currentTime),ph=await tel.evaluate(()=>window.lectureML.temps()),ap=await pc.locator('video').evaluate(v=>v.currentTime)
     assert(Math.abs((av+ap)/2-ph)<.5)
-    console.log('Téléphone synchronisé après un saut à 12:32 et une reprise à 1,25×')
+    console.log(film,'téléphone synchronisé après un saut à',saut,'s et une reprise à 1,25×')
    }
    await pc.click('#tel');await pc.click('#couperTel')
    await tel.waitForFunction(()=>document.getElementById('origine').textContent.includes('Autonome'))

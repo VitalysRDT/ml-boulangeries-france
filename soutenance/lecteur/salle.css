@@ -273,3 +273,17 @@ footer a{font-weight:700}
 .synchro .couple .quiz,.synchro .couple #seul{display:none}
 .synchro .couple #tel{background:var(--sable);color:var(--encre);border:none}
 @media(max-width:940px){.synchro .salle{display:flex;flex-direction:column;gap:12px}.synchro .gauche{display:contents}.synchro .carnet{order:1;height:clamp(285px,45dvh,470px)}.synchro .scene-actuelle,.synchro .couple,.synchro #indication{order:2}.synchro .bande{gap:8px;margin:9px 0}.synchro #paroles .paragraphe{font-size:var(--lecture,24px)}}
+/* La même présentation est proposée en débit initial et en débit lent. */
+@media(min-width:941px) and (max-width:1350px){
+ .versions button{flex-direction:column;align-items:center;gap:3px;padding:8px 13px;font-size:13px}
+ .bande h1{font-size:clamp(28px,3.3vw,40px)}
+}
+@media(max-width:940px){
+ .versions button{flex-direction:column;align-items:center;gap:4px;line-height:1.12}
+}
+@media(max-width:650px){
+ .versions{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ .versions button{grid-column:span 2;flex-direction:row;align-items:baseline;font-size:clamp(11px,3.1vw,14px);padding:10px 3px;gap:4px;flex-wrap:wrap}
+ .versions button:nth-child(n+4){grid-column:span 3}
+ .versions time{font-size:11px}
+}

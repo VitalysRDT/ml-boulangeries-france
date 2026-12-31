@@ -39,6 +39,12 @@ const url=(process.argv[2]||pathToFileURL(cache+'/web/index.html').href)+'?sync=
  await cli('lecture');await q.waitForFunction(()=>document.querySelector('video').currentTime>753.5)
  await cli('lecture')
  assert(await q.evaluate(()=>document.querySelector('video').muted&&!document.querySelector('#paroles')))
+ await p.click('[data-v=calme]')
+ await p.waitForFunction(()=>film.duration>1068)
+ await seek(1054.12);await assertTexte()
+ await q.waitForFunction(()=>Math.abs(document.querySelector('video').currentTime-1054.12)<.12&&document.querySelector('video').readyState>=2)
+ await cli('lecture');await q.waitForFunction(()=>document.querySelector('video').currentTime>1055.6)
+ await cli('lecture')
  await q.close()
  }
  await p.click('[data-v=court]');await p.waitForFunction(()=>film.duration<301);await seek(18.6);await assertTexte()

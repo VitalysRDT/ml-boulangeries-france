@@ -7,7 +7,7 @@ for(const line of fs.readFileSync(path.join(__dirname,'questions.txt'),'utf8').t
  if(line.startsWith('# ')){theme=line.slice(2);continue}
  const [nom,q,r,e,a]=line.trim().split('|')
  assert(theme&&q&&r&&e&&a)
- const t=m.versions.defense.prises.find(p=>p.nom===nom).debut
+ const t=m.versions.calme.prises.find(p=>p.nom==='lent_'+nom).debut
  data.push({n:data.length+1,theme,q,r,e,a,t,min:Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')})
 }
 assert.equal(data.length,60);assert.equal(new Set(data.map(q=>q.q)).size,60)

@@ -36,11 +36,21 @@ def relier(d):
         assert abs(a['debut']-a['f']/30)<.001
         cc=d['cues'][key]['cc']
         assert compact(' '.join(s[2] for s in cc))==compact(a['texte'])
+    lent=json.loads((R/'calme.json').read_text())
+    d['versions']['calme']=lent['version']
+    d['cues'].update(lent['cues'])
+    cible=lent['version']['prises']
+    assert len(cible)==len(v['prises'])==65
+    reperes={}
+    for ancien,nouveau in zip(v['prises'],cible):
+        assert nouveau['nom']=='lent_'+ancien['nom'] and nouveau['texte']==ancien['texte']
+        assert ancien['f']==nouveau['f'] and ancien['scene']==nouveau['scene']
+        reperes[ancien['nom']]=nouveau['debut']
     li=[]
     for c,p,k,nom,preuve in lignes('couverture.txt'):
         assert 0<min(map(int,re.findall(r'\d+',p)))<=max(map(int,re.findall(r'\d+',p)))<=MAX_PAGES[c]
         a=t[k]
-        li.append(dict(c=c,p=p,k=k,titre=nom,preuve=preuve,t=a['debut'],citation=a['texte']))
+        li.append(dict(c=c,p=p,k=k,titre=nom,preuve=preuve,t=reperes[k],citation=a['texte']))
     questions=[]
     for c,p,code,statut,q,reponse in lignes('revisions.txt'):
         assert statut in {'projet','repere'} and int(p.split('-')[-1])<=MAX_PAGES[c]
@@ -75,8 +85,15 @@ def controle(base,d,audit):
     liens={a.get_object()['/A']['/URI'] for page in pdf.pages for a in page.get('/Annots',[]) if '/A' in a.get_object() and '/URI' in a.get_object()['/A']}
     for ref in audit['liens']:
         assert compact(ref['titre']) in extrait
-        assert any(l.endswith('?v=defense&t='+str(ref['t'])) for l in liens),ref['titre']
+        origine=next(p['debut'] for p in d['versions']['defense']['prises'] if p['nom']==ref['k'])
+        assert any(l.endswith('?v=defense&t='+str(origine)) for l in liens),ref['titre']
     assert len(PdfReader(base/'Projet-et-cours.pdf').pages)==43
+    for ref in audit['liens']:
+        assert ref['t']==next(p['debut'] for p in d['versions']['calme']['prises'] if p['nom']=='lent_'+ref['k'])
+    lent=PdfReader(base/'Notions-et-oral-lent.pdf')
+    assert len(lent.pages)==31
+    liens_lents={a.get_object()['/A']['/URI'] for p in lent.pages for a in p.get('/Annots',[]) if '/A' in a.get_object() and '/URI' in a.get_object()['/A']}
+    assert all(any(l.endswith('?v=calme&t='+str(p['debut'])) for l in liens_lents) for p in d['versions']['calme']['prises'])
     print('48 repères, 42 réponses et 40 questions. Pages et liens conformes.')
 
 def construire(base,verifier=False):
