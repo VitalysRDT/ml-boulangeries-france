@@ -62,7 +62,21 @@ async function verifier(){
         },t)
         await centrer()
       }
+      // Contrôler aussi les mots déjà prononcés dans la ligne active et les retours en arrière.
+      const verifierCouleurs=async()=>{
+        const bilan=await page.evaluate(()=>{
+          const mots=[...document.querySelectorAll('#mp-copy span')]
+          const i=mots.findIndex(m=>m.hasAttribute('aria-current'))
+          const couleur=n=>getComputedStyle(n).color
+          const actif=window.RADAR?'rgb(255, 185, 103)':'rgb(255, 187, 119)'
+          const gris='rgba(244, 241, 234, 0.3)'
+          return {i,erreur:mots.findIndex((mot,j)=>couleur(mot)!==(j<i?gris:j===i?actif:'rgb(250, 250, 245)'))}
+        })
+        assert(bilan.i>=0)
+        assert.equal(bilan.erreur,-1,'couleur incorrecte autour du mot '+bilan.i)
+      }
       await aller(duree*.54)
+      await verifierCouleurs()
       await page.locator('#mp-rate').selectOption('1.25')
       await cli('play')
       await jury.waitForFunction(t=>{
@@ -73,6 +87,9 @@ async function verifier(){
       await page.waitForFunction(()=>document.getElementById('film').paused)
       await jury.waitForFunction(()=>document.querySelector('video').paused)
       await aller(duree-1.25)
+      await verifierCouleurs()
+      await aller(duree*.25)
+      await verifierCouleurs()
       await cli('prev'); await centrer()
       await cli('next'); await centrer()
       await cli('tel')

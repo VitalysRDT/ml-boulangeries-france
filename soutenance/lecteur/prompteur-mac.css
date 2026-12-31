@@ -66,6 +66,9 @@ html.mp-ouvert, html.mp-ouvert body { overflow: hidden; overscroll-behavior: non
 #pupitreMac #mp-copy p { padding:0; margin:0 0 .44em; color:inherit; font:inherit; letter-spacing:inherit; max-width:none }
 #pupitreMac #mp-copy span { font:inherit; color:inherit; cursor:pointer; border-radius:.08em }
 #pupitreMac #mp-copy span:hover { text-decoration:underline; text-decoration-thickness:.04em; text-underline-offset:.1em }
+/* Même gris que sur le téléphone. La position du mot actif suffit, y compris après un retour. */
+#pupitreMac #mp-copy p:has(~ p > span[aria-current]),
+#pupitreMac #mp-copy span:has(~ span[aria-current]) { color:rgba(244,241,234,.3) }
 #pupitreMac #mp-copy span[aria-current] { color:var(--signal) }
 #pupitreMac .mp-guide {
   position:absolute; top:var(--repere); left:50%; transform:translate(-50%,-50%);
