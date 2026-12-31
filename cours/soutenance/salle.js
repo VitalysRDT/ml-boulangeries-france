@@ -11,7 +11,7 @@ const lien=new URL(location.href)
 let synchronise=false,deltaTexte=0
 let version,partie,chap=-1,scene=-1,instant=-1,mot=-1,question=0,mode='plan',repetition=false,cc=false,ancienSon=false
 let prochain=0,masque,decompte,raf=0
-const nomVersion={court:'Synthèse',oral:'Oral',integral:'Version détaillée',defense:'Projet et cours'}
+const nomVersion={court:'Synthèse',oral:'Oral',integral:'Version détaillée',defense:'Projet et cours',calme:'Projet et cours · Débit lent'}
 const mouvement=matchMedia('(prefers-reduced-motion: reduce)')
 const box=(tag,classe,texte='')=>{
  let el=document.createElement(tag);el.className=classe;el.textContent=texte.replace(/ (?=[?%])/g,'\u202f');return el
@@ -122,10 +122,10 @@ function changer(v,t=0,demarrer=false){
  chap=scene=instant=mot=-1
  $('position').max=partie.duree;$('duree').textContent=heure(partie.duree,true)
  for(const b of versions)active(b,b.dataset.v===v)
- $('seul').href='prompteur.html?v='+v; $('pupitre').href='scene.html?v='+v; $('mp4').href=v+'.mp4';$('diapos').href=v==='defense'?'Projet-et-cours.pdf':'Diaporama.pdf'
- $('infoDiapos').textContent=v==='defense'?'Visuels du film enrichi':'23 vues et 4 en réserve'
- $('notesPDF').href=v==='defense'?'Notions-et-oral.pdf':'Repetition.pdf'
- $('infoNotes').textContent=v==='defense'?'Rappels du cours et texte à dire':'Oral de 7 min 56 et 24 questions'
+ $('seul').href='prompteur.html?v='+v; $('pupitre').href='scene.html?v='+v; $('mp4').href=v+'.mp4';$('diapos').href=['defense','calme'].includes(v)?'Projet-et-cours.pdf':'Diaporama.pdf'
+ $('infoDiapos').textContent=['defense','calme'].includes(v)?'Visuels du film enrichi':'23 vues et 4 en réserve'
+ $('notesPDF').href=v==='calme'?'Notions-et-oral-lent.pdf':v==='defense'?'Notions-et-oral.pdf':'Repetition.pdf'
+ $('infoNotes').textContent=['defense','calme'].includes(v)?'Rappels du cours et texte à dire':'Oral de 7 min 56 et 24 questions'
  $('mp4').download='Soutenance-'+v+'-HD.mp4'
  $('srt').href=v+'.srt';$('srt').download='Soutenance-'+v+'.fr.srt'
  $('infoFilm').textContent=nomVersion[v]+' · '+heure(partie.duree,true)+' · MP4'
@@ -253,7 +253,7 @@ function afficherQuestion(i){
  $('reponse').open=false;$('jury').scrollTop=0
  voix.src='jury/'+cle+'.mp3'
  const meme=partie.plans.find(p=>p.scene===cle)
- const aller=model.versions.defense.plans.some(q=>q.scene===cle)?'defense':'integral'
+ const aller=model.versions.calme.plans.some(q=>q.scene===cle)?'calme':'integral'
  const temps=meme||model.versions[aller].plans.find(p=>p.scene===cle)
  $('retourFilm').textContent='Revoir le passage à '+heure(temps.debut)+(meme?'':' · '+nomVersion[aller])
  $('retourFilm').onclick=()=>{
@@ -331,7 +331,7 @@ document.addEventListener('keydown',e=>{
  if(typeof fn==='function'){e.preventDefault();reveil();fn()}
 })
 let param=lien.searchParams.get('v')
-changer(Object.hasOwn(model.versions,param)?param:'defense',Number(lien.searchParams.get('t'))||0)
+changer(Object.hasOwn(model.versions,param)?param:'calme',Number(lien.searchParams.get('t'))||0)
 
 window.liaisonOral={
  video:film,
