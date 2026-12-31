@@ -399,20 +399,22 @@ function suivreFilm(saut=false){
  projecteur.postMessage({canal:'bpe-scene',acte:'etat',donnee:{version,type,masque:voile,temps:s.t,fin:s.max,joue:s.play,vitesse:s.rate,envoi:Date.now(),saut}},origineProjection)
  dernierEtat=performance.now()
 }
-$('projectionContinue').onclick=()=>{
+function ouvrirProjection(taille='popup,width=1280,height=780'){
  if(projecteur&&!projecteur.closed){projecteur.focus();suivreFilm(true);return}
  // La voix est coupée sur le lecteur et le projecteur pendant la présentation.
  film.muted=true;son();voile=false
- projecteur=window.open('projecteur.html','_blank','popup,width=1280,height=780')
+ projecteur=window.open('projecteur.html','_blank',taille)
  if(!projecteur)informer('Autorise l’ouverture de la fenêtre du jury dans ton navigateur.')
 }
+$('projectionContinue').onclick=()=>ouvrirProjection()
 addEventListener('message',e=>{
  if(!projecteur||e.source!==projecteur||origineProjection!=='*'&&e.origin!==origineProjection||e.data?.canal!=='bpe-scene')return
  let {acte,donnee}=e.data
  if(acte==='pret'){suivreFilm(true);return}
- if(acte==='erreur')informer('Le projecteur ne parvient pas à lire le film.')
+ if(acte==='erreur')(mac.actif()?mac.message:informer)('Le projecteur ne parvient pas à lire le film.')
  if(acte==='fin'){projecteur=null;return}
  if(acte!=='touche')return
+ if(mac.actif()){mac.raccourci(donnee);return}
  if([' ','p'].includes(donnee))lire()
  if(['arrowright','pagedown'].includes(donnee))passer(1)
  if(['arrowleft','pageup'].includes(donnee))passer(-1)
@@ -423,3 +425,23 @@ for(const ev of ['play','playing','pause','waiting','seeked','loadedmetadata','r
 film.addEventListener('timeupdate',()=>{if(performance.now()-dernierEtat>650)suivreFilm()})
 window.addEventListener('pagehide',()=>{if(projecteur&&!projecteur.closed)projecteur.close()})
 if(lien.searchParams.get('sync')==='1'){syncActiver(true);caler()}
+
+// Les six versions gardent leurs propres mots et leurs propres débuts de prise.
+const mac=window.installerPrompteur({
+ theme:'ml',film,vitesse:$('vitesse'),
+ texte:()=>({titre:'Boulangeries · '+nomVersion[version],duree:partie.duree,
+   passages:partie.plans.map(p=>({t:p.debut,titre:p.titre})),
+   lignes:partie.prises.map(p=>model.cues[p.nom].mots.map(([mot,s])=>[mot,p.voix+s]))}),
+ preparer(){
+  if(mode==='jury')onglet('plan')
+  stopperJury()
+  film.muted=true;son();voile=false;suivreFilm(true)
+ },
+ lire,aller:definirPosition,voix(muet){if(muet!==film.muted)$('audio').click()},
+ ecran:()=>projecteur,projeter:ouvrirProjection,
+ masquer(b){voile=b;suivreFilm(true)},
+ fermer(){
+  if(projecteur&&!projecteur.closed)projecteur.close()
+  projecteur=null;voile=false;informer('');centrer(true)
+ }
+})

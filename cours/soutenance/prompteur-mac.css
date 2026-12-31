@@ -1,0 +1,151 @@
+/* Une ligne de visée fixe. Les réglages restent hors de la zone de lecture. */
+html.mp-ouvert, html.mp-ouvert body { overflow: hidden; overscroll-behavior: none }
+#pupitreMac {
+  --fond:#081317; --texte:#fafaf5; --gris:#a9bec2; --filet:#ffffff25;
+  --signal:#ffb967; --actif:#89e4ca; --repere:28%; --colonne:min(79vw,1150px);
+  position:fixed; inset:0; width:100%; max-width:none; height:100%; height:100dvh;
+  max-height:none; padding:0; margin:0; border:0; border-radius:0; overflow:hidden;
+  background:var(--fond); color:var(--texte); color-scheme:dark; text-align:left;
+  font:500 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased
+}
+#pupitreMac[data-theme="ml"] { --fond:#0b1918; --signal:#ffbb77; --actif:#a5e3bc }
+#pupitreMac[data-theme="pfe"] { --fond:#060e1b; --signal:#ffbf6d; --actif:#79e6d5 }
+#pupitreMac::backdrop { background:var(--fond,#081317) }
+#pupitreMac[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto auto }
+#pupitreMac:not([open]),#pupitreMac [hidden] { display:none!important }
+#pupitreMac * { box-sizing:border-box }
+#pupitreMac button,#pupitreMac select {
+  color:inherit; font:inherit; font-weight:590; letter-spacing:normal; cursor:pointer;
+  display:inline-flex; gap:9px; align-items:center; justify-content:center; white-space:nowrap;
+  min-width:41px; min-height:41px; padding:0 11px; margin:0; border:0; border-radius:8px;
+  background:transparent; text-align:center; text-decoration:none; box-shadow:none;
+  touch-action:manipulation; transition:background .15s
+}
+#pupitreMac button span { display:inline; color:inherit; font:inherit }
+#pupitreMac svg { width:21px; height:21px; flex-shrink:0 }
+#pupitreMac button:hover:not(:disabled),#pupitreMac select:hover { background:#ffffff14 }
+#pupitreMac button:disabled { opacity:.32; cursor:default }
+#pupitreMac :focus-visible { outline:2px solid var(--actif); outline-offset:-2px }
+#pupitreMac .mp-head,#pupitreMac .mp-controls,#pupitreMac .mp-timeline {
+  display:flex; align-items:center; gap:12px; padding-inline:clamp(16px,3.6vw,74px)
+}
+#pupitreMac .mp-head {
+  padding-block:max(11px,env(safe-area-inset-top)) 11px;
+  border-bottom:1px solid var(--filet); min-width:0
+}
+#pupitreMac .mp-topic { min-width:0; flex:1; line-height:1.35 }
+#pupitreMac .mp-topic strong {
+  display:block; color:var(--actif); font-size:13px; font-weight:600; letter-spacing:.025em;
+  text-overflow:ellipsis; overflow:hidden; white-space:nowrap
+}
+#pupitreMac .mp-topic label { display:inline-flex; align-items:center; gap:6px; max-width:100%; position:relative }
+#pupitreMac #mp-current { text-overflow:ellipsis; font-size:16px; font-weight:600; white-space:pre; overflow:hidden }
+#pupitreMac .mp-topic svg { width:16px; color:var(--gris) }
+#pupitreMac #mp-part { position:absolute; inset:0; height:100%; width:100%; min-height:0; opacity:0 }
+#pupitreMac .mp-topic label:focus-within { outline:1px solid var(--actif) }
+#pupitreMac #mp-exit { margin-left:-9px }
+#pupitreMac #mp-tel { border:1px solid var(--filet) }
+#pupitreMac #mp-detach { background:var(--actif); color:#06221e; padding-inline:16px }
+#pupitreMac #mp-detach:hover { filter:brightness(1.11) }
+#pupitreMac #mp-detach.mp-ok,#pupitreMac #mp-tel.mp-ok { color:var(--actif); background:#80f7d410; border:1px solid #72ebcb44 }
+#pupitreMac button[aria-pressed="true"] { color:var(--signal); background:#ffb96718 }
+#pupitreMac .mp-body { position:relative; min-height:0; overflow:hidden }
+#pupitreMac #mp-panel {
+  position:absolute; inset:0; overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:none; scroll-behavior:auto; overflow-anchor:none; outline-offset:-3px;
+  mask-image:linear-gradient(to bottom,transparent,#0009 12%,black calc(var(--repere) - 7%),black 74%,transparent)
+}
+#mp-panel::-webkit-scrollbar { display:none }
+#pupitreMac #mp-copy {
+  width:var(--colonne); margin-inline:auto; padding:50vh 0 100vh;
+  font:570 48px/1.38 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.015em; overflow-wrap:anywhere; color:var(--texte);
+  text-wrap:pretty; font-variant-numeric:proportional-nums
+}
+#pupitreMac #mp-copy p { padding:0; margin:0 0 .44em; color:inherit; font:inherit; letter-spacing:inherit; max-width:none }
+#pupitreMac #mp-copy span { font:inherit; color:inherit; cursor:pointer; border-radius:.08em }
+#pupitreMac #mp-copy span:hover { text-decoration:underline; text-decoration-thickness:.04em; text-underline-offset:.1em }
+#pupitreMac #mp-copy span[aria-current] { color:var(--signal) }
+#pupitreMac .mp-guide {
+  position:absolute; top:var(--repere); left:50%; transform:translate(-50%,-50%);
+  width:calc(var(--colonne) + min(11vw,130px)); height:18px; pointer-events:none;
+  display:flex; align-items:center; justify-content:space-between; color:var(--signal)
+}
+#pupitreMac .mp-guide::before,#pupitreMac .mp-guide::after {
+  content:""; display:block; width:min(3.4vw,39px); height:16px; background:currentColor;
+  clip-path:polygon(0 41%,66% 41%,66% 0,100% 50%,66% 100%,66% 59%,0 59%)
+}
+#pupitreMac .mp-guide::after { transform:rotate(180deg) }
+#pupitreMac #mp-notice,#pupitreMac #mp-resume {
+  position:absolute; max-width:94%; width:max-content; left:50%; transform:translateX(-50%);
+  font-size:14px; font-weight:520; color:var(--gris); background:var(--fond); text-align:center
+}
+#pupitreMac #mp-notice { bottom:0; padding:6px 12px }
+#pupitreMac #mp-resume { top:8px; background:var(--actif); color:#06221e; border-radius:999px; padding-inline:18px }
+#pupitreMac .mp-timeline { gap:16px; color:var(--gris); font-size:15px; padding-block:8px 2px }
+#pupitreMac time { color:inherit; font:inherit; font-variant-numeric:tabular-nums; font-weight:600; min-width:42px; text-align:center }
+#pupitreMac #mp-time { color:var(--texte) }
+#pupitreMac #mp-seek {
+  flex:1; width:100%; margin:0; min-width:0; height:26px; box-shadow:none; border:0;
+  appearance:none; cursor:pointer; border-radius:0; padding:0; position:static;
+  background:linear-gradient(to right,var(--signal) var(--mp-percent,0%),#ffffff35 var(--mp-percent,0%)) center/100% 4px no-repeat
+}
+#pupitreMac #mp-seek::-webkit-slider-thumb {
+  appearance:none; width:14px; height:14px; background:var(--signal); border-radius:50%; border:0
+}
+#pupitreMac #mp-seek::-moz-range-thumb { width:14px; height:14px; border:0; background:var(--signal); border-radius:50% }
+#pupitreMac .mp-controls {
+  display:grid; gap:12px; grid-template-columns:1fr auto 1fr; padding-block:4px max(20px,env(safe-area-inset-bottom))
+}
+#pupitreMac .mp-controls>div,#pupitreMac .mp-offset { display:flex; align-items:center; gap:4px }
+#pupitreMac .mp-controls .mp-mid { gap:16px }
+#pupitreMac .mp-controls .mp-right { justify-content:flex-end; gap:9px }
+#pupitreMac .mp-mid svg { width:24px; height:24px }
+#pupitreMac #mp-play { width:56px; height:56px; border-radius:50%; background:var(--signal); color:#15150f }
+#pupitreMac #mp-play:hover { filter:brightness(1.1) }
+#pupitreMac #mp-smaller,#pupitreMac #mp-larger { font-size:19px }
+#pupitreMac #mp-smaller { font-size:16px }
+#pupitreMac .mp-sep { width:1px; height:22px; background:var(--filet); margin:0 8px }
+#pupitreMac #mp-offset { font-size:15px; min-width:57px; padding:0; font-variant-numeric:tabular-nums }
+#pupitreMac .mp-offset svg { width:16px }
+#pupitreMac #mp-rate { appearance:auto; background-color:#ffffff0a; border:1px solid var(--filet); padding:0 7px }
+#pupitreMac #mp-rate option { color:var(--texte); background:var(--fond) }
+@media (max-width:990px) {
+  #pupitreMac .mp-controls .mp-right,#pupitreMac .mp-controls .mp-mid,#pupitreMac .mp-left { gap:3px }
+  #pupitreMac .mp-controls button { min-width:36px; padding:0 7px }
+  #pupitreMac #mp-tel span,#pupitreMac #mp-audio span { display:none }
+  #pupitreMac .mp-head,#pupitreMac .mp-controls { gap:6px; padding-inline:14px }
+  #pupitreMac .mp-sep { margin:0 2px }
+}
+@media (max-width:760px) {
+  #pupitreMac { --colonne:85vw; --repere:26% }
+  #pupitreMac .mp-controls { grid-template-columns:1fr 1fr; row-gap:0; padding-bottom:max(8px,env(safe-area-inset-bottom)) }
+  #pupitreMac .mp-controls .mp-mid { grid-column:1/3; grid-row:1; justify-content:center; gap:22px }
+  #pupitreMac #mp-play { width:48px; height:48px }
+  #pupitreMac .mp-head { padding-inline:12px; gap:4px }
+  #pupitreMac .mp-head button { min-width:34px; padding-inline:6px }
+  #pupitreMac #mp-current { font-size:14px }
+  #pupitreMac #mp-detach { padding-inline:8px }
+  #pupitreMac #mp-detach.mp-ok span,#pupitreMac .mp-sep { display:none }
+}
+@media (max-width:530px) {
+  #pupitreMac .mp-topic strong { font-size:12px }
+  #pupitreMac #mp-detach span { font-size:12px }
+  #pupitreMac .mp-controls { padding-inline:6px; grid-template-columns:1fr auto }
+  #pupitreMac .mp-controls button { min-width:30px; padding-inline:4px }
+  #pupitreMac #mp-repeat { display:none }
+  #pupitreMac .mp-controls>div,#pupitreMac .mp-offset { gap:1px }
+  #pupitreMac #mp-rate { min-width:65px; padding:0 2px }
+}
+@media (max-width:425px) { #pupitreMac #mp-detach span { display:none } }
+@media (max-height:535px) {
+  #pupitreMac .mp-head { padding-block:4px }
+  #pupitreMac .mp-controls { display:flex; justify-content:space-between; padding-block:0 4px }
+  #pupitreMac .mp-controls .mp-mid { gap:3px }
+  #pupitreMac #mp-play { width:43px; height:43px }
+  #pupitreMac .mp-timeline { padding-block:0 }
+  #pupitreMac .mp-controls button { min-width:28px; padding:0 4px }
+  #pupitreMac #mp-repeat,#pupitreMac .mp-controls #mp-audio span { display:none }
+}
+@media (prefers-reduced-motion:reduce) { #pupitreMac button { transition:none } }

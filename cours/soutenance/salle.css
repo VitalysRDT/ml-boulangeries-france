@@ -290,3 +290,11 @@ footer a{font-weight:700}
 @media(min-width:941px) and (max-width:1520px){.versions button{flex-direction:column;align-items:center;gap:4px;padding:9px;font-size:13px}}
 @media(min-width:941px) and (max-width:1110px){.versions button{font-size:12px;padding:8px 5px}.bande{gap:10px}.bande h1{font-size:28px}}
 @media(max-width:650px){.versions{grid-template-columns:repeat(3,minmax(0,1fr))}.versions button,.versions button:nth-child(n+4){grid-column:span 1;flex-direction:column;align-items:center}}
+
+.acces-lecture{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ouvrirMac{display:flex;align-items:center;gap:8px;border-radius:10px;background:var(--encre);color:var(--blanc);font-size:15px;font-weight:760;padding:9px 14px}
+#ouvrirMac:hover{background:var(--marque)}
+#ouvrirMac svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:1230px){.acces-lecture{gap:6px}.acces-lecture #sync,#ouvrirMac{padding:9px;font-size:13px;gap:6px}}
+@media(min-width:941px) and (max-width:1050px){.acces-lecture button svg{display:none}}
+@media(max-width:400px){.acces-lecture #sync,#ouvrirMac{padding:8px;font-size:12px}.acces-lecture button svg{display:none}}

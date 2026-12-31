@@ -9,8 +9,10 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/svg+xml" href="epi.svg">
 <link rel="stylesheet" href="salle.css">
+<link rel="stylesheet" href="prompteur-mac.css">
 <link rel="preload" as="image" href="affiche.jpg">
 <script defer src="deroule.js"></script>
+<script defer src="prompteur-mac.js"></script>
 <script defer src="salle.js"></script>
 <link rel="stylesheet" href="association.css"><script defer src="association.js"></script></head>
 <body>
@@ -39,7 +41,7 @@
 </header>
 <main>
  <section class="bande">
-  <div class="titreLecture"><h1>Répéter la soutenance</h1><button id="sync" aria-pressed="false"><svg><use href="#parler"/></svg><span>Vidéo + prompteur</span></button></div>
+  <div class="titreLecture"><h1>Répéter la soutenance</h1><div class="acces-lecture"><button id="ouvrirMac" title="Lire le texte sur le Mac et détacher la vidéo"><svg><use href="#projo"/></svg>Prompteur Mac</button><button id="sync" aria-pressed="false"><svg><use href="#parler"/></svg><span>Vidéo + prompteur</span></button></div></div>
   <div class="versions" aria-label="Durée de la répétition" role="group">
     <button data-v="court">Synthèse <time>5:00</time></button>
     <button data-v="oral">Oral <time>7:56</time></button>
