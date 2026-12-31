@@ -1,864 +1,1020 @@
 1
-00:00:01,038 --> 00:00:05,271
+00:00:00,949 --> 00:00:04,661
 Bonjour. Je vais commencer
 par vous présenter deux communes.
 
 2
-00:00:05,271 --> 00:00:11,077
+00:00:04,661 --> 00:00:09,890
 À gauche, La Vernelle,
 dans l’Indre, avec 799 habitants.
 
 3
-00:00:11,077 --> 00:00:16,830
+00:00:09,890 --> 00:00:15,081
 À droite, Mittainvilliers-Vérigny,
 en Eure-et-Loir. 801 habitants.
 
 4
-00:00:17,515 --> 00:00:23,419
+00:00:15,487 --> 00:00:20,687
 Deux habitants d’écart. Pourtant,
 dans une seule de ces deux communes,
 
 5
-00:00:23,419 --> 00:00:25,607
+00:00:20,687 --> 00:00:22,614
 l’Insee recense une boulangerie.
 
 6
-00:00:25,607 --> 00:00:29,009
+00:00:22,614 --> 00:00:25,625
 Si vous deviez choisir,
 laquelle prendriez-vous ?
 
 7
-00:00:30,828 --> 00:00:34,614
+00:00:26,971 --> 00:00:30,305
 La population suffit-elle
 à prédire cette présence ?
 
 8
-00:00:34,614 --> 00:00:37,894
+00:00:30,305 --> 00:00:33,268
 Que nous apprennent l’emploi
 et le logement ?
 
 9
-00:00:39,064 --> 00:00:42,751
-C’est une classification
+00:00:34,095 --> 00:00:37,264
+Je fais de la classification
 binaire supervisée.
 
 10
-00:00:42,751 --> 00:00:48,058
-La cible vaut un si l’Insee recense
-au moins une boulangerie-pâtisserie
+00:00:37,264 --> 00:00:40,261
+Pour chaque commune,
+l’Insee me donne la réponse
 
 11
-00:00:48,058 --> 00:00:50,934
-en 2025, zéro sinon.
+00:00:40,261 --> 00:00:43,254
+dans sa base des équipements de 2025.
 
 12
-00:00:51,844 --> 00:00:56,136
+00:00:43,254 --> 00:00:45,722
+La cible vaut un dès la première
+
+13
+00:00:45,722 --> 00:00:49,367
+boulangerie-pâtisserie
+recensée, et zéro sinon.
+
+14
+00:00:49,827 --> 00:00:53,594
 La jointure à gauche
 conserve toutes les communes.
 
-13
-00:00:56,136 --> 00:01:02,635
+15
+00:00:53,594 --> 00:00:59,337
 Je vérifie les totaux départementaux
 avant de compléter les absences par zéro.
 
-14
-00:01:02,635 --> 00:01:07,286
+16
+00:00:59,337 --> 00:01:03,511
 Puis je retire le comptage
 pour éviter une fuite de cible.
 
-15
-00:01:08,246 --> 00:01:13,245
+17
+00:01:04,114 --> 00:01:08,572
 Une fois le champ limité à la métropole
 et les communes sans habitant écartées,
 
-16
-00:01:13,245 --> 00:01:16,815
+18
+00:01:08,572 --> 00:01:11,767
 j’obtiens 34 740 communes.
 
-17
-00:01:17,420 --> 00:01:21,390
+19
+00:01:12,095 --> 00:01:15,573
 Pour le test, j’ai réservé
 quatre régions de l’Ouest.
 
-18
-00:01:21,390 --> 00:01:26,410
+20
+00:01:15,573 --> 00:01:20,066
 Ça fait 6 828 communes
 dans des départements
 
-19
-00:01:26,410 --> 00:01:29,398
+21
+00:01:20,066 --> 00:01:22,754
 que le modèle ne verra jamais
 pendant son entraînement.
 
-20
-00:01:30,089 --> 00:01:35,555
-Les 27 912 autres communes
-servent au développement.
-
-21
-00:01:35,555 --> 00:01:39,649
-Les coordonnées des mairies servent
-uniquement à tracer la carte.
-
 22
-00:01:40,819 --> 00:01:44,695
-La médiane est de 406 habitants.
+00:01:23,094 --> 00:01:29,507
+Il reste 27 912 communes pour explorer
+les données et choisir le modèle.
 
 23
-00:01:44,695 --> 00:01:48,375
-Certains cas extrêmes s’expliquent.
-À Roissy,
+00:01:29,507 --> 00:01:32,619
+Les coordonnées des mairies
+servent à tracer cette carte.
 
 24
-00:01:48,375 --> 00:01:52,348
-les emplois dépassent la population
-car des salariés viennent d’ailleurs.
+00:01:32,619 --> 00:01:35,490
+Elles ne font pas partie
+des variables prédictives.
 
 25
-00:01:53,258 --> 00:01:57,399
-La part équipée passe d’environ 2 %
+00:01:36,248 --> 00:01:38,817
+La population est très asymétrique.
 
 26
-00:01:57,399 --> 00:02:03,439
+00:01:38,817 --> 00:01:43,784
+La médiane est de 406 habitants,
+alors que Paris dépasse deux millions.
+
+27
+00:01:43,784 --> 00:01:45,985
+J’ai aussi vérifié les valeurs atypiques.
+
+28
+00:01:45,985 --> 00:01:49,849
+À Roissy-en-France, les emplois
+dépassent largement la population,
+
+29
+00:01:49,849 --> 00:01:53,262
+car des salariés viennent travailler
+d’ailleurs. J’ai conservé ce cas.
+
+30
+00:01:53,728 --> 00:01:57,425
+La part équipée passe d’environ 2 %
+
+31
+00:01:57,425 --> 00:02:02,825
 dans les plus petites communes
 à presque 100 % au-delà de 5 000 habitants.
 
-27
-00:02:04,138 --> 00:02:07,753
+32
+00:02:03,240 --> 00:02:06,481
 Entre 801 et 1 000 habitants, en revanche,
 
-28
-00:02:07,753 --> 00:02:10,618
+33
+00:02:06,481 --> 00:02:08,974
 presque une commune sur deux est équipée.
 
-29
-00:02:10,618 --> 00:02:12,700
+34
+00:02:08,974 --> 00:02:10,854
 Comment les départager ?
 
-30
-00:02:13,375 --> 00:02:18,245
-La corrélation de Pearson
-vaut seulement 0,13.
+35
+00:02:11,178 --> 00:02:16,810
+La corrélation de Pearson entre population
+et présence n’est pourtant que de 0,13.
 
-31
-00:02:18,245 --> 00:02:23,155
-Une droite résume mal cette progression
-qui finit par plafonner.
+36
+00:02:16,810 --> 00:02:19,866
+La proportion monte, puis plafonne.
 
-32
-00:02:24,065 --> 00:02:30,014
-Mon hypothèse est qu’un pôle d’emploi
-attire aussi des clients extérieurs.
+37
+00:02:19,866 --> 00:02:23,888
+Une droite sur les populations
+brutes résume mal cette relation.
 
-33
-00:02:30,014 --> 00:02:33,734
-Je rapporte les emplois
-salariés à cent habitants.
+38
+00:02:24,435 --> 00:02:28,074
+Mon hypothèse, c’est qu’un bourg
+où l’on vient travailler peut avoir
 
-34
-00:02:34,429 --> 00:02:40,240
+39
+00:02:28,074 --> 00:02:31,233
+une clientèle plus large
+que ses seuls habitants.
+
+40
+00:02:31,233 --> 00:02:35,447
+J’ai donc calculé le nombre d’emplois
+salariés pour cent habitants.
+
+41
+00:02:35,779 --> 00:02:40,904
 Entre 701 et 900 habitants,
 je compare deux groupes.
 
-35
-00:02:40,240 --> 00:02:43,659
+42
+00:02:40,904 --> 00:02:43,963
 En dessous de dix emplois
 salariés pour cent habitants,
 
-36
-00:02:43,659 --> 00:02:46,554
+43
+00:02:43,963 --> 00:02:46,478
 32 % des communes sont équipées.
 
-37
-00:02:46,554 --> 00:02:50,495
+44
+00:02:46,478 --> 00:02:50,018
 À partir de dix, on passe à 54 %.
 
-38
-00:02:51,165 --> 00:02:54,619
-Cette association
-ne prouve aucune causalité.
+45
+00:02:50,343 --> 00:02:53,260
+C’est un indice utile pour prédire.
 
-39
-00:02:54,619 --> 00:02:57,819
-Les emplois comptés peuvent
-même inclure des boulangers.
+46
+00:02:53,260 --> 00:02:57,688
+Ça ne prouve pas qu’ajouter des emplois
+ferait ouvrir une boulangerie.
 
-40
-00:02:59,053 --> 00:03:02,324
+47
+00:02:57,688 --> 00:03:00,876
+Parmi les salariés, il peut
+même y avoir des boulangers.
+
+48
+00:03:01,632 --> 00:03:04,560
 Au total, j’utilise
 dix variables numériques,
 
-41
-00:03:02,324 --> 00:03:06,018
+49
+00:03:04,560 --> 00:03:07,865
 comme la densité ou la part
 de résidences secondaires,
 
-42
-00:03:06,018 --> 00:03:10,055
+50
+00:03:07,865 --> 00:03:11,491
 et deux catégories qui situent la commune
 dans son aire d’attraction.
 
-43
-00:03:10,757 --> 00:03:16,800
+51
+00:03:11,857 --> 00:03:17,201
 Le niveau de vie manque dans 13 % des cas,
 surtout dans les petites communes.
 
-44
-00:03:16,800 --> 00:03:19,673
+52
+00:03:17,201 --> 00:03:19,788
 Les supprimer biaiserait l’échantillon.
 
-45
-00:03:20,443 --> 00:03:26,618
+53
+00:03:20,218 --> 00:03:25,740
 Dans chaque pli, le pipeline apprend
 sur l’entraînement la médiane des revenus,
 
-46
-00:03:26,618 --> 00:03:31,576
+54
+00:03:25,740 --> 00:03:30,106
 les échelles et les catégories.
 Je les réutilise en validation.
 
-47
-00:03:32,486 --> 00:03:38,185
-Pour standardiser, je retire la moyenne
-et je divise par l’écart-type.
+55
+00:03:30,738 --> 00:03:34,770
+Concrètement, je centre chaque
+variable numérique sur sa moyenne
 
-48
-00:03:38,185 --> 00:03:41,519
-Pour chaque catégorie,
-je crée une colonne binaire.
+56
+00:03:34,770 --> 00:03:37,005
+et je divise par son écart-type.
 
-49
-00:03:42,429 --> 00:03:46,546
+57
+00:03:37,005 --> 00:03:40,495
+Les grandes unités pèsent
+ainsi moins sur les distances.
+
+58
+00:03:40,495 --> 00:03:45,811
+Pour les catégories, l’encodage one-hot
+évite de créer un ordre artificiel.
+
+59
+00:03:46,274 --> 00:03:49,949
 Pour explorer les profils,
 j’applique K-means
 
-50
-00:03:46,546 --> 00:03:50,793
+60
+00:03:49,949 --> 00:03:53,749
 à six mesures des ménages
 et du logement, sans la cible.
 
-51
-00:03:51,703 --> 00:03:56,863
-En non supervisé, on alterne
-attribution au centre le plus proche
+61
+00:03:54,386 --> 00:03:57,205
+C’est un apprentissage non supervisé.
 
-52
-00:03:56,863 --> 00:03:59,108
-et recalcul des centres.
+62
+00:03:57,205 --> 00:04:00,023
+Chaque commune rejoint
+le centre le plus proche.
 
-53
-00:03:59,108 --> 00:04:02,843
-Sur dix départs, je garde
-la plus faible inertie.
+63
+00:04:00,023 --> 00:04:04,573
+On recalcule ensuite chaque centre
+par une moyenne, puis on recommence.
 
-54
-00:04:03,753 --> 00:04:08,426
-Je représente les trois groupes
-sur deux axes grâce à l’analyse
+64
+00:04:04,573 --> 00:04:08,976
+Sur dix initialisations, je conserve
+le résultat de plus faible inertie.
 
-55
-00:04:08,426 --> 00:04:10,537
-en composantes principales.
+65
+00:04:09,413 --> 00:04:13,264
+J’ai choisi trois groupes
+pour faciliter la lecture.
 
-56
-00:04:10,537 --> 00:04:14,342
-Ils restituent environ
-56 % de la variance.
+66
+00:04:13,264 --> 00:04:19,125
+Ici, l’analyse en composantes principales
+permet de les visualiser sur deux axes.
 
-57
-00:04:15,251 --> 00:04:19,067
-Le premier axe maximise la variance.
+67
+00:04:19,125 --> 00:04:22,809
+Ensemble, ils restituent un peu
+plus de la moitié de la variance.
 
-58
-00:04:19,067 --> 00:04:23,611
+68
+00:04:23,404 --> 00:04:27,035
+Le premier axe garde
+le plus de variance possible.
+
+69
+00:04:27,035 --> 00:04:30,962
 Le second fait de même
-perpendiculairement au premier.
+dans une direction perpendiculaire.
 
-59
-00:04:23,611 --> 00:04:26,536
-Je compare ensuite les groupes à la cible.
+70
+00:04:30,962 --> 00:04:33,622
+Je compare ensuite les profils à la cible,
 
-60
-00:04:27,446 --> 00:04:31,066
+71
+00:04:33,622 --> 00:04:37,485
+qui n’a servi ni à former
+ces groupes ni à calculer ces axes.
+
+72
+00:04:37,972 --> 00:04:41,212
 Le groupe B est le plus souvent équipé,
 
-61
-00:04:31,066 --> 00:04:35,670
+73
+00:04:41,212 --> 00:04:45,256
 malgré une population médiane
 inférieure au groupe A.
 
-62
-00:04:35,670 --> 00:04:38,306
+74
+00:04:45,256 --> 00:04:47,623
 Chaque groupe contient les deux réponses.
 
-63
-00:04:39,216 --> 00:04:45,218
+75
+00:04:48,133 --> 00:04:53,477
 Prédire toujours l’absence donnerait
 environ deux tiers de bonnes réponses,
 
-64
-00:04:45,218 --> 00:04:47,444
+76
+00:04:53,477 --> 00:04:55,467
 en manquant toutes les présences.
 
-65
-00:04:48,214 --> 00:04:53,138
-Le F1 combine précision et rappel.
+77
+00:04:55,888 --> 00:04:58,581
+J’ai choisi le F1.
 
-66
-00:04:53,138 --> 00:04:57,190
-Parmi mes présences annoncées,
-combien sont justes ?
+78
+00:04:58,581 --> 00:05:01,563
+Il combine la précision et le rappel.
 
-67
-00:04:57,190 --> 00:05:00,869
-C’est la précision.
-Parmi les présences réelles,
+79
+00:05:01,563 --> 00:05:05,813
+La précision, c’est la part de mes annonces
+de présence qui sont justes.
 
-68
-00:05:00,869 --> 00:05:04,404
-combien ai-je retrouvées ?
-C’est le rappel.
+80
+00:05:05,813 --> 00:05:09,289
+Le rappel, c’est la part
+des présences réelles que je retrouve.
 
-69
-00:05:05,174 --> 00:05:10,021
+81
+00:05:09,648 --> 00:05:13,909
 Cette moyenne harmonique pénalise
 le critère le plus faible.
 
-70
-00:05:10,021 --> 00:05:14,371
+82
+00:05:13,909 --> 00:05:17,810
 Je fixe le même seuil de 0,50 pour tous.
 
-71
-00:05:15,325 --> 00:05:22,137
+83
+00:05:18,408 --> 00:05:24,416
 Ma référence est une régression logistique
 régularisée, avec la population seule.
 
-72
-00:05:22,137 --> 00:05:26,413
+84
+00:05:24,416 --> 00:05:28,160
 J’essaie ensuite la même méthode
 avec les douze variables.
 
-73
-00:05:26,413 --> 00:05:31,117
+85
+00:05:28,160 --> 00:05:32,374
 Enfin, le degré deux ajoute
 des carrés et des interactions.
 
-74
-00:05:31,928 --> 00:05:37,512
-La sigmoïde transforme la combinaison
-des variables en score.
+86
+00:05:32,916 --> 00:05:36,440
+La logistique combine les variables
+avec des coefficients,
 
-75
-00:05:37,512 --> 00:05:41,758
-J’ajuste les coefficients
-avec une perte logarithmique
+87
+00:05:36,440 --> 00:05:40,320
+puis une sigmoïde donne
+un score entre zéro et un.
 
-76
-00:05:41,758 --> 00:05:44,544
-et une pénalité L2.
+88
+00:05:40,320 --> 00:05:45,470
+L’apprentissage minimise une perte
+logarithmique avec une pénalité L2.
 
-77
-00:05:44,544 --> 00:05:48,653
-Plus C est petit, plus les grands
-coefficients sont pénalisés.
+89
+00:05:45,470 --> 00:05:47,723
+Elle limite les grands coefficients.
 
-78
-00:05:49,492 --> 00:05:53,383
+90
+00:05:47,723 --> 00:05:51,412
+Plus le paramètre C est petit,
+plus cette contrainte est forte.
+
+91
+00:05:51,841 --> 00:05:55,259
 J’ai aussi testé trois manières
 de combiner des modèles.
 
-79
-00:05:53,383 --> 00:05:57,790
+92
+00:05:55,259 --> 00:05:59,139
 La forêt fait la moyenne
 des scores de cent vingt arbres.
 
-80
-00:05:57,790 --> 00:06:01,991
+93
+00:05:59,139 --> 00:06:02,834
 Le boosting ajoute
 des corrections successives.
 
-81
-00:06:01,991 --> 00:06:06,531
+94
+00:06:02,834 --> 00:06:06,923
 Et le stacking apprend à combiner
 les scores de trois modèles.
 
-82
-00:06:07,236 --> 00:06:13,717
-Pour le stacking, une logistique finale
-combine les trois scores hors pli.
+95
+00:06:07,285 --> 00:06:11,190
+Pour ce dernier, la régression
+logistique finale reçoit
 
-83
-00:06:13,717 --> 00:06:17,401
-Chaque commune reçoit
-des scores produits sans elle.
+96
+00:06:11,190 --> 00:06:16,058
+les scores d’une logistique, d’une forêt
+et d’un boosting. Pour chaque commune,
 
-84
-00:06:18,311 --> 00:06:21,276
-La forêt utilise le bagging.
+97
+00:06:16,058 --> 00:06:19,814
+ces scores ont été produits par des modèles
+qui n’avaient pas appris sur elle.
 
-85
-00:06:21,276 --> 00:06:25,055
+98
+00:06:20,377 --> 00:06:23,788
+Un arbre sépare les communes
+par une suite de questions.
+
+99
+00:06:23,788 --> 00:06:26,645
+Dans la forêt, j’utilise le bagging.
+
+100
+00:06:26,645 --> 00:06:29,879
 Chaque arbre apprend
 sur un tirage avec remise
 
-86
-00:06:25,055 --> 00:06:29,711
-et choisit ses séparations parmi
-des variables tirées au hasard.
+101
+00:06:29,879 --> 00:06:33,752
+et n’examine qu’une partie
+des variables à chaque séparation.
 
-87
-00:06:29,711 --> 00:06:33,089
-Cette diversité réduit
-souvent la variance.
+102
+00:06:33,752 --> 00:06:36,586
+Cette diversité aide
+à réduire la variance.
 
-88
-00:06:33,999 --> 00:06:38,480
-Le boosting par gradient corrige
-progressivement les erreurs.
+103
+00:06:37,181 --> 00:06:39,265
+Dans le boosting par gradient,
 
-89
-00:06:38,480 --> 00:06:41,461
-Le taux règle la taille des corrections.
+104
+00:06:39,265 --> 00:06:42,855
+chaque nouvel arbre cherche
+à réduire la perte de l’ensemble.
 
-90
-00:06:41,461 --> 00:06:45,066
-Les histogrammes facilitent
-la recherche des coupures.
+105
+00:06:42,855 --> 00:06:46,833
+Le taux d’apprentissage règle
+la taille de sa contribution.
 
-91
-00:06:46,236 --> 00:06:50,623
+106
+00:06:46,833 --> 00:06:49,296
+J’utilise la version par histogrammes,
+
+107
+00:06:49,296 --> 00:06:52,328
+qui regroupe les valeurs en intervalles
+pour chercher les coupures.
+
+108
+00:06:52,982 --> 00:06:56,901
 Je sépare le choix des réglages
 de leur évaluation par validation
 
-92
-00:06:50,623 --> 00:06:56,646
+109
+00:06:56,901 --> 00:07:02,289
 croisée imbriquée, avec cinq plis
 externes communs à tous les modèles.
 
-93
-00:06:57,416 --> 00:07:01,048
+110
+00:07:02,713 --> 00:07:06,656
 Je réserve un pli pour évaluer.
+Dans les quatre autres,
 
-94
-00:07:01,048 --> 00:07:05,782
-Sur les quatre autres, je règle
-par validation à trois plis,
+111
+00:07:06,656 --> 00:07:10,599
+je compare les réglages
+par validation croisée à trois plis.
 
-95
-00:07:05,782 --> 00:07:08,854
-puis je réentraîne avant d’évaluer.
+112
+00:07:10,599 --> 00:07:13,765
+Je réentraîne ensuite le modèle
+sur les quatre plis,
 
-96
-00:07:09,764 --> 00:07:15,594
-La stratification conserve
-environ 34,5 % de présences
+113
+00:07:13,765 --> 00:07:15,814
+avant de le noter sur le cinquième.
 
-97
-00:07:15,594 --> 00:07:20,946
-dans chaque pli. En cinq tours,
-chaque commune est évaluée une fois.
+114
+00:07:16,380 --> 00:07:17,989
+Les plis sont stratifiés.
 
-98
-00:07:21,856 --> 00:07:28,938
+115
+00:07:17,989 --> 00:07:22,197
+Chacun garde environ 34,5 %
+de communes équipées.
+
+116
+00:07:22,197 --> 00:07:25,329
+Je répète cinq fois l’évaluation externe.
+
+117
+00:07:25,329 --> 00:07:29,348
+Chacune des communes est évaluée
+une seule fois, hors de son entraînement.
+
+118
+00:07:29,803 --> 00:07:36,085
 Pour rééquilibrer, je répète des communes
 équipées jusqu’à égalité des classes.
 
-99
-00:07:28,938 --> 00:07:34,167
+119
+00:07:36,085 --> 00:07:40,788
 Ce suréchantillonnage se fait uniquement
 dans l’entraînement, après séparation.
 
-100
-00:07:35,077 --> 00:07:40,122
-Le sous-échantillonnage retire
-des exemples majoritaires.
+120
+00:07:41,418 --> 00:07:45,949
+Dans le second carnet, j’ai aussi
+essayé le sous-échantillonnage,
 
-101
-00:07:40,122 --> 00:07:44,814
-Les deux méthodes donnent presque
-le même F1 sur la logistique.
+121
+00:07:45,949 --> 00:07:49,144
+qui retire des exemples
+de la classe majoritaire.
 
-102
-00:07:44,814 --> 00:07:47,376
-Je préfère conserver toutes les communes.
+122
+00:07:49,144 --> 00:07:53,764
+Sur la logistique, les deux stratégies
+donnent des F1 presque identiques.
 
-103
-00:07:48,546 --> 00:07:51,716
+123
+00:07:53,764 --> 00:07:58,371
+J’ai gardé le suréchantillonnage pour
+conserver toutes les communes d’origine.
+
+124
+00:07:59,017 --> 00:08:01,843
 J’ai retiré séparément le revenu,
 
-104
-00:07:51,716 --> 00:07:55,739
+125
+00:08:01,843 --> 00:08:05,354
 l’emploi et l’aire d’attraction.
 
-105
-00:07:55,739 --> 00:08:01,535
+126
+00:08:05,354 --> 00:08:10,530
 L’emploi coûte le plus lorsqu’on le retire,
 environ un tiers de point de F1.
 
-106
-00:08:02,490 --> 00:08:05,613
+127
+00:08:11,128 --> 00:08:13,826
 Un essai a clairement moins bien marché.
 
-107
-00:08:05,613 --> 00:08:09,831
+128
+00:08:13,826 --> 00:08:17,572
 J’ai remplacé les dix variables numériques
 par deux composantes principales,
 
-108
-00:08:09,831 --> 00:08:14,245
+129
+00:08:17,572 --> 00:08:21,492
 en gardant les catégories.
 Le F1 de la logistique chute
 
-109
-00:08:14,245 --> 00:08:19,074
+130
+00:08:21,492 --> 00:08:25,793
 de 0,778 à 0,636.
 
-110
-00:08:19,763 --> 00:08:23,854
-Cette seconde ACP est
-réapprise dans chaque pli.
+131
+00:08:26,133 --> 00:08:30,402
+C’est une autre projection que celle
+utilisée pour visualiser les groupes.
 
-111
-00:08:23,854 --> 00:08:25,959
-Conserver la variance
+132
+00:08:30,402 --> 00:08:33,835
+Ici, les axes sont réappris
+dans chaque pli.
 
-112
-00:08:25,959 --> 00:08:30,217
-ne garantit pas de conserver
-les informations utiles pour prédire.
+133
+00:08:33,835 --> 00:08:37,275
+Préserver des directions
+de forte variance ne garantit pas
 
-113
-00:08:30,987 --> 00:08:36,977
+134
+00:08:37,275 --> 00:08:41,022
+qu’on conserve l’information utile
+pour séparer les deux classes.
+
+135
+00:08:41,373 --> 00:08:46,737
 En revanche, le suréchantillonnage fait
 passer le rappel de la logistique de 69
 
-114
-00:08:36,977 --> 00:08:40,744
+136
+00:08:46,737 --> 00:08:50,119
 à 78 %, au prix d’une
 précision plus faible.
 
-115
-00:08:41,696 --> 00:08:44,895
+137
+00:08:50,715 --> 00:08:53,569
 Pour vérifier si le modèle
 apprend trop par cœur,
 
-116
-00:08:44,895 --> 00:08:47,789
+138
+00:08:53,569 --> 00:08:56,075
 je trace ses courbes d’apprentissage.
 
-117
-00:08:47,789 --> 00:08:50,794
+139
+00:08:56,075 --> 00:08:58,755
 Sur 2 232 communes,
 
-118
-00:08:50,794 --> 00:08:54,754
+140
+00:08:58,755 --> 00:09:02,213
 le boosting de référence est
 presque parfait à l’entraînement.
 
-119
-00:08:54,754 --> 00:09:00,545
+141
+00:09:02,213 --> 00:09:07,391
 Son F1 en validation n’est que de 0,779.
 
-120
-00:09:01,215 --> 00:09:06,773
+142
+00:09:07,728 --> 00:09:12,651
 Avec davantage de données, l’écart
 passe de vingt-deux à quatre points.
 
-121
-00:09:06,773 --> 00:09:09,505
+143
+00:09:12,651 --> 00:09:15,081
 Le surapprentissage devient moins marqué.
 
-122
-00:09:10,415 --> 00:09:16,739
-Deux courbes proches mais basses
-peuvent signaler du sous-apprentissage.
+144
+00:09:15,719 --> 00:09:18,736
+Deux courbes proches ne suffisent pas.
 
-123
-00:09:16,739 --> 00:09:20,087
-Une règle trop simple crée du biais.
+145
+00:09:18,736 --> 00:09:22,119
+Sur la logistique de référence,
+elles restent plus basses.
 
-124
-00:09:20,087 --> 00:09:24,616
-Une forte sensibilité aux exemples
-traduit une variance élevée.
+146
+00:09:22,119 --> 00:09:24,868
+Une frontière trop simple
+peut introduire du biais
 
-125
-00:09:25,557 --> 00:09:31,384
+147
+00:09:24,868 --> 00:09:27,427
+et conduire au sous-apprentissage.
+
+148
+00:09:27,427 --> 00:09:31,807
+Un modèle trop sensible à l’échantillon
+risque, lui, d’avoir une forte variance.
+
+149
+00:09:32,333 --> 00:09:37,563
 En validation,
 la population seule atteint 0,753.
 
-126
-00:09:31,384 --> 00:09:36,563
+150
+00:09:37,563 --> 00:09:42,202
 La logistique enrichie monte à 0,778.
 
-127
-00:09:36,563 --> 00:09:41,100
+151
+00:09:42,202 --> 00:09:46,335
 Le meilleur F1 moyen est
 celui du boosting équilibré,
 
-128
-00:09:41,100 --> 00:09:43,592
+152
+00:09:46,335 --> 00:09:48,616
 à 0,798.
 
-129
-00:09:44,511 --> 00:09:51,392
-L’avance sur la logistique équilibrée
-reste inférieure à trois dixièmes de point.
+153
+00:09:49,174 --> 00:09:53,186
+Son avance sur la logistique
+équilibrée reste cependant inférieure
 
-130
-00:09:51,392 --> 00:09:55,023
-C’est peu face
-à la dispersion entre les plis.
+154
+00:09:53,186 --> 00:09:56,986
+à trois dixièmes de point.
+Regardez les cinq points.
 
-131
-00:09:55,933 --> 00:09:59,083
+155
+00:09:56,986 --> 00:10:00,892
+La dispersion entre les plis
+est plus grande que cet écart.
+
+156
+00:10:00,892 --> 00:10:03,603
+Je garde la règle
+que j’avais fixée pour choisir.
+
+157
+00:10:04,267 --> 00:10:07,008
 Je relance la grille
 sur tout le développement.
 
-132
-00:09:59,083 --> 00:10:03,412
+158
+00:10:07,008 --> 00:10:10,881
 Chaque ligne du graphique
 en coordonnées parallèles relie
 
-133
-00:10:03,412 --> 00:10:08,233
+159
+00:10:10,881 --> 00:10:15,201
 quatre hyperparamètres au F1
 moyen des trois plis internes.
 
-134
-00:10:09,082 --> 00:10:13,660
+160
+00:10:15,751 --> 00:10:19,838
 Sur les seize réglages,
 je retiens cent cinquante étapes,
 
-135
-00:10:13,660 --> 00:10:16,248
+161
+00:10:19,838 --> 00:10:22,148
 un taux de 0,12,
 
-136
-00:10:16,248 --> 00:10:21,504
+162
+00:10:22,148 --> 00:10:26,764
 sept feuilles au maximum et au moins
 vingt observations par feuille.
 
-137
-00:10:21,504 --> 00:10:25,306
+163
+00:10:26,764 --> 00:10:30,171
 Je réentraîne alors sur toutes
 les communes de développement.
 
-138
-00:10:26,166 --> 00:10:28,348
+164
+00:10:30,752 --> 00:10:35,549
 Sur les prédictions hors pli,
+j’ai regardé ce que change le seuil.
 
-139
-00:10:28,348 --> 00:10:33,190
-relever le seuil améliore la précision
-mais réduit le rappel.
+165
+00:10:35,549 --> 00:10:40,706
+Passer de 0,35 à 0,65
+fait monter la précision,
 
-140
-00:10:33,190 --> 00:10:38,013
-Cette courbe montre le compromis.
-Je garde 0,50.
+166
+00:10:40,706 --> 00:10:44,877
+mais le rappel baisse.
+Je conserve le seuil commun de 0,50.
 
-141
-00:10:38,783 --> 00:10:44,042
-La courbe ROC compare le rappel
-au taux de faux positifs.
+167
+00:10:44,877 --> 00:10:47,541
+La courbe précision-rappel
+montre ce compromis.
 
-142
-00:10:44,042 --> 00:10:50,335
-Son aire de 0,922 mesure la qualité
-du classement sur tous les seuils.
+168
+00:10:48,052 --> 00:10:52,614
+La courbe ROC met le rappel
+en regard du taux de faux positifs.
 
-143
-00:10:51,536 --> 00:10:54,957
+169
+00:10:52,614 --> 00:10:57,269
+L’aire sous cette courbe
+vaut environ 0,922.
+
+170
+00:10:57,269 --> 00:11:00,992
+Elle mesure la qualité du classement
+sur l’ensemble des seuils.
+
+171
+00:11:00,992 --> 00:11:03,549
+Elle ne donne pas le pourcentage
+de réponses correctes.
+
+172
+00:11:04,298 --> 00:11:07,335
 J’ouvre maintenant le test dans l’Ouest.
 
-144
-00:10:54,957 --> 00:10:59,586
+173
+00:11:07,335 --> 00:11:11,552
 Le F1 passe de 0,803
 
-145
-00:10:59,586 --> 00:11:06,248
+174
+00:11:11,552 --> 00:11:17,541
 avec la population seule à 0,824
 avec la logistique enrichie.
 
-146
-00:11:06,248 --> 00:11:10,813
+175
+00:11:17,541 --> 00:11:21,710
 Le boosting équilibré atteint 0,835.
 
-147
-00:11:11,389 --> 00:11:13,460
+176
+00:11:22,017 --> 00:11:23,805
 Le classement change aussi.
 
-148
-00:11:13,460 --> 00:11:18,684
+177
+00:11:23,805 --> 00:11:28,432
 La forêt arrive cette fois
 en tête, à 0,839.
 
-149
-00:11:18,684 --> 00:11:21,702
+178
+00:11:28,432 --> 00:11:31,071
 Je garde le modèle choisi en validation.
 
-150
-00:11:21,702 --> 00:11:25,552
+179
+00:11:31,071 --> 00:11:34,550
 Si j’en changeais à ce stade,
 le test ne serait plus indépendant.
 
-151
-00:11:26,398 --> 00:11:29,728
-Voici les dix variantes
-sur les mêmes données.
+180
+00:11:35,128 --> 00:11:40,354
+Voici les dix variantes, évaluées sur les
+mêmes communes avec les mêmes métriques.
 
-152
-00:11:29,728 --> 00:11:33,082
-La forêt obtient une meilleure exactitude,
+181
+00:11:40,354 --> 00:11:43,832
+L’exactitude, c’est la proportion
+de réponses correctes.
 
-153
-00:11:33,082 --> 00:11:37,455
-mais le boosting équilibré retrouve
-davantage de communes équipées.
+182
+00:11:43,832 --> 00:11:47,310
+La forêt en obtient davantage.
+En revanche,
 
-154
-00:11:38,365 --> 00:11:42,974
+183
+00:11:47,310 --> 00:11:50,937
+le boosting équilibré retrouve
+une plus grande part des communes équipées.
+
+184
+00:11:51,399 --> 00:11:55,505
 Sur la ligne des 2 944 présences réelles,
 
-155
-00:11:42,974 --> 00:11:47,843
+185
+00:11:55,505 --> 00:11:59,850
 le modèle en retrouve
 2 604 et en manque 340.
 
-156
-00:11:48,532 --> 00:11:53,114
+186
+00:12:00,257 --> 00:12:04,276
 Ça donne un rappel de 88,5 %.
 
-157
-00:11:53,114 --> 00:11:57,504
+187
+00:12:04,276 --> 00:12:08,123
 Mais il annonce aussi
 688 présences à tort.
 
-158
-00:11:57,504 --> 00:12:00,087
+188
+00:12:08,123 --> 00:12:10,432
 Parmi toutes les présences annoncées,
 
-159
-00:12:00,087 --> 00:12:04,406
+189
+00:12:10,432 --> 00:12:14,228
 environ 79 % sont justes.
 C’est la précision.
 
-160
-00:12:05,256 --> 00:12:08,171
+190
+00:12:14,732 --> 00:12:17,347
 Par rapport à la population seule,
 
-161
-00:12:08,171 --> 00:12:12,488
+191
+00:12:17,347 --> 00:12:21,143
 je retrouve donc 371 présences de plus.
 
-162
-00:12:12,488 --> 00:12:17,779
+192
+00:12:21,143 --> 00:12:25,901
 En contrepartie, je produis 306
 fausses alertes supplémentaires.
 
-163
-00:12:18,365 --> 00:12:22,199
+193
+00:12:26,212 --> 00:12:29,614
 Au total, ça fait 65 erreurs en moins.
 
-164
-00:12:22,199 --> 00:12:26,879
+194
+00:12:29,614 --> 00:12:33,781
 Ce qui change le plus, finalement,
 c’est la nature des erreurs.
 
-165
-00:12:28,067 --> 00:12:30,906
+195
+00:12:34,532 --> 00:12:37,074
 Entre 801 et 1 000 habitants,
 
-166
-00:12:30,906 --> 00:12:36,257
+196
+00:12:37,074 --> 00:12:41,789
 le taux d’erreur passe de 46 à 37 %.
 
-167
-00:12:36,257 --> 00:12:39,184
+197
+00:12:41,789 --> 00:12:44,419
 Plus d’une commune
 sur trois reste mal classée.
 
-168
-00:12:40,094 --> 00:12:43,232
+198
+00:12:44,929 --> 00:12:47,652
 Le F1 varie selon les régions.
 
-169
-00:12:43,232 --> 00:12:47,431
+199
+00:12:47,652 --> 00:12:51,395
 Il atteint 0,785 en Normandie
 
-170
-00:12:47,431 --> 00:12:51,090
+200
+00:12:51,395 --> 00:12:54,666
 et 0,874 dans les Pays de la Loire.
 
-171
-00:12:52,000 --> 00:12:56,223
-Quand je mélange les populations
-sans réentraîner le modèle,
+201
+00:12:55,285 --> 00:12:57,565
+La population reste centrale.
 
-172
-00:12:56,223 --> 00:13:00,224
-le F1 perd plus de trente points.
+202
+00:12:57,565 --> 00:13:00,429
+Quand je mélange ses valeurs
+entre les communes du test,
 
-173
-00:13:00,224 --> 00:13:03,823
-Cette permutation montre
-sa dépendance à la population.
+203
+00:13:00,429 --> 00:13:05,859
+sans réentraîner le modèle, le F1 perd
+en moyenne plus de trente points.
 
-174
-00:13:05,043 --> 00:13:07,125
+204
+00:13:05,859 --> 00:13:09,368
+Cette expérience mesure la dépendance
+du modèle à cette variable.
+
+205
+00:13:10,099 --> 00:13:11,891
 Revenons à nos deux communes.
 
-175
-00:13:07,125 --> 00:13:11,912
+206
+00:13:11,891 --> 00:13:16,107
 À La Vernelle, le modèle
 annonce une présence, à tort.
 
-176
-00:13:11,912 --> 00:13:15,396
+207
+00:13:16,107 --> 00:13:19,156
 À Mittainvilliers-Vérigny,
 c’est l’inverse.
 
-177
-00:13:15,396 --> 00:13:18,895
+208
+00:13:19,156 --> 00:13:22,308
 La boulangerie est bien là,
 et le modèle la manque.
 
-178
-00:13:19,931 --> 00:13:25,624
+209
+00:13:22,974 --> 00:13:28,035
 J’ai choisi deux villages mal classés,
 proches de huit cents habitants.
 
-179
-00:13:25,624 --> 00:13:29,599
+210
+00:13:28,035 --> 00:13:31,494
 Le premier compte davantage
 d’emplois par habitant.
 
-180
-00:13:29,599 --> 00:13:32,051
+211
+00:13:31,494 --> 00:13:33,682
 Ici, la tendance moyenne s’inverse.
 
-181
-00:13:32,961 --> 00:13:36,719
-La population donne
-une première indication.
+212
+00:13:34,293 --> 00:13:38,812
+Ce que je retiens, c’est que la population
+donne une première indication.
 
-182
-00:13:36,719 --> 00:13:42,991
-L’emploi et le logement aident
-à départager les bourgs intermédiaires.
+213
+00:13:38,812 --> 00:13:44,624
+L’emploi et le logement aident à départager
+les bourgs de taille intermédiaire.
 
-183
-00:13:42,991 --> 00:13:49,034
-Cet inventaire de 2025 ne permet pas
-de prédire la rentabilité d’une ouverture.
+214
+00:13:44,624 --> 00:13:47,572
+Je décris un inventaire de 2025.
 
-184
-00:13:49,804 --> 00:13:54,015
+215
+00:13:47,572 --> 00:13:50,971
+Je ne peux pas en déduire
+où ouvrir une boulangerie rentable.
+
+216
+00:13:51,329 --> 00:13:55,031
 Je referais cette expérience
 sur un autre territoire.
 
-185
-00:13:54,015 --> 00:13:58,230
+217
+00:13:55,031 --> 00:13:58,820
 Merci pour votre attention.
 Je suis prêt à répondre à vos questions.
