@@ -57,7 +57,10 @@ window.installerPrompteur = function (api) {
   const get = id => vue.querySelector('#mp-' + id)
   const copie = get('copy'), panel = get('panel'), curseur = get('seek'), menu = get('part')
   const options = get('rate'), avis = get('notice')
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const piste = Defilement.piste(panel,copie,()=>{
+    const guide=vue.querySelector('.mp-guide').getBoundingClientRect()
+    return guide.y+guide.height/2
+  })
   const temps = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0')
   const borne = (n,min,max) => Math.min(max,Math.max(min,n))
   const stockage = 'prompteur-mac-' + api.theme
@@ -66,7 +69,7 @@ window.installerPrompteur = function (api) {
   let taille = borne(Number(prefs.taille)||Math.round(borne(innerWidth/27,32,66)),24,94)
   let avance = borne(Number(prefs.avance)||0,-3,3)
   let mots = [], passages = [], duree = 0, index = -1, passage = -1, seconde = -1
-  let manuel = false, cible = 0, boucle = 0, dernier = 0, ancienEcran = false
+  let manuel = false, boucle = 0, ancienEcran = false
   let temporisation, eteint = false, clavier = false, veille, demandeVeille=false
   const vitesse = api.vitesse
   if (vitesse) {
@@ -126,12 +129,10 @@ window.installerPrompteur = function (api) {
     manuel = false
     get('resume').hidden = true
   }
-  function centrer(saut) {
-    if (index<0 || !vue.open || manuel) return
-    const rect = mots[index].node.getBoundingClientRect()
-    const ligne = vue.querySelector('.mp-guide').getBoundingClientRect()
-    cible = panel.scrollTop + rect.y + rect.height/2 - ligne.y - ligne.height/2
-    if (saut || reduced.matches || Math.abs(cible-panel.scrollTop)>panel.clientHeight*.55) panel.scrollTop=cible
+  function mesurer() {
+    if (!vue.open) return
+    piste.mesurer(mots)
+    suivre(true)
   }
   function suivre(saut=false) {
     const t = film.currentTime || 0
@@ -146,12 +147,12 @@ window.installerPrompteur = function (api) {
     const instant=t+avance
     const entree=passages[chercher(passages,instant)].premier
     const j=chercher(mots,Math.max(instant,entree??0))
-    if (index!==j || saut) {
+    if (index!==j) {
       if(index>=0) mots[index].node.removeAttribute('aria-current')
       index=j
       mots[j].node.setAttribute('aria-current','true')
-      centrer(saut)
     }
+    if (!manuel) piste.placer(instant,index,saut)
     if(seconde!==Math.floor(t)||saut||film.ended) {
       seconde=Math.floor(t)
       get('time').textContent=temps(film.ended?Math.round(duree):t)
@@ -169,6 +170,7 @@ window.installerPrompteur = function (api) {
     suivre(true)
   }
   function regler(enregistrer=false) {
+    const changement=copie.style.fontSize!==taille+'px'
     copie.style.fontSize=taille+'px'
     get('smaller').disabled=taille<=24
     get('larger').disabled=taille>=94
@@ -178,6 +180,7 @@ window.installerPrompteur = function (api) {
     if(enregistrer) {
       try { localStorage.setItem(stockage, JSON.stringify({taille,avance})) } catch {}
     }
+    if (changement || !enregistrer) mesurer()
     recaler()
   }
   function changerTaille(delta) {
@@ -197,7 +200,7 @@ window.installerPrompteur = function (api) {
   function lire() {
     if (eteint) masquer()
     if (film.ended) aller(0)
-    if (film.paused) recaler()
+    if (film.paused && manuel) recaler()
     api.lire()
   }
   function etat() {
@@ -247,14 +250,9 @@ window.installerPrompteur = function (api) {
     get('tel').classList.toggle('mp-ok',lie)
     bouton('tel',lie?'Téléphone relié':'Synchroniser le téléphone','phone',lie?'Téléphone relié':'Téléphone')
   }
-  function raf(now) {
+  function raf() {
     if (!vue.open) return
-    if (!film.paused) suivre()
-    if (!manuel && Math.abs(cible-panel.scrollTop)>1) {
-      const reste=cible-panel.scrollTop
-      panel.scrollTop+=Math.abs(reste)<4 ? reste : reste*Math.min(1,(now-dernier)/60)
-    }
-    dernier=now
+    if (!film.paused && !film.seeking) suivre()
     if (ancienEcran && (!api.ecran() || api.ecran().closed)) projection()
     boucle=requestAnimationFrame(raf)
   }
@@ -288,6 +286,7 @@ window.installerPrompteur = function (api) {
   function quitter() {
     if(!vue.open) return
     if(document.fullscreenElement===document.documentElement) document.exitFullscreen().catch(()=>{})
+    piste.liberer()
     vue.close()
     veille?.release().catch(()=>{}); veille=null
     document.documentElement.classList.remove('mp-ouvert')
@@ -335,6 +334,7 @@ window.installerPrompteur = function (api) {
     if(raccourci(e.key.toLowerCase())) e.preventDefault()
   })
   function defiler() {
+    piste.liberer()
     manuel=true
     get('resume').hidden=false
   }
@@ -366,11 +366,11 @@ window.installerPrompteur = function (api) {
   }
   curseur.oninput=()=>aller(Number(curseur.value))
   new MutationObserver(telEtat).observe(tel,{childList:true,characterData:true,subtree:true})
-  new ResizeObserver(()=>{if(vue.open) centrer(true)}).observe(panel)
-  document.fonts.ready.then(()=>{if(vue.open) centrer(true)})
+  new ResizeObserver(mesurer).observe(panel)
+  document.fonts.ready.then(mesurer)
   for(const e of ['play','pause','ended','volumechange','ratechange','loadedmetadata','error']) film.addEventListener(e,etat)
   for(const e of ['seeking','seeked','ended']) film.addEventListener(e,recaler)
-  film.addEventListener('timeupdate',()=>{ if(vue.open && (film.paused || document.hidden)) suivre(true) })
+  film.addEventListener('timeupdate',()=>{ if (vue.open && (film.paused || document.hidden)) suivre() })
   film.addEventListener('play',()=>{ if(vue.open && eteint) masquer() })
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) { recaler();ecranActif() } })
   document.addEventListener('fullscreenchange',()=>{
