@@ -1,3 +1,4 @@
+import {chapitre} from './audio.mjs'
 import {video} from './video.mjs'
 import {films} from '../../work/films-ml.mjs'
 import {DurableObject} from 'cloudflare:workers'
@@ -7,6 +8,7 @@ export default {
  async fetch(req,env){
   const u=new URL(req.url)
   if(u.pathname==='/sante')return Response.json({service:'oral-ml',version:1})
+  if(/^\/cours\/\d+\.mp3$/.test(u.pathname)&&['GET','HEAD'].includes(req.method))return chapitre(req,env.ASSETS)
   const film=films[u.pathname]
   if(film)return video(req,env.ASSETS,film)
   if(u.pathname!=='/session')return env.ASSETS.fetch(req)

@@ -8,6 +8,10 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert')
  await p.goto(process.argv[2]||'file://'+process.cwd()+'/work/telephone/cours/index.html')
  await p.click('#play',{timeout:5000})
  await p.waitForFunction(()=>document.querySelector('audio').currentTime>.25,null,{timeout:10000})
+ await p.click('#next')
+ await p.waitForFunction(()=>document.querySelector('audio').currentTime>25,null,{timeout:8000})
+ await p.waitForTimeout(500)
+ assert(await p.evaluate(()=>document.querySelector('audio').currentTime>25))
  await p.click('#play')
  console.log(type.name(),await p.evaluate(()=>{let overflow=[]
  for(const c of C){chapter=c;for(const x of c.parts){
