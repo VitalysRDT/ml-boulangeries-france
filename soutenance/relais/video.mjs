@@ -30,34 +30,39 @@ export function video(req, assets, media) {
   const init={status:range?206:200,headers}
   if(req.method==='HEAD')return new Response(null,init)
   const {readable,writable}=new FixedLengthStream(longueur)
-  const writer=writable.getWriter()
   async function transmettre() {
     try {
       for(let pos=a;pos<=b;){
-        await writer.ready
-        const n=Math.floor(pos/bloc)
-        const offset=pos-n*bloc
-        const fin=Math.min(b-n*bloc,bloc-1)
+        const n=Math.floor(pos/bloc), taillePartie=Math.min(bloc,taille-n*bloc)
+        const offset=pos-n*bloc, fin=Math.min(b-n*bloc,taillePartie-1)
         const cible=new URL('/film/'+ref+'-'+n+'.bin',req.url)
         const part=await assets.fetch(cible.toString(),{headers:{Range:`bytes=${offset}-${fin}`}})
         if(!part.ok||!part.body)throw new Error('Partie indisponible')
-        const reader=part.body.getReader()
-        let saut=part.status===206?0:offset,reste=fin-offset+1
-        try{
-          while(reste>0){
-            const {done,value}=await reader.read()
-            if(done)throw new Error('Partie incomplète')
-            if(saut>=value.length){saut-=value.length;continue}
-            const bytes=value.subarray(saut, saut+reste)
-            await writer.write(bytes)
-            reste-=bytes.length
-            saut=0
-          }
-        }finally{await reader.cancel().catch(()=>{})}
+        if(part.status===206){
+          const attendu=`bytes ${offset}-${fin}/${taillePartie}`
+          if(part.headers.get('Content-Range')!==attendu)throw new Error('Plage vidéo inattendue')
+          await part.body.pipeTo(writable,{preventClose:true})
+        }else if(offset===0 && fin===taillePartie-1){
+          // Laisser le moteur transférer la partie entière sans réveiller le
+          // JavaScript pour chaque paquet, y compris sur une lecture complète.
+          await part.body.pipeTo(writable,{preventClose:true})
+        }else{
+          // Sur une recherche, seuls les deux bords de la plage peuvent être
+          // incomplets. Si le stockage ignore Range, lire au plus un bloc de 6 Mio.
+          const lecteur=part.body.getReader({mode:'byob'})
+          try {
+            const longueur=fin+1
+            const {value}=await lecteur.readAtLeast(longueur,new Uint8Array(longueur))
+            if(value?.byteLength!==longueur)throw new Error('Partie incomplète')
+            const writer=writable.getWriter()
+            try { await writer.write(value.subarray(offset)) }
+            finally { writer.releaseLock() }
+          } finally { await lecteur.cancel().catch(()=>{}) }
+        }
         pos=n*bloc+fin+1
       }
-      await writer.close()
-    }catch(error){await writer.abort(error).catch(()=>{})}
+      await writable.close()
+    }catch(error){await writable.abort(error).catch(()=>{})}
   }
   transmettre()
   return new Response(readable,init)
