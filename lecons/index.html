@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Du café aux boulangeries · Apprentissage automatique</title><link rel="stylesheet" href="style.css">
+<header><strong>◒ &nbsp; L’atelier ML</strong><span id="total"></span><button id="menu">☰ &nbsp; Chapitres</button><button id="exam">Jury · 60</button></header>
+<div id="layout"><aside><nav></nav></aside><main>
+<div id="meta"></div><h1></h1>
+<section><div id="step"></div><div id="scene"></div><div id="caption"></div></section>
+<audio preload="metadata"></audio>
+<input id="seek" type="range" min="0" step=".1" value="0" aria-label="Position dans le chapitre">
+<div id="controls"><button id="back" aria-label="Étape précédente">|◀</button><button id="play">▶ Écouter</button><button id="next" aria-label="Étape suivante">▶|</button><span id="time"></span><select aria-label="Vitesse"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></div>
+<div id="steps"></div><div id="notes"></div><article id="quiz"></article>
+<footer>Voix de synthèse · Gemini 3.8 Flash TTS / Orus<br><a href="https://vitalysrdt.github.io/ml-boulangeries-france/cours/#code/A04/9">Code intégral commenté ↗</a> · <a href="https://oral-ml.altorbe.com/studio/">Studio ↗</a></footer>
+</main></div>
+<dialog><button id="close">Fermer ×</button><small id="count"></small><h2 id="question"></h2><textarea placeholder="Réponds à voix haute ou écris ici avant de vérifier."></textarea><div id="answer"></div><button id="reveal">Voir le corrigé</button><button id="more">Question suivante →</button></dialog>
+<script src="data.js"></script><script src="app.js"></script></html>

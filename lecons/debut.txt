@@ -1,0 +1,16 @@
+@@ 00 0 Apprendre à partir d’exemples
+% 01 · 02 · 03
+## Un premier pari
+Imagine que tu tiens un café. Tu veux préparer assez de boissons pour demain. Lundi, dix clients sont venus et tu as servi douze cafés. Mardi, vingt clients, vingt-quatre cafés. Demain, tu attends quinze clients. Mets un instant la lecture en pause et tente un chiffre. Si tu proposes dix-huit, tu as déjà fait de l’apprentissage automatique à la main. Tu as repéré une relation dans deux exemples et tu l’as appliquée à une situation nouvelle.
+!eq 15 × 1,2 = 18 | Trois jours au café
+## Un modèle, c’est une règle
+Comment as-tu trouvé dix-huit ? Divise douze cafés par dix clients. Tu obtiens un virgule deux café par client. Multiplie maintenant quinze par ce nombre. C’est une règle de prédiction. Le nombre un virgule deux est un paramètre, une valeur que les exemples t’ont permis de fixer. Imagine qu’en réalité tu serves seize cafés. Tu en avais prévu deux de trop. La différence entre ce que tu prévois et ce que tu observes te permet de juger ta règle.
+!eq 18 − 16 = 2 | Erreur de prévision
+## Mesurer une erreur
+Pourquoi ne pas simplement faire la moyenne des erreurs ? Si tu prévois deux cafés de trop lundi et deux de moins mardi, tu obtiens zéro. Pourtant tu t’es trompé les deux jours. On peut prendre la valeur absolue de chaque erreur, donc oublier son signe, puis faire la moyenne. On obtient deux. On peut aussi élever chaque erreur au carré. On obtient quatre en moyenne, en cafés au carré. Cette deuxième méthode donne davantage de poids aux grosses erreurs.
+!eq (2² + (−2)²) / 2 = 4 | Erreur quadratique moyenne
+## Retrouver ou généraliser
+Tu pourrais aussi noter dans un carnet le nombre exact de cafés servis chaque jour. Sur les jours déjà vus, ce carnet serait parfait. Mais que répondrait-il pour quinze clients si tu n’as jamais vu ce cas ? C’est la différence entre mémoriser et généraliser. Pour vérifier que ta méthode se transfère à de nouveaux exemples, garde quelques jours de côté. Ne les regarde pas quand tu inventes ta règle. Compare aussi ta règle à une solution très simple, par exemple toujours servir la moyenne historique.
+## Une quantité ou une classe
+Changeons de question. Au lieu du nombre de cafés, tu demandes si tu vas manquer de tasses. Avec vingt tasses et dix-huit cafés servis en même temps, la réponse est non. Avec vingt-deux cafés, oui. Prédire une quantité, c’est une régression. Choisir entre oui et non, c’est une classification binaire. Si tu estimes que le risque de manquer est de trente pour cent, tu peux encore décider de prévoir une réserve. Le score et la décision sont deux choses différentes.
+!ex Si on prévoit le prix de vente d’une maison en euros, quelle tâche résout-on ? | On attend un nombre. | Une régression. Prédire si le prix dépasse un budget serait une classification.

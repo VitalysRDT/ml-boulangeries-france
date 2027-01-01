@@ -1,5 +1,7 @@
 # Apprentissage automatique · Le projet des boulangeries
 
+[Écouter le cours animé et réviser le jury](https://oral-ml.altorbe.com/cours/) · [Production et copie autonome](lecons/README.md)
+
 [60 questions expliquées](https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/questions.html) · [Prompteur autonome](https://oral-ml.altorbe.com/) · [Jumelage du téléphone](soutenance/relais/README.md)
 
 [Commencer le cours](https://vitalysrdt.github.io/ml-boulangeries-france/cours/) · [Code commenté](https://vitalysrdt.github.io/ml-boulangeries-france/cours/#code/A09/11) · [Vidéos 3D](https://vitalysrdt.github.io/ml-boulangeries-france/cours/#films/commune) · [Fiches et TP](https://vitalysrdt.github.io/ml-boulangeries-france/cours/#ressources)
