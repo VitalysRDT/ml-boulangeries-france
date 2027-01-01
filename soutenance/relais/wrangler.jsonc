@@ -7,6 +7,6 @@
  "routes": [{"pattern":"oral-ml.altorbe.com","custom_domain":true}],
  "durable_objects":{"bindings":[{"name":"SALLES","class_name":"Seance"}]},
  "migrations":[{"tag":"v1","new_sqlite_classes":["Seance"]}],
- "assets":{"directory":"../../work/telephone","binding":"ASSETS","run_worker_first":["/session","/sante"]},
+ "assets":{"directory":"../../work/telephone","binding":"ASSETS","run_worker_first":["/session","/sante","/studio/quatorze.mp4","/studio/court.mp4","/studio/oral.mp4","/studio/integral.mp4","/studio/defense.mp4","/studio/calme.mp4"]},
  "observability":{"enabled":true,"head_sampling_rate":0.05,"traces":{"enabled":true,"head_sampling_rate":0.01}}
 }

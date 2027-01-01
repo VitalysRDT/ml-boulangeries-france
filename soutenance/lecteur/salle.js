@@ -8,6 +8,10 @@ const heure=(s,arrondi=false)=>{let n=arrondi?Math.round(s):Math.floor(s);return
 const active=(el,b)=>el.setAttribute('aria-pressed',String(b))
 const icone=(id,nom)=>$(id).querySelector('use').setAttribute('href','#'+nom)
 const lien=new URL(location.href)
+if(lien.pathname==='/studio/'&&!lien.search){
+ lien.searchParams.set('mac','1')
+ history.replaceState(null,'',lien)
+}
 let synchronise=false,deltaTexte=0
 let version,partie,chap=-1,scene=-1,instant=-1,mot=-1,question=0,mode='plan',repetition=false,cc=false,ancienSon=false
 let prochain=0,masque,decompte,raf=0

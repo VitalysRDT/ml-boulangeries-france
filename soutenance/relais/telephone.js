@@ -38,7 +38,7 @@ function choisir(v){
  version=Object.hasOwn(D.versions,v)?v:'quatorze';montage=D.versions[version]
  $('version').value=version;save('v14',version)
  if($('studio')){
-  const base=location.hostname==='oral-ml.altorbe.com'?'https://vitalysrdt.github.io/ml-boulangeries-france/cours/soutenance/':'index.html'
+  const base=location.hostname==='oral-ml.altorbe.com'?'/studio/':'index.html'
   $('studio').href=base+'?mac=1&v='+version
  }
  $('texte').replaceChildren();$('chapitres').replaceChildren()

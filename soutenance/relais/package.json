@@ -8,8 +8,8 @@
   "private": true,
   "scripts": {
     "test": "node --test defilement.test.mjs",
-    "build": "cd ../.. && node soutenance/relais/compiler.cjs",
-    "check": "wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "build": "cd ../.. && node soutenance/relais/compiler.cjs && node soutenance/relais/studio.cjs",
+    "check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
   }
 }

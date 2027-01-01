@@ -1,3 +1,5 @@
+import {video} from './video.mjs'
+import {films} from '../../work/films-ml.mjs'
 import {DurableObject} from 'cloudflare:workers'
 const versions=['court','oral','integral','defense','calme','quatorze']
 const refus=(status=403)=>new Response(null,{status})
@@ -5,6 +7,8 @@ export default {
  async fetch(req,env){
   const u=new URL(req.url)
   if(u.pathname==='/sante')return Response.json({service:'oral-ml',version:1})
+  const film=films[u.pathname]
+  if(film)return video(req,env.ASSETS,film)
   if(u.pathname!=='/session')return env.ASSETS.fetch(req)
   if(req.headers.get('Upgrade')?.toLowerCase()!=='websocket')return refus(426)
   const origine=req.headers.get('Origin')

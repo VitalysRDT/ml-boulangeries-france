@@ -15,6 +15,12 @@ En lecture autonome, choisir la durée et le point de départ sous « Aa », pui
 
 Les textes et les temps de chaque mot sont publics comme le film. La clé de séance est générée dans le navigateur. Elle est transmise dans le fragment du lien de jumelage et lors de la négociation WebSocket. Le QR est dessiné localement. Le service ne reçoit ni son, ni image de la caméra, ni enregistrement vocal. Un objet par séance transmet les commandes et l’état du lecteur sans écrire de fichier ou de ligne en base. Le fonctionnement à distance exige Internet au moment du jumelage. Le mode autonome reste utilisable après une première ouverture complète en ligne, si le navigateur a conservé le cache.
 
+## Publication sur Altorbe
+
+Le studio est servi directement à [oral-ml.altorbe.com/studio/](https://oral-ml.altorbe.com/studio/). La page d’accueil du domaine reste le prompteur du téléphone. La copie du studio sur GitHub Pages reste disponible indépendamment.
+
+Le dossier `web` de la publication doit être complet avant de construire le studio. Le script vérifie les durées des six montages avec FFprobe et copie exclusivement les fichiers publics énumérés dans `studio-fichiers.txt`. Les MP4 sont servis par plages depuis des parties de 6 Mio. Le serveur reconstruit les réponses à la demande sans réencoder les films.
+
 ## Construction et contrôles
 
 Installer les dépendances de la branche cours puis lancer depuis la racine du dépôt.
@@ -23,6 +29,7 @@ Installer les dépendances de la branche cours puis lancer depuis la racine du d
 npm ci --prefix soutenance/relais
 python soutenance/site.py
 node soutenance/relais/tester-autonome.cjs
+npm run build --prefix soutenance/relais
 npm run check --prefix soutenance/relais
 ```
 
