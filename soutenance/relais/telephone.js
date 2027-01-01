@@ -182,6 +182,11 @@ $('niveau').onchange=()=>{niveau=$('niveau').value;save('niveau',niveau);texte()
 $('stop').checked=get('stop','0')==='1'
 $('stop').onchange=()=>{save('stop',$('stop').checked?'1':'0');if($('stop').checked)$('boucle').checked=false;borne=courant(temps())}
 $('boucle').onchange=()=>{if($('boucle').checked)$('stop').checked=false;borne=courant(temps())}
+// WebKit ne synthétise pas toujours un clic sur un mot qui continue à défiler.
+// Le relâchement du doigt suffit pour revoir les commandes, sans agir sur le film.
+document.addEventListener('pointerup',e=>{
+ if(e.isPrimary && e.pointerType!=='mouse' && document.body.classList.contains('lecture'))barre()
+},{passive:true})
 document.addEventListener('click',e=>{
  allumer()
  if(!e.target.closest('button,input,select,label,dialog,#reglages')){
