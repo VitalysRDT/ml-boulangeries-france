@@ -7,6 +7,7 @@
   "name": "prompteur-boulangeries",
   "private": true,
   "scripts": {
+    "test": "node --test defilement.test.mjs",
     "build": "cd ../.. && node soutenance/relais/compiler.cjs",
     "check": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy"

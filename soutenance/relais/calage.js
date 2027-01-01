@@ -1,3 +1,5 @@
+import '../lecteur/defilement.js'
+
 // Le calage du prompteur sur le film : fonctions pures, sans écran ni réseau.
 // Un état du film : { mode, t, vitesse, a } — à l'instant `a` de l'horloge du Mac (ms), le film en était à `t` (s).
 // mode : joue | pause | attente (le film attend qu'on le lance) | repos (rien à l'écran).
@@ -18,36 +20,18 @@ export function position(etat, mac, fin = Infinity) {
 
 /** Ce que le prompteur affiche : il avance avec le film et rattrape un petit écart en douceur, un grand d'un coup. dt en secondes. */
 export function rattraper(affiche, vise, dt, avance) {
-  if (affiche === null || Math.abs(affiche - vise) > 0.5) { return vise; }
+  if (affiche === null || !avance || Math.abs(affiche - vise) > 0.5) { return vise; }
   const attendu = affiche + avance;
-  return vise + (attendu - vise) * Math.exp(-dt / 0.25);
+  return Math.max(affiche, vise + (attendu - vise) * Math.exp(-dt / 0.25));
 }
 
 /** Qui conduit : le Mac dès qu'il joue ; sinon le téléphone, s'il est parti seul ou si la liaison est perdue. */
 export const conducteur = (distant, seul, relie) => seul && distant.mode !== "joue" && (seul.mode === "joue" || !relie) ? seul : distant;
 
-/** Lignes de l'écran : mots { d, f, phrase, y } dans l'ordre -> { d, f, phrase, y }, une par ligne. */
-export function lignes(mots) {
-  const l = [];
-  for (const m of mots) { const z = l.at(-1); if (z && z.y === m.y && z.phrase === m.phrase) { z.f = m.f; } else { l.push({ ...m }); } }
-  return l;
-}
+export const { lignes, hauteur } = globalThis.Defilement
 
 /** Faut-il tenir l'écran allumé ? Toujours quand un film est prêt, en cours ou en pause : on peut attendre son tour longtemps. Sinon, dix minutes après le dernier usage. inactif en ms. */
 export const tenirAllume = (mode, fini, inactif) => (mode !== "repos" && !fini) || inactif < 10 * 60e3;
-
-const doux = x => x * x * (3 - 2 * x);
-/** Hauteur du texte à placer sur le repère de lecture. Une ligne y reste pendant sa première moitié, puis laisse monter la suivante, qui est en place quand on la commence. À la fin d'une phrase, la suivante arrive aussitôt et attend. */
-export function hauteur(l, t) {
-  if (!l.length || t <= l[0].d) { return l[0]?.y ?? 0; }
-  let i = l.length - 1; while (l[i].d > t) { i--; }
-  const ici = l[i], apres = l[i + 1];
-  if (!apres) { return ici.y; }
-  const [de, a] = apres.phrase === ici.phrase ? [(ici.d + apres.d) / 2, apres.d] : [ici.f, Math.min(apres.d, ici.f + 0.6)];
-  if (t <= de) { return ici.y; }
-  if (t >= a) { return apres.y; }
-  return ici.y + (apres.y - ici.y) * doux((t - de) / (a - de));
-}
 
 /** Le silence en cours, s'il dure au moins `mini` secondes : { reste, part }, part de 1 à 0. Les phrases sont { debut, fin }. */
 export function silence(phrases, t, mini = 1) {

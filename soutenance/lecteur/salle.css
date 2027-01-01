@@ -106,7 +106,7 @@ input[type=checkbox]{accent-color:var(--marque);width:17px;height:17px;margin:0}
 .suivi label,.actions button{display:flex;align-items:center;gap:8px;color:var(--marque);font-weight:700;font-size:14px;cursor:pointer}
 .suivi button{font-size:18px;padding:3px 9px;border-radius:5px}
 .suivi button[aria-pressed=true]{background:var(--barre);color:white}
-#paroles{flex:1;overflow:auto;scrollbar-width:thin;padding:0 12px 33%;scroll-padding:10px;overscroll-behavior:contain}
+#paroles{flex:1;overflow:auto;overflow-anchor:none;scrollbar-width:thin;padding:0 12px 33%;scroll-padding:10px;overscroll-behavior:contain}
 #paroles h3{font-weight:750;font-size:14px;margin:18px 12px 8px;color:var(--marque)}
 .paragraphe{display:block;text-align:left;font:470 19px/1.54 var(--titre);color:var(--muet);padding:12px 14px;border-radius:9px;width:100%}
 .paragraphe[aria-current=true]{background:#e2f1eb;color:#092d35}
@@ -261,7 +261,7 @@ footer a{font-weight:700}
 .synchro .carnet{background:black;border-color:#243741;color:white}
 .synchro .onglets,.synchro .suivi{display:none}
 .synchro .carnet #texte{inset:0;overflow:hidden}
-.synchro #paroles{scrollbar-width:none;padding:0 18px 0;mask-image:linear-gradient(transparent,#000 16%,#000 76%,transparent)}
+.synchro #paroles{overflow:hidden;scrollbar-width:none;padding:0 18px 0;mask-image:linear-gradient(transparent,#000 16%,#000 76%,transparent)}
 .synchro #paroles:after{content:"";display:block;height:80%}
 .synchro #paroles h3{display:none}
 .synchro #paroles .paragraphe{background:none;font:500 var(--lecture,30px)/1.4 var(--titre);color:#bbb;padding:0 9px;margin-bottom:.55em;overflow-wrap:anywhere}
